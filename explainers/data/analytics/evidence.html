@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidence — know.2nth.ai</title>
+<meta name="description" content="Evidence — business intelligence as code. SQL and Markdoc in, interactive reports out. The honest read on Evidence Studio, self-hosting, and what the platform pivot cost.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/explainers/data/analytics/evidence">
+<meta property="og:title" content="Evidence — know.2nth.ai">
+<meta property="og:description" content="Evidence — business intelligence as code. SQL and Markdoc in, interactive reports out. The honest read on Evidence Studio, self-hosting, and what the platform pivot cost.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai — The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Evidence — know.2nth.ai">
+<meta name="twitter:description" content="Evidence — business intelligence as code. SQL and Markdoc in, interactive reports out. The honest read on Evidence Studio, self-hosting, and what the platform pivot cost.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%233B82F6' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%2338BDF8' stroke-width='1.3'/%3E%3Cline x1='16' y1='3' x2='16' y2='7' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='16' y1='25' x2='16' y2='29' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='3' y1='16' x2='7' y2='16' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='25' y1='16' x2='29' y2='16' stroke='%2338BDF8' stroke-width='1.2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0B1120; --ink-deep: #060A14; --navy: #121D33;
+    --blue: #2563EB; --blue-glow: #3B82F6;
+    --sky: #38BDF8; --sky-muted: #7DD3FC;
+    --paper: #F8FAFC; --mist: #E2E8F0; --slate: #94A3B8;
+    --warm: #F59E0B; --warm-glow: #FBBF24; --warm-soft: rgba(245, 158, 11, 0.12);
+    --green: #10B981; --green-soft: rgba(16, 185, 129, 0.12);
+    --violet: #8B5CF6; --violet-soft: rgba(139, 92, 246, 0.12);
+    --rose: #F43F5E; --rose-soft: rgba(244, 63, 94, 0.12);
+    --bg: var(--ink); --bg-raised: var(--navy);
+    --bg-card: rgba(18, 29, 51, 0.7); --bg-card-hover: rgba(37, 99, 235, 0.06);
+    --text-primary: var(--paper); --text-secondary: var(--slate);
+    --text-muted: #64748B;
+    --border: rgba(148, 163, 184, 0.1); --border-hover: rgba(56, 189, 248, 0.3);
+    --max-w: 1200px; --read-w: 760px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 100px;
+  }
+  [data-theme="light"] {
+    --bg: #F1F5F9; --bg-raised: #FFFFFF;
+    --bg-card: rgba(255, 255, 255, 0.85); --bg-card-hover: rgba(37, 99, 235, 0.04);
+    --text-primary: var(--ink); --text-secondary: #475569; --text-muted: #94A3B8;
+    --border: rgba(15, 23, 42, 0.08); --border-hover: rgba(37, 99, 235, 0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text-primary);
+    line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+  }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .glow-orb.blue { width: 600px; height: 600px; background: var(--blue); top: -200px; right: -100px; }
+  .glow-orb.sky { width: 500px; height: 500px; background: var(--sky); bottom: 20%; left: -150px; }
+  [data-theme="light"] .glow-orb { opacity: 0.04; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100; padding: 0 24px;
+    backdrop-filter: blur(20px) saturate(1.4);
+    background: rgba(11, 17, 32, 0.75);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="light"] nav { background: rgba(241, 245, 249, 0.8); }
+  .nav-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+  .nav-brand-mark {
+    font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-brand-sub {
+    font-size: 12px; color: var(--text-muted);
+    letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500;
+    padding-left: 10px; border-left: 1px solid var(--border);
+  }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--sky); }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border); color: var(--text-secondary);
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; font-size: 16px; transition: all 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--sky); }
+
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .read { max-width: var(--read-w); }
+
+  .crumb {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted);
+    letter-spacing: 0.5px; padding: 28px 0 0;
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .crumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .crumb a:hover { color: var(--sky); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-current { color: var(--text-secondary); }
+
+  .hero { padding: 48px 0 64px; }
+  .hero .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--sky);
+    margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px;
+  }
+  .hero .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue-glow); box-shadow: 0 0 12px var(--blue-glow);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 66px); font-weight: 800;
+    line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; max-width: 14ch;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, var(--blue-glow), var(--sky), var(--sky-muted));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .sub { font-size: 18px; color: var(--text-secondary); max-width: 680px; line-height: 1.65; font-weight: 300; margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border); color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+  .pill.accent { background: rgba(37, 99, 235, 0.12); color: var(--blue-glow); border-color: rgba(37, 99, 235, 0.25); }
+
+  section { padding: 52px 0; position: relative; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--sky);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: clamp(26px, 3.4vw, 36px); font-weight: 700;
+    letter-spacing: -0.8px; margin-bottom: 18px; line-height: 1.2;
+  }
+  .section-lede {
+    font-size: 16px; color: var(--text-secondary); max-width: var(--read-w);
+    line-height: 1.75; font-weight: 300; margin-bottom: 32px;
+  }
+  .prose p {
+    font-size: 16px; color: var(--text-secondary); line-height: 1.75;
+    max-width: var(--read-w); margin-bottom: 18px;
+  }
+  .prose p strong { color: var(--text-primary); font-weight: 600; }
+  .prose code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: 4px; color: var(--sky);
+  }
+
+  pre.code {
+    background: var(--ink-deep); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 20px 22px;
+    overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px; line-height: 1.65; color: var(--mist);
+    margin: 0 0 20px; max-width: var(--read-w);
+  }
+  [data-theme="light"] pre.code { background: #0F172A; color: #E2E8F0; }
+  pre.code .k { color: var(--sky); }
+  pre.code .s { color: #A5F3B8; }
+  pre.code .c { color: var(--text-muted); font-style: italic; }
+  pre.code .n { color: #FCD34D; }
+
+  .info-card {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px 32px; max-width: var(--read-w);
+    margin-bottom: 20px;
+  }
+  .info-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .info-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+
+  .compare-wrap {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; max-width: var(--read-w);
+    margin-bottom: 20px;
+  }
+  .compare { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare th, .compare td {
+    padding: 12px 16px; text-align: left;
+    border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .compare thead th {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 1.2px; text-transform: uppercase; color: var(--sky);
+    background: rgba(37, 99, 235, 0.04);
+  }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td { color: var(--text-secondary); }
+  .compare td code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.9em;
+    color: var(--sky);
+  }
+
+  .gotcha-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .gotcha {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-left: 3px solid var(--rose);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+  }
+  .gotcha strong { display: block; color: var(--text-primary); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .gotcha p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .connect-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .connect-node {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 18px 22px; transition: all 0.3s;
+    text-decoration: none; color: inherit; display: block;
+  }
+  .connect-node:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+  .connect-node.soon { cursor: default; opacity: 0.72; }
+  .connect-node.soon:hover { border-color: var(--border); background: var(--bg-card); }
+  .connect-node .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text-muted); display: block; margin-bottom: 6px;
+  }
+  .connect-node .skill { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .connect-node .why { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  .resource-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .resource {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 18px 22px; text-decoration: none; transition: all 0.3s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .resource:hover { border-color: var(--border-hover); }
+  .resource .r-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .resource .r-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .resource .r-url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sky); word-break: break-all; }
+
+  /* Decision split */
+  .decision-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    max-width: var(--read-w);
+  }
+  @media (max-width: 720px) { .decision-grid { grid-template-columns: 1fr; } }
+  .decision-card {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 22px 24px;
+  }
+  .decision-card.use { border-left: 3px solid var(--green); }
+  .decision-card.skip { border-left: 3px solid var(--rose); }
+  .decision-card h4 {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .decision-card.use h4 { color: var(--green); }
+  .decision-card.skip h4 { color: var(--rose); }
+  .decision-card ul { list-style: none; padding: 0; }
+  .decision-card li {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    padding: 6px 0; border-bottom: 1px solid var(--border);
+  }
+  .decision-card li:last-child { border-bottom: none; }
+
+  footer {
+    padding: 60px 0 40px; border-top: 1px solid var(--border);
+    text-align: center; margin-top: 40px;
+  }
+  .footer-brand {
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sky); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .nav-brand-sub { display: none; }
+    .nav-link { display: none; }
+    pre.code { font-size: 11px; padding: 14px 16px; }
+    .compare { font-size: 12px; }
+    .compare th, .compare td { padding: 10px 12px; }
+  }
+
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 0.3s; transition-timing-function: ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb blue"></div>
+<div class="glow-orb sky"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../../index.html" class="nav-brand">
+      <span class="nav-brand-mark">know.2nth.ai</span>
+      <span class="nav-brand-sub">data/analytics/evidence</span>
+    </a>
+    <div class="nav-right">
+      <a href="./" class="nav-link">← Analytics</a>
+      <a href="../../../index.html#domains" class="nav-link">Tree</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="crumb">
+    <a href="../../../index.html">know.2nth.ai</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../index.html#domains">Data</a>
+    <span class="crumb-sep">›</span>
+    <a href="../">data</a>
+    <span class="crumb-sep">›</span>
+    <a href="./">analytics</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">evidence</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up"><span class="dot"></span> data/analytics · BI as code · Skill Leaf</div>
+    <h1 class="fade-up" style="transition-delay: 0.05s">
+      SQL and markdown in,<br><span class="gradient">reports out.</span>
+    </h1>
+    <p class="sub fade-up" style="transition-delay: 0.1s">
+      Evidence is business intelligence written as code. You author a report in SQL and Markdoc, commit it, and get an interactive site with charts, filters and drilldowns — reviewed in a pull request like any other change. The tool is excellent. The thing to understand before you build on it is that Evidence has become a platform, and the open-source part you self-host is now a deliberate subset of it.
+    </p>
+    <div class="hero-meta fade-up" style="transition-delay: 0.15s">
+      <span class="pill accent">Live</span>
+      <span class="pill">MIT</span>
+      <span class="pill">SQL + Markdoc</span>
+      <span class="pill">CLI ≥ 0.9</span>
+      <span class="pill">Studio-coupled</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 WHAT IT IS -->
+<section id="what">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">01 · What it is</div>
+      <h2 class="section-title">A report is a file in a repo.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Drag-and-drop BI puts the definition of a chart inside the BI tool's database. You cannot diff it, you cannot review it, and when two people disagree about what "active customer" means you get two dashboards. Evidence inverts that: a report is a markdown file with SQL blocks and component tags in it. It lives in Git. Changes arrive as pull requests with previews. The definition of a metric is a line someone approved.</p>
+      <p>The authoring model is deliberately small. You write SQL to get rows, then place <strong>Markdoc components</strong> — <code>{% line_chart %}</code>, <code>{% big_value %}</code>, <code>{% data_table %}</code> — that render those rows. In the current syntax the components generate their own SQL from attributes, so <code>y="sum(sales)"</code>, <code>date_grain</code>, comparisons and <code>filters</code> are handled by the component rather than by you writing a second query. There is no JavaScript in a page: logic is <code>{% if %}</code>, <code>{% repeat %}</code>, or it belongs in SQL.</p>
+      <p>Two things make it unusually agent-friendly, which is why it earns a leaf here rather than a line in the hub. First, the whole report surface is plain text an agent can write and validate — <code>evidence validate</code> catches syntax and SQL errors without a browser. Second, the project ships two MCP servers: a docs server (no auth) that an agent queries while authoring, and a Studio server that connects a client to a live workspace with the caller's own permissions.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>"Evidence" now means two different things</h4>
+      <p><strong>Legacy Evidence</strong> was a static site generator: markdown plus DuckDB-WASM running SQL in the browser, with a build step for every data or content change, and a practical ceiling around two million rows. <strong>Evidence Studio</strong> — the current product, internally "Core" — holds a live connection to a database, runs SQL server-side, and drops the build entirely. The syntax changed from Svelte to Markdoc in the process. If you find a tutorial with <code>&lt;LineChart data={orders} /&gt;</code> in it, you are reading about the old one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LEGACY VS STUDIO -->
+<section id="migration">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">02 · Legacy vs Studio</div>
+      <h2 class="section-title">The rewrite was not cosmetic.</h2>
+      <p class="section-lede">Both shapes are in the wild and the differences are load-bearing. This is the project's own comparison, which is refreshingly blunt about what changed.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Legacy Evidence</th>
+            <th>Evidence Studio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Component syntax</td><td>Svelte — <code>&lt;LineChart data={orders} /&gt;</code></td><td>Markdoc — <code>{% line_chart data="orders" /%}</code></td></tr>
+          <tr><td>SQL engine</td><td>DuckDB, in-browser via WASM</td><td>Server-side: ClickHouse, or your warehouse's own dialect</td></tr>
+          <tr><td>Builds</td><td>Required on every data or content change</td><td>None — queries re-run on page load</td></tr>
+          <tr><td>Practical scale</td><td>~2M rows</td><td>Hundreds of millions of rows</td></tr>
+          <tr><td>Variables</td><td><code>${inputs.category.value}</code></td><td><code>{{category}}</code> or <code>filters=["category"]</code></td></tr>
+          <tr><td>Page logic</td><td>Svelte / JS — <code>{#each}</code>, <code>{#if}</code></td><td><code>{% repeat %}</code>, <code>{% if %}</code>, or compute it in SQL</td></tr>
+          <tr><td>Access control</td><td>Build it yourself</td><td>SSO, page permissions, row-level rules, user groups</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.08s">
+      <p>There is a migration path — <code>evidence migrate</code> converts component syntax, attribute names, input references and source SQL mechanically, then prints warnings for everything it could not. Run it with <code>--dry-run</code> first. Budget real time for the warnings: the project's own guidance is that the features are "not 1-to-1" and completing a migration "will require judgement."</p>
+      <p><strong>What has no equivalent at all:</strong> templated pages (<code>[param].md</code>) — rebuild as one page driven by a dropdown; source SQL queries in <code>sources/</code> — sync the table or make a view; Svelte files and custom Svelte components; JavaScript expressions in pages; box plots and Venn diagrams; drill-through links on maps. Secondary y-axes survive but must be rebuilt as a combo chart with <code>axis="y2"</code>. SQL files in <code>/queries/</code> are now inlined verbatim and <code>{{ }}</code> variables do <em>not</em> resolve in them, so any input-driven query has to move onto the page.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 HOW DATA GETS THERE -->
+<section id="data">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">03 · How the data gets there</div>
+      <h2 class="section-title">Two routes, and the choice is architectural.</h2>
+      <p class="section-lede">Evidence either copies your data into its own warehouse, or queries a warehouse you own. These are not interchangeable, and the second one is the only route a self-hosted deployment can take.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.05s">
+      <h4>Route A — the Evidence Warehouse (extract and load)</h4>
+      <p>You connect a source once; Evidence extracts from it on a schedule and every report queries the extracted copy. This is the ELT path and it is where the long connector list lives — roughly 130 managed sources covering databases, object storage, data lakes, flat files and a long tail of applications: HubSpot, Xero, Stripe, Shopify, Salesforce, Zendesk, Jira, Google Analytics, Mixpanel, Klaviyo, Ramp, NetSuite and so on. It is genuinely convenient. It also means a second copy of the data exists, in Evidence's infrastructure, in a region you pick from their list.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.07s">
+      <h4>Route B — direct connectors (query in place)</h4>
+      <p>Evidence issues queries live against a warehouse you own and returns the rows. No extraction, no sync pipeline, no second copy. The list is short and warehouse-shaped: Snowflake, BigQuery, Databricks, Redshift, Athena, ClickHouse, Fabric, MotherDuck, Postgres, SQL Server, Cube. Every viewer request becomes queries against your warehouse, so your warehouse's cost model is now also your BI tool's cost model.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.09s">
+      <p><strong>Credentials.</strong> With a Studio account, <code>evidence login</code> hands the CLI your organisation's connection and you need no local credential file at all. Without one — self-hosting, a dev database, or offline work — you add a <code>connection.yaml</code> to the project root. Two things to know about that file: if it is present the CLI <em>always</em> uses it, even when you are logged in, and an invalid file fails the query rather than falling back. And <code>evidence init --warehouse snowflake</code> gitignores the YAML for you but <strong>not</strong> the key files it references, so the Snowflake <code>.pem</code> or the BigQuery service-account JSON will happily land in your first commit unless you add them yourself.</p>
+    </div>
+    <pre class="code fade-up" style="transition-delay: 0.11s"><span class="c"># Local development against a warehouse you own</span>
+curl -fsSL https://evidence.studio/install.sh | sh
+evidence init reports --warehouse bigquery   <span class="c"># scaffolds + gitignores connection.yaml</span>
+<span class="c"># add the keyfile to .gitignore yourself — init does not</span>
+echo <span class="s">"*.pem"</span> >> .gitignore &amp;&amp; echo <span class="s">"evidence-bq-*.json"</span> >> .gitignore
+
+cd reports
+evidence dev        <span class="c"># dev server with live preview</span>
+evidence validate   <span class="c"># syntax + SQL errors, no browser needed</span>
+
+<span class="c"># Turn off the CLI's usage reporting — any one of these works</span>
+evidence telemetry disable
+export DO_NOT_TRACK=<span class="n">1</span></pre>
+  </div>
+</section>
+
+<!-- 04 SELF-HOST VS STUDIO -->
+<section id="selfhost">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">04 · Self-host vs Studio</div>
+      <h2 class="section-title">What the MIT licence actually gets you.</h2>
+      <p class="section-lede">Evidence is MIT-licensed and the self-host path is real, documented and supported with an official Docker image. It is also, by design, rendering and nothing else. Read this table before you promise a client the open-source version.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Self-hosted</th>
+            <th>Evidence Studio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Rendering reports</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Direct connectors</td><td>Yes — and <em>required</em></td><td>Yes</td></tr>
+          <tr><td>Evidence Warehouse + managed connectors</td><td>No</td><td>Yes</td></tr>
+          <tr><td>SQL models</td><td>No</td><td>Yes (beta, paid plans)</td></tr>
+          <tr><td>Authentication</td><td>HTTP Basic Auth</td><td>SSO with viewer / developer / admin roles</td></tr>
+          <tr><td>Page-level access control</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Row-level security</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Developer and viewer agents</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Web editor, real-time collaboration</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Embedded analytics</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Studio MCP server</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.08s">
+      <p>The self-host deployment is a container running <code>evidence serve</code>: <code>FROM evidencedev/serve:latest</code>, copy the project in, move secrets out of <code>connection.yaml</code> into <code>${VAR}</code> references, set the environment. Tested targets in the docs are Vercel, Render, Fly.io and Railway, but it is an ordinary Docker image and will run wherever you run containers.</p>
+      <p><strong>The auth story is the part that surprises people.</strong> A self-hosted Evidence site is protected by HTTP Basic Auth — one shared username and password, cached in the browser until it exits, with no logout button. Forcing everyone to re-authenticate means changing <code>EVIDENCE_BASIC_PASSWORD</code> and redeploying. If a report must be restricted per-person, the supported answer is to put <code>evidence serve</code> behind an authenticating reverse proxy, or to use Studio. There is no middle option.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 GOTCHAS -->
+<section id="gotchas">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">05 · Gotchas</div>
+      <h2 class="section-title">Things that bite early.</h2>
+    </div>
+    <div class="gotcha-list fade-up" style="transition-delay: 0.05s">
+      <div class="gotcha">
+        <strong>Key files are not gitignored</strong>
+        <p><code>evidence init --warehouse</code> adds <code>connection.yaml</code> to <code>.gitignore</code> but not the <code>.pem</code> or service-account JSON it points at. Add them, or use the inline <code>private_key</code> / <code>keyfile_json</code> fields so there is no separate file to leak.</p>
+      </div>
+      <div class="gotcha">
+        <strong>connection.yaml always wins</strong>
+        <p>If the file exists, the CLI uses it even when you are logged in to Studio. An invalid file fails your queries with its own error rather than falling back to the organisation connection. To use the org connection, delete the file.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Models are beta and paid</strong>
+        <p>SQL models — the place the docs tell you all joins belong — are marked beta and available on paid plans only. Default refresh is every 12 hours; custom per-model schedules are Enterprise. If your architecture assumes models, it assumes a paid Studio plan.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Telemetry is on by default</strong>
+        <p>The CLI reports anonymous command usage, and <code>evidence serve</code> sends a heartbeat every 24 hours. The docs are clear that no data, queries, paths or repo details are sent, and it is skipped on CI. Still: turn it off explicitly on client infrastructure rather than explaining it later.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Direct connectors move cost, they don't remove it</strong>
+        <p>Query-in-place means every page load hits your warehouse. On Snowflake or BigQuery a popular dashboard is a recurring bill. The Evidence Warehouse route caches, which is cheaper to serve and worse for residency. Pick deliberately.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Docs moved with the product</strong>
+        <p>Current documentation is at <code>docs.evidence.studio</code> and lives in the <code>docs/</code> directory of the repo. Older material under the previous docs domain describes legacy syntax. Check which one you are reading before you copy a component tag.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 DECISION -->
+<section id="decision">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">06 · Decision guide</div>
+      <h2 class="section-title">Use it for, skip it for.</h2>
+    </div>
+    <div class="decision-grid fade-up" style="transition-delay: 0.05s">
+      <div class="decision-card use">
+        <h4>Use Evidence when</h4>
+        <ul>
+          <li>Your team already works in Git and wants metric definitions reviewed in pull requests rather than argued about in a BI tool's UI.</li>
+          <li>The reports are authored by people who write SQL — analysts and engineers, not business users building their own charts.</li>
+          <li>You want an agent to author and validate reports. The surface is plain text, <code>evidence validate</code> is a real gate, and the docs MCP server means the agent can look up component syntax instead of inventing it.</li>
+          <li>You already own a warehouse Evidence can connect to directly and you want the BI layer to add no new store.</li>
+          <li>You want polished, fast-loading reports without staffing a front-end — the component library is broad and the output is genuinely good-looking.</li>
+        </ul>
+      </div>
+      <div class="decision-card skip">
+        <h4>Skip Evidence when</h4>
+        <ul>
+          <li><strong>Business users need to build their own dashboards.</strong> This is code. If the ask is self-service chart building, use Superset, Metabase or Power BI and don't fight it.</li>
+          <li><strong>You need per-user access control without paying for Studio.</strong> Self-hosted auth is one shared Basic Auth credential. Row-level and page-level rules are platform features. A reverse proxy is work you have to do.</li>
+          <li>Your data cannot leave South Africa and you also need the managed connectors — there is no African storage region (see below).</li>
+          <li>You are on legacy Evidence, your project leans on templated pages, Svelte components or in-page JavaScript, and nobody has time for a judgement-heavy migration. Staying put is a legitimate answer.</li>
+          <li>You need box plots, Venn diagrams or map drill-through. They are not in the current syntax and there is no equivalent.</li>
+          <li>You want a vendor-neutral open-source tool. Evidence is MIT and the self-host path works, but the product's centre of gravity is a hosted platform and the feature gap is widening, not closing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 SA CONTEXT -->
+<section id="sa">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">07 · South African context</div>
+      <h2 class="section-title">There is no African region.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>The Evidence Warehouse lets you choose where extracted data is stored, and the list runs to twenty-one regions: eight in the United States, two in Canada, seven across Europe, Mumbai, Singapore, Tokyo and Sydney. None of them is in Africa. The nearest options for a Johannesburg or Cape Town client are Mumbai, London or Frankfurt.</p>
+      <p>POPIA does not forbid this. Section 72 permits cross-border transfer where the recipient is subject to a law or binding agreement providing adequate protection, or where the data subject consents, and a contractual route is normally available. But it does mean that choosing the managed-warehouse path turns a reporting decision into a transfer decision — one that needs a lawful basis written down, an operator agreement, and a straight answer when a client in financial services or healthcare asks where their customer table physically sits. Budget for that conversation; don't discover it in a security review.</p>
+      <p><strong>If residency is hard, the architecture is forced.</strong> Direct connector against a warehouse you run in <code>af-south-1</code>, or self-host the container next to it. You keep the data in the country and you give up models, row-level security, the agents and SSO. That is a real trade, and it is the honest version of the answer — not "Evidence can be made compliant."</p>
+      <p><strong>FX.</strong> Studio plans are priced in US dollars and billed monthly, so the line item moves with the rand whether or not your usage does. Model the annual cost at a rand rate you would be unhappy with rather than today's, and remember that the self-hosted container's cost is infrastructure you can quote in rands.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 CONNECTIONS -->
+<section id="connect">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">08 · Connections</div>
+      <h2 class="section-title">Where this leaf links.</h2>
+    </div>
+    <div class="connect-grid fade-up" style="transition-delay: 0.05s">
+      <a href="superset.html" class="connect-node">
+        <span class="tag">data/analytics/superset</span>
+        <div class="skill">Apache Superset</div>
+        <div class="why">The other open-source answer, and the opposite philosophy — charts defined in a UI and stored in the tool's database. Where Evidence wants a reviewer, Superset wants an analyst. Pick by who is authoring.</div>
+      </a>
+      <a href="tableau.html" class="connect-node">
+        <span class="tag">data/analytics/tableau</span>
+        <div class="skill">Tableau</div>
+        <div class="why">The commercial incumbent. The comparison that matters is not features but licence cost per seat against a code-authored report nobody pays per viewer to read.</div>
+      </a>
+      <a href="../warehousing/postgresql.html" class="connect-node">
+        <span class="tag">data/warehousing/postgresql</span>
+        <div class="skill">PostgreSQL</div>
+        <div class="why">A supported direct connector and, for most SMEs, the warehouse already in place. Postgres in <code>af-south-1</code> plus a self-hosted Evidence container is the residency-safe shape.</div>
+      </a>
+      <a href="../../agents/mcp.html" class="connect-node">
+        <span class="tag">agents/mcp</span>
+        <div class="skill">Model Context Protocol</div>
+        <div class="why">Evidence ships two MCP servers — docs (open) and Studio (authenticated, scoped to the caller's permissions). This is what makes it an agent-authorable reporting layer rather than just a nice static site.</div>
+      </a>
+      <a href="../../biz/erp/erpnext.html" class="connect-node">
+        <span class="tag">biz/erp/erpnext</span>
+        <div class="skill">ERPNext</div>
+        <div class="why">ERPNext's MariaDB or Postgres backend is the source most SA SME reporting actually needs. Read a replica, don't query production.</div>
+      </a>
+      <a href="../engineering/chonkie.html" class="connect-node">
+        <span class="tag">data/engineering/chonkie</span>
+        <div class="skill">Chonkie</div>
+        <div class="why">The other end of the data domain — Evidence reports on rows that already exist; the engineering band is how unstructured source material becomes rows at all.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 09 RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">09 · Resources</div>
+      <h2 class="section-title">Go deeper.</h2>
+      <p class="section-lede">The repository's <code>docs/</code> directory is the primary reference and is ahead of anything written about Evidence elsewhere — including the component reference, the connector list and the migration guide.</p>
+    </div>
+    <div class="resource-grid fade-up" style="transition-delay: 0.05s">
+      <a href="https://github.com/evidence-dev/evidence" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Source</span>
+        <span class="r-title">evidence-dev/evidence on GitHub</span>
+        <span class="r-url">github.com/evidence-dev/evidence</span>
+      </a>
+      <a href="https://github.com/evidence-dev/evidence/blob/main/docs/migration-guide.mdx" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Docs</span>
+        <span class="r-title">Migration guide — legacy to Studio</span>
+        <span class="r-url">github.com/evidence-dev/evidence/.../migration-guide.mdx</span>
+      </a>
+      <a href="https://github.com/evidence-dev/evidence/tree/main/docs/self-host" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Docs</span>
+        <span class="r-title">Self-hosting, and the feature matrix</span>
+        <span class="r-url">github.com/evidence-dev/evidence/tree/main/docs/self-host</span>
+      </a>
+      <a href="https://github.com/evidence-dev/evidence/tree/main/docs/direct-connectors" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Reference</span>
+        <span class="r-title">Direct connectors — the query-in-place list</span>
+        <span class="r-url">github.com/evidence-dev/evidence/tree/main/docs/direct-connectors</span>
+      </a>
+      <a href="https://docs.evidence.studio" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Docs</span>
+        <span class="r-title">Evidence documentation</span>
+        <span class="r-url">docs.evidence.studio</span>
+      </a>
+      <a href="https://www.npmjs.com/package/@evidence-dev/evidence" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Package</span>
+        <span class="r-title">@evidence-dev/evidence on npm</span>
+        <span class="r-url">npmjs.com/package/@evidence-dev/evidence</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">know.2nth.ai</div>
+    <p class="footer-tagline">The operational intelligence layer for the modern stack.</p>
+    <div class="footer-links">
+      <a href="../../../index.html">Skills tree</a>
+      <a href="./">Analytics sub-hub</a>
+      <a href="https://github.com/evidence-dev/evidence" target="_blank" rel="noopener">evidence-dev/evidence ↗</a>
+    </div>
+    <p class="footer-copy">© 2026 2nth.ai · Built in South Africa — Globally relevant · Last reviewed: 2026-11-30</p>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  }
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script src="/gate.js" defer></script>
+</body>
+</html>

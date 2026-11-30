@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apache Druid — know.2nth.ai</title>
+<meta name="description" content="Apache Druid — a real-time analytics database for high-ingest, time-partitioned event data. Seven services, deep storage, sub-second aggregations, and an honest account of the operational weight.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/explainers/data/analytics/druid">
+<meta property="og:title" content="Apache Druid — know.2nth.ai">
+<meta property="og:description" content="Apache Druid — a real-time analytics database for high-ingest, time-partitioned event data. Seven services, deep storage, sub-second aggregations, and an honest account of the operational weight.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai — The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apache Druid — know.2nth.ai">
+<meta name="twitter:description" content="Apache Druid — a real-time analytics database for high-ingest, time-partitioned event data. Seven services, deep storage, sub-second aggregations, and an honest account of the operational weight.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%233B82F6' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%2338BDF8' stroke-width='1.3'/%3E%3Cline x1='16' y1='3' x2='16' y2='7' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='16' y1='25' x2='16' y2='29' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='3' y1='16' x2='7' y2='16' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='25' y1='16' x2='29' y2='16' stroke='%2338BDF8' stroke-width='1.2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0B1120; --ink-deep: #060A14; --navy: #121D33;
+    --blue: #2563EB; --blue-glow: #3B82F6;
+    --sky: #38BDF8; --sky-muted: #7DD3FC;
+    --paper: #F8FAFC; --mist: #E2E8F0; --slate: #94A3B8;
+    --warm: #F59E0B; --warm-glow: #FBBF24; --warm-soft: rgba(245, 158, 11, 0.12);
+    --green: #10B981; --green-soft: rgba(16, 185, 129, 0.12);
+    --violet: #8B5CF6; --violet-soft: rgba(139, 92, 246, 0.12);
+    --rose: #F43F5E; --rose-soft: rgba(244, 63, 94, 0.12);
+    --bg: var(--ink); --bg-raised: var(--navy);
+    --bg-card: rgba(18, 29, 51, 0.7); --bg-card-hover: rgba(37, 99, 235, 0.06);
+    --text-primary: var(--paper); --text-secondary: var(--slate);
+    --text-muted: #64748B;
+    --border: rgba(148, 163, 184, 0.1); --border-hover: rgba(56, 189, 248, 0.3);
+    --max-w: 1200px; --read-w: 760px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 100px;
+  }
+  [data-theme="light"] {
+    --bg: #F1F5F9; --bg-raised: #FFFFFF;
+    --bg-card: rgba(255, 255, 255, 0.85); --bg-card-hover: rgba(37, 99, 235, 0.04);
+    --text-primary: var(--ink); --text-secondary: #475569; --text-muted: #94A3B8;
+    --border: rgba(15, 23, 42, 0.08); --border-hover: rgba(37, 99, 235, 0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text-primary);
+    line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+  }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .glow-orb.blue { width: 600px; height: 600px; background: var(--blue); top: -200px; right: -100px; }
+  .glow-orb.sky { width: 500px; height: 500px; background: var(--sky); bottom: 20%; left: -150px; }
+  [data-theme="light"] .glow-orb { opacity: 0.04; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100; padding: 0 24px;
+    backdrop-filter: blur(20px) saturate(1.4);
+    background: rgba(11, 17, 32, 0.75);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="light"] nav { background: rgba(241, 245, 249, 0.8); }
+  .nav-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+  .nav-brand-mark {
+    font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-brand-sub {
+    font-size: 12px; color: var(--text-muted);
+    letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500;
+    padding-left: 10px; border-left: 1px solid var(--border);
+  }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--sky); }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border); color: var(--text-secondary);
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; font-size: 16px; transition: all 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--sky); }
+
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .read { max-width: var(--read-w); }
+
+  .crumb {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted);
+    letter-spacing: 0.5px; padding: 28px 0 0;
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .crumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .crumb a:hover { color: var(--sky); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-current { color: var(--text-secondary); }
+
+  .hero { padding: 48px 0 64px; }
+  .hero .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--sky);
+    margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px;
+  }
+  .hero .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue-glow); box-shadow: 0 0 12px var(--blue-glow);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 66px); font-weight: 800;
+    line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; max-width: 14ch;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, var(--blue-glow), var(--sky), var(--sky-muted));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .sub { font-size: 18px; color: var(--text-secondary); max-width: 680px; line-height: 1.65; font-weight: 300; margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border); color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+  .pill.accent { background: rgba(37, 99, 235, 0.12); color: var(--blue-glow); border-color: rgba(37, 99, 235, 0.25); }
+
+  section { padding: 52px 0; position: relative; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--sky);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: clamp(26px, 3.4vw, 36px); font-weight: 700;
+    letter-spacing: -0.8px; margin-bottom: 18px; line-height: 1.2;
+  }
+  .section-lede {
+    font-size: 16px; color: var(--text-secondary); max-width: var(--read-w);
+    line-height: 1.75; font-weight: 300; margin-bottom: 32px;
+  }
+  .prose p {
+    font-size: 16px; color: var(--text-secondary); line-height: 1.75;
+    max-width: var(--read-w); margin-bottom: 18px;
+  }
+  .prose p strong { color: var(--text-primary); font-weight: 600; }
+  .prose code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: 4px; color: var(--sky);
+  }
+
+  pre.code {
+    background: var(--ink-deep); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 20px 22px;
+    overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px; line-height: 1.65; color: var(--mist);
+    margin: 0 0 20px; max-width: var(--read-w);
+  }
+  [data-theme="light"] pre.code { background: #0F172A; color: #E2E8F0; }
+  pre.code .k { color: var(--sky); }
+  pre.code .s { color: #A5F3B8; }
+  pre.code .c { color: var(--text-muted); font-style: italic; }
+  pre.code .n { color: #FCD34D; }
+
+  .info-card {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px 32px; max-width: var(--read-w);
+    margin-bottom: 20px;
+  }
+  .info-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .info-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+
+  .compare-wrap {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; max-width: var(--read-w);
+    margin-bottom: 20px;
+  }
+  .compare { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare th, .compare td {
+    padding: 12px 16px; text-align: left;
+    border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .compare thead th {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 1.2px; text-transform: uppercase; color: var(--sky);
+    background: rgba(37, 99, 235, 0.04);
+  }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td { color: var(--text-secondary); }
+  .compare td code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.9em;
+    color: var(--sky);
+  }
+
+  .gotcha-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .gotcha {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-left: 3px solid var(--rose);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+  }
+  .gotcha strong { display: block; color: var(--text-primary); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .gotcha p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .connect-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .connect-node {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 18px 22px; transition: all 0.3s;
+    text-decoration: none; color: inherit; display: block;
+  }
+  .connect-node:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+  .connect-node.soon { cursor: default; opacity: 0.72; }
+  .connect-node.soon:hover { border-color: var(--border); background: var(--bg-card); }
+  .connect-node .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text-muted); display: block; margin-bottom: 6px;
+  }
+  .connect-node .skill { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .connect-node .why { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  .resource-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .resource {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 18px 22px; text-decoration: none; transition: all 0.3s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .resource:hover { border-color: var(--border-hover); }
+  .resource .r-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .resource .r-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .resource .r-url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sky); word-break: break-all; }
+
+  /* Decision split */
+  .decision-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    max-width: var(--read-w);
+  }
+  @media (max-width: 720px) { .decision-grid { grid-template-columns: 1fr; } }
+  .decision-card {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 22px 24px;
+  }
+  .decision-card.use { border-left: 3px solid var(--green); }
+  .decision-card.skip { border-left: 3px solid var(--rose); }
+  .decision-card h4 {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .decision-card.use h4 { color: var(--green); }
+  .decision-card.skip h4 { color: var(--rose); }
+  .decision-card ul { list-style: none; padding: 0; }
+  .decision-card li {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    padding: 6px 0; border-bottom: 1px solid var(--border);
+  }
+  .decision-card li:last-child { border-bottom: none; }
+
+  footer {
+    padding: 60px 0 40px; border-top: 1px solid var(--border);
+    text-align: center; margin-top: 40px;
+  }
+  .footer-brand {
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sky); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .nav-brand-sub { display: none; }
+    .nav-link { display: none; }
+    pre.code { font-size: 11px; padding: 14px 16px; }
+    .compare { font-size: 12px; }
+    .compare th, .compare td { padding: 10px 12px; }
+  }
+
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 0.3s; transition-timing-function: ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb blue"></div>
+<div class="glow-orb sky"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../../index.html" class="nav-brand">
+      <span class="nav-brand-mark">know.2nth.ai</span>
+      <span class="nav-brand-sub">data/analytics/druid</span>
+    </a>
+    <div class="nav-right">
+      <a href="./" class="nav-link">← Analytics</a>
+      <a href="../../../index.html#domains" class="nav-link">Tree</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="crumb">
+    <a href="../../../index.html">know.2nth.ai</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../index.html#domains">Data</a>
+    <span class="crumb-sep">›</span>
+    <a href="../">data</a>
+    <span class="crumb-sep">›</span>
+    <a href="./">analytics</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">druid</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up"><span class="dot"></span> data/analytics · Real-time OLAP · Skill Leaf</div>
+    <h1 class="fade-up" style="transition-delay: 0.05s">
+      Built for one query<br><span class="gradient">asked ten thousand times.</span>
+    </h1>
+    <p class="sub fade-up" style="transition-delay: 0.1s">
+      Apache Druid is a real-time analytics database for event data: ingest millions of rows a second, keep trillions, and answer group-by queries in under a second while the data is still arriving. It is very good at a narrow thing. It is also seven services, a metadata store, deep storage and ZooKeeper — so the first question is never "is Druid fast" but "is the workload actually Druid-shaped".
+    </p>
+    <div class="hero-meta fade-up" style="transition-delay: 0.15s">
+      <span class="pill accent">Live</span>
+      <span class="pill">Apache 2.0</span>
+      <span class="pill">Java · JVM</span>
+      <span class="pill">39.0.0 · Nov 2026</span>
+      <span class="pill">Columnar · time-partitioned</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 WHAT IT IS -->
+<section id="what">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">01 · What it is</div>
+      <h2 class="section-title">A database shaped like a dashboard's workload.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Most analytical databases are built for analysts: a human writes an unpredictable query, waits a few seconds, and reads the result. Druid is built for the other case — an application or a user-facing dashboard issuing the <em>same shape</em> of aggregation over and over, with high concurrency, against data that is still being written. Its own docs describe it as the backend for "GUIs of analytical applications, or highly-concurrent APIs that need fast aggregations", and target "query latencies of 100ms to a few seconds".</p>
+      <p>Three design choices do most of the work. <strong>Columnar storage</strong> means a query loads only the columns it names, with per-column encoding by data type. <strong>Time-based partitioning</strong> is not optional — Druid partitions by time first, so a query bounded to last Tuesday never touches the rest of the table. And <strong>bitmap indexes</strong> (Roaring or CONCISE) let it filter on high-cardinality columns like user IDs or URLs without a scan.</p>
+      <p>Two more features are the ones that quietly decide cost. <strong>Rollup at ingest</strong> pre-aggregates rows as they land, so a billion raw events can become a hundred million stored rows if you only ever query them by minute and dimension — enormous savings, and irreversible for the rows it collapses. And <strong>approximate algorithms</strong> for count-distinct, ranking and quantiles give bounded memory and much faster answers, with exact versions available when accuracy beats speed.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>Event-oriented, and it means it</h4>
+      <p>Druid "works best with event-oriented data" — rows with a primary timestamp that are inserted and rarely changed. Clickstream, network telemetry, server metrics, advertising delivery, IoT readings, application performance, transaction streams. If your rows get updated by primary key after they land, you are pushing against the grain of the engine, not configuring it wrong.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE TOPOLOGY -->
+<section id="topology">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">02 · The topology</div>
+      <h2 class="section-title">Seven services, three server roles.</h2>
+      <p class="section-lede">Druid's services scale independently, which is the reason it handles very large clusters gracefully and the reason a small deployment feels heavy. You deploy them grouped into Master, Query and Data servers.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Server role</th>
+            <th>What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Coordinator</code></td><td>Master</td><td>Decides which segments live on which Historical, and keeps them balanced</td></tr>
+          <tr><td><code>Overlord</code></td><td>Master</td><td>Assigns ingestion tasks and coordinates segment publishing</td></tr>
+          <tr><td><code>Broker</code></td><td>Query</td><td>Receives client queries, fans them out to Data servers, merges results</td></tr>
+          <tr><td><code>Router</code></td><td>Query</td><td>API gateway in front of Brokers, Overlords and Coordinators; also serves the web console</td></tr>
+          <tr><td><code>Historical</code></td><td>Data</td><td>Downloads segments from deep storage and answers queries over them. Accepts no writes</td></tr>
+          <tr><td><code>Middle Manager</code> + <code>Peon</code></td><td>Data</td><td>Reads external sources and publishes new segments. One Peon JVM per task</td></tr>
+          <tr><td><code>Indexer</code></td><td>Data</td><td>Alternative to Middle Manager + Peon — tasks as threads in one JVM. Still experimental</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.08s">
+      <p>Three external dependencies sit underneath all of that, and none of them is supplied by Druid:</p>
+      <p><strong>Deep storage</strong> is where segments actually live and it defines your durability. Lose every Druid node and the data survives; lose segments from deep storage and the data is gone. S3 or S3-compatible (MinIO), Google Cloud Storage, Azure Blob and HDFS are the production options. Local storage is for a single server or a shared filesystem and the docs steer you away from it in multi-server clusters.</p>
+      <p><strong>Metadata storage</strong> holds segment records, rules, configuration, task tables and audit records. Derby is the default and explicitly "not suitable for production"; use MySQL or PostgreSQL, and make it highly available — the docs are blunt that "there is no way to restore lost metadata." Your metadata store must be ACID-compliant or tasks fail sporadically.</p>
+      <p><strong>ZooKeeper</strong> is still required, but for less than it used to be: Coordinator and Overlord leader election, plus service announcement and discovery. Segment loading, segment discovery and Overlord-to-Middle-Manager task management now go over HTTP.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 INGESTION -->
+<section id="ingest">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">03 · Getting data in</div>
+      <h2 class="section-title">Four methods, two of them streaming.</h2>
+      <p class="section-lede">Ingestion creates segments — files of a few million rows each — and writes them to deep storage. Streaming ingestion answers queries from the Middle Managers while data is still arriving, so "real-time" is literal rather than marketing.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Shape</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>kafka</code> supervisor</td><td>Streaming</td><td>Reads Kafka directly. Handles late data. Exactly-once guarantees</td></tr>
+          <tr><td><code>kinesis</code> supervisor</td><td>Streaming</td><td>Reads Amazon Kinesis directly. Same guarantees</td></tr>
+          <tr><td><code>index_parallel</code></td><td>Native batch</td><td>Submit a spec to the Tasks API. Workers relaunch on failure; controller failure fails the job</td></tr>
+          <tr><td>Multi-stage query (SQL)</td><td>Batch</td><td><code>INSERT</code> / <code>REPLACE</code> submitted to the SQL task API. Controller or worker failure fails the job</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.08s">
+      <p>The SQL route is the one to reach for first in 2026 — writing an <code>INSERT ... SELECT</code> against an S3 prefix is a great deal more legible than hand-building an <code>index_parallel</code> JSON spec, and it is a first-class batch mechanism rather than a convenience wrapper. The web console will generate either from a point-and-click wizard, which is the fastest way to see the shape of a spec before you commit it to a repo.</p>
+    </div>
+    <pre class="code fade-up" style="transition-delay: 0.1s"><span class="c">-- Batch load from object storage via the multi-stage query engine</span>
+<span class="k">REPLACE INTO</span> <span class="s">"events"</span> <span class="k">OVERWRITE WHERE</span> __time &gt;= TIMESTAMP <span class="s">'2026-11-01'</span>
+<span class="k">SELECT</span>
+  TIME_PARSE(ts)      <span class="k">AS</span> __time,
+  tenant_id,
+  event_name,
+  device,
+  <span class="k">COUNT</span>(*)           <span class="k">AS</span> events,
+  APPROX_COUNT_DISTINCT(session_id) <span class="k">AS</span> sessions
+<span class="k">FROM</span> TABLE(EXTERN(
+  <span class="s">'{"type":"s3","prefixes":["s3://bucket/events/2026/11/"]}'</span>,
+  <span class="s">'{"type":"json"}'</span>,
+  <span class="s">'[{"name":"ts","type":"string"},{"name":"tenant_id","type":"string"},</span>
+<span class="s">    {"name":"event_name","type":"string"},{"name":"device","type":"string"},</span>
+<span class="s">    {"name":"session_id","type":"string"}]'</span>   <span class="c">-- EXTERN needs the signature</span>
+))
+<span class="k">GROUP BY</span> <span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>
+<span class="k">PARTITIONED BY</span> DAY
+<span class="k">CLUSTERED BY</span> tenant_id</pre>
+    <pre class="code fade-up" style="transition-delay: 0.12s"><span class="c"># Query it — DruidSQL over HTTP against the Broker (or the Router)</span>
+POST /druid/v2/sql
+{
+  <span class="s">"query"</span>: <span class="s">"SELECT event_name, SUM(events) AS n FROM events WHERE __time &gt; CURRENT_TIMESTAMP - INTERVAL '1' HOUR GROUP BY 1 ORDER BY n DESC LIMIT 10"</span>,
+  <span class="s">"resultFormat"</span>: <span class="s">"objectLines"</span>
+}
+
+<span class="c"># JDBC and the native JSON query language are both still first-class.</span>
+<span class="c"># Cluster state is queryable as SQL system tables — sys.segments, sys.tasks.</span></pre>
+  </div>
+</section>
+
+<!-- 04 GOTCHAS -->
+<section id="gotchas">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">04 · Gotchas</div>
+      <h2 class="section-title">Things that bite early.</h2>
+    </div>
+    <div class="gotcha-list fade-up" style="transition-delay: 0.05s">
+      <div class="gotcha">
+        <strong>No streaming updates</strong>
+        <p>Druid takes streaming inserts, not streaming updates. Correcting an existing record by primary key means a background batch job that overwrites the time chunk. If your source is a mutable OLTP table being CDC'd, think carefully — you are rewriting partitions to express an <code>UPDATE</code>.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Big joins are not the use case</strong>
+        <p>The model is one big distributed table per query, optionally joined to smaller lookup tables. Joining one large fact table to another large fact table is explicitly called out as a reason not to choose Druid. Do that join upstream, or at ingest.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Derby will let you get to production</strong>
+        <p>The default metadata store runs, so nothing stops you shipping on it. It is not suitable for production, and lost metadata is unrecoverable — not "restore from a backup", unrecoverable. Move to Postgres or MySQL on day one and make it highly available.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Rollup is a one-way door</strong>
+        <p>Ingest-time summarisation is the biggest cost lever Druid has, and it discards the rows it collapses. If someone later needs event-level detail for a period you rolled up to the hour, it is not in the database. Decide the finest grain anyone will ever need before you enable it, and keep the raw files in object storage.</p>
+      </div>
+      <div class="gotcha">
+        <strong>The Indexer is still experimental</strong>
+        <p>It is the nicer deployment story — tasks as threads in one JVM instead of a Peon process each — and it has been labelled experimental for a long time. Deploy exactly one of Middle Managers, Kubernetes-based task execution, or Indexers; never more than one.</p>
+      </div>
+      <div class="gotcha">
+        <strong>JVM version churn</strong>
+        <p>Druid 39.0.0 requires JDK 25 to build from source, and the in-progress notes for the next release drop Java 21 support entirely in favour of Java 25. If your platform team standardises on an LTS they are slow to move off, check this before you plan an upgrade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 DECISION -->
+<section id="decision">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">05 · Decision guide</div>
+      <h2 class="section-title">Use it for, skip it for.</h2>
+      <p class="section-lede">Druid's own documentation carries an unusually honest "when not to use this" list. Most of this section is simply that list, taken at its word.</p>
+    </div>
+    <div class="decision-grid fade-up" style="transition-delay: 0.05s">
+      <div class="decision-card use">
+        <h4>Use Druid when</h4>
+        <ul>
+          <li>Insert rates are very high and updates are rare — append-mostly event data.</li>
+          <li>Your data has a real time component and most queries are bounded by it.</li>
+          <li>Queries are aggregations and reporting — group-by, counting, ranking — not row lookups.</li>
+          <li>You are targeting 100ms to a few seconds, under high concurrency, because something user-facing is waiting on the answer.</li>
+          <li>You need fast counting and ranking over high-cardinality columns: user IDs, URLs, device identifiers.</li>
+          <li>Each query hits one big table, optionally joined to small lookups.</li>
+          <li>The source is Kafka, Kinesis, HDFS, flat files or object storage.</li>
+        </ul>
+      </div>
+      <div class="decision-card skip">
+        <h4>Skip Druid when</h4>
+        <ul>
+          <li><strong>You need low-latency updates of existing records by primary key.</strong> This is the first thing Druid's own docs tell you not to use it for.</li>
+          <li><strong>It is an offline reporting system and latency does not matter.</strong> You are paying Druid's operational cost for a property you are not using — Postgres, BigQuery or ClickHouse will serve you better.</li>
+          <li>You need big fact-to-fact joins.</li>
+          <li>The whole dataset fits comfortably in Postgres. Most South African SME analytics does. A well-indexed Postgres with a materialised view is a tenth of the operating burden and nobody has to learn segment management.</li>
+          <li>You don't have a platform team. Seven services, a highly-available metadata store, deep storage and ZooKeeper is a real on-call surface. "We'll run it ourselves" is a staffing decision, not a config decision.</li>
+          <li>Your query pattern is unpredictable ad-hoc exploration by analysts rather than a known shape served at volume. That is a warehouse workload.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SA CONTEXT -->
+<section id="sa">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">06 · South African context</div>
+      <h2 class="section-title">Self-hostable, which is the whole point.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p><strong>Residency is straightforward, and that is rare.</strong> Druid is Apache 2.0 and every component runs on infrastructure you choose. Deep storage on S3 in <code>af-south-1</code>, or MinIO in a Teraco rack, keeps segments in the country. There is no vendor region list to negotiate against, no cross-border transfer to find a lawful basis for under POPIA section 72, and no operator agreement to chase. For telemetry or transaction data from a client who cannot send it offshore, that is worth a lot.</p>
+      <p><strong>POPIA and rollup are quietly aligned.</strong> Ingest-time summarisation is a minimisation mechanism: if you roll up to the minute and drop the session identifier, the stored rows are no longer personal information in any practical sense. Done deliberately, Druid lets you keep the analytical value and discard the identifiers at the door rather than retaining everything and writing a deletion policy you will not honour. Done carelessly it is irreversible data loss. Same lever, both directions.</p>
+      <p><strong>The honest cost comparison is people, not licences.</strong> Druid's licence is free and its hardware appetite is substantial — tens to hundreds of servers is the deployment range its own docs describe, and a serious cluster wants memory on the Historicals. Against a dollar-priced managed warehouse, the comparison is rand-denominated servers and an engineer who understands segments, versus a US-dollar bill that moves with the exchange rate. For a workload with sustained high ingest, self-hosted Druid often wins on a three-year view. For spiky or small workloads it does not, and the FX argument is not a good enough reason on its own.</p>
+      <p><strong>Managed and operator-based options exist</strong> — the project points Kubernetes deployments at a separate <code>druid-operator</code> repository rather than carrying the operator in-tree, and commercial distributions are available. On a small team, a managed cluster in the nearest region plus a documented residency conversation is often the more honest plan than running seven services yourself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CONNECTIONS -->
+<section id="connect">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">07 · Connections</div>
+      <h2 class="section-title">Where this leaf links.</h2>
+    </div>
+    <div class="connect-grid fade-up" style="transition-delay: 0.05s">
+      <a href="superset.html" class="connect-node">
+        <span class="tag">data/analytics/superset</span>
+        <div class="skill">Apache Superset</div>
+        <div class="why">The usual front-end for a Druid cluster, and a natural pairing — both Apache, both expecting the other. Superset reads Druid through SQLAlchemy and the concurrency Druid is built for is exactly what a shared dashboard produces.</div>
+      </a>
+      <a href="evidence.html" class="connect-node">
+        <span class="tag">data/analytics/evidence</span>
+        <div class="skill">Evidence</div>
+        <div class="why">The code-authored alternative. Evidence has no Druid connector today, so a Druid-backed report means a warehouse in between — worth knowing before you plan the stack.</div>
+      </a>
+      <a href="../warehousing/postgresql.html" class="connect-node">
+        <span class="tag">data/warehousing/postgresql</span>
+        <div class="skill">PostgreSQL</div>
+        <div class="why">Two roles here: the recommended production metadata store for the cluster, and the thing you should check will not simply do the whole job before you reach for Druid at all.</div>
+      </a>
+      <div class="connect-node soon">
+        <span class="tag">data/warehousing/clickhouse</span>
+        <div class="skill">ClickHouse</div>
+        <div class="why">The closest comparison in 2026, and the one to run first. Fewer moving parts for similar columnar aggregation work; the case for Druid over it rests on exactly-once streaming supervisors and segment-level data management, so test whether you actually need those.</div>
+      </div>
+      <a href="../index.html" class="connect-node">
+        <span class="tag">data</span>
+        <div class="skill">Data domain hub</div>
+        <div class="why">Where the warehousing, analytics and engineering bands sit next to each other. Druid belongs to the serving layer, not the modelling layer.</div>
+      </a>
+      <a href="../engineering/chonkie.html" class="connect-node">
+        <span class="tag">data/engineering/chonkie</span>
+        <div class="skill">Chonkie</div>
+        <div class="why">The contrast that clarifies both: Druid serves structured events at volume; the engineering band turns unstructured documents into something queryable at all. Different problem, same domain.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">08 · Resources</div>
+      <h2 class="section-title">Go deeper.</h2>
+      <p class="section-lede">The docs ship in the repository under <code>docs/</code>, versioned with the release — read them at the tag you are running rather than the website's "latest", which tracks the current official release.</p>
+    </div>
+    <div class="resource-grid fade-up" style="transition-delay: 0.05s">
+      <a href="https://github.com/apache/druid" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Source</span>
+        <span class="r-title">apache/druid on GitHub</span>
+        <span class="r-url">github.com/apache/druid</span>
+      </a>
+      <a href="https://github.com/apache/druid/tree/druid-39.0.0/docs/design" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Docs</span>
+        <span class="r-title">Architecture and service design (39.0.0)</span>
+        <span class="r-url">github.com/apache/druid/tree/druid-39.0.0/docs/design</span>
+      </a>
+      <a href="https://github.com/apache/druid/tree/druid-39.0.0/docs/ingestion" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Docs</span>
+        <span class="r-title">Ingestion methods and specs</span>
+        <span class="r-url">github.com/apache/druid/tree/druid-39.0.0/docs/ingestion</span>
+      </a>
+      <a href="https://github.com/apache/druid/tree/druid-39.0.0/docs/multi-stage-query" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Docs</span>
+        <span class="r-title">Multi-stage query — SQL-based ingestion</span>
+        <span class="r-url">github.com/apache/druid/tree/druid-39.0.0/docs/multi-stage-query</span>
+      </a>
+      <a href="https://github.com/apache/druid/tree/master/docs/release-info" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Reference</span>
+        <span class="r-title">Release notes, upgrade notes, migration guides</span>
+        <span class="r-url">github.com/apache/druid/tree/master/docs/release-info</span>
+      </a>
+      <a href="https://druid.apache.org" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Project home</span>
+        <span class="r-title">Apache Druid</span>
+        <span class="r-url">druid.apache.org</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">know.2nth.ai</div>
+    <p class="footer-tagline">The operational intelligence layer for the modern stack.</p>
+    <div class="footer-links">
+      <a href="../../../index.html">Skills tree</a>
+      <a href="./">Analytics sub-hub</a>
+      <a href="https://github.com/apache/druid" target="_blank" rel="noopener">apache/druid ↗</a>
+    </div>
+    <p class="footer-copy">© 2026 2nth.ai · Built in South Africa — Globally relevant · Last reviewed: 2026-11-30</p>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  }
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script src="/gate.js" defer></script>
+</body>
+</html>

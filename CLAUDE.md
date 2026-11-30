@@ -8,7 +8,12 @@ Sibling sites in the ecosystem:
 - **2nth.ai** — framework / GTM site (Human + AI = 2ⁿ)
 - **dev.2nth.ai** — partner / Gridline / openBUILD AI source content (Construction domain pulls from here)
 - **2nth.io** — compute infrastructure layer
+- **2nth.me** — personal / profile surface
+- **2nth.org** — non-commercial / community surface
+- **pay.2nth.ai** — payments surface
 - **imbila.ai** — parent consultancy brand
+
+Leaves here are source material those properties draw on, so a factual error in this repo propagates. Accuracy and voice matter beyond this site.
 
 ### Related repos that are NOT this one
 
@@ -46,23 +51,44 @@ know-2nth/
 ├── index.html                # root: 12 top-level domain cards
 ├── about.html                # access model + how the site works
 ├── join.html                 # "Stay in touch" lead capture → 2nth CRM (crm-form.js)
+├── ask.html                  # natural-language search over the tree
 ├── gate.js                   # tier-gate hook, loaded on every leaf, currently inert
-├── og-image.jpg              # 1200×630 OG / Twitter card
-├── og-image.svg              # source for the OG image
+├── crm-form.js               # posts /join to crm.2nth.app
+├── agent-index.json          # GENERATED — machine index the MCP server searches
+├── llms.txt                  # GENERATED — plain-text index of the tree
+├── og-image.jpg / .svg       # 1200×630 OG / Twitter card + source
 ├── _redirects                # Cloudflare Pages redirects
-├── google-adk-explainer.md   # canonical source markdown for ADK leaf (PR #17)
+├── wrangler.toml             # Cloudflare Pages / Functions config
+├── LICENSE                   # MIT
+├── *-explainer.md, *.md      # canonical source markdown for specific leaves
+├── scripts/
+│   └── gen-agent-index.mjs   # regenerates agent-index.json + llms.txt from the HTML
+├── functions/                # Cloudflare Pages Functions (agent-fetch + MCP server)
+├── briefings/                # CEO/CTO-level opinion pieces, own index.html
+├── lab/                      # interactive demos (a2ui, decision-gate, tree-race)
+├── claude/                   # Claude-specific landing surface
+├── diagrams/                 # standalone interactive diagrams (omarchy/)
 └── explainers/
     ├── agents/        # Frameworks, Protocols, Models, Inference (the strategic priority)
-    ├── biz/           # ERP, CRM, HR — has erp/ and crm/ sub-hubs
+    ├── biz/           # ERP, CRM, HR — has bpm/, crm/, ecm/, erp/, hr/ sub-hubs
     ├── construction/  # openBIM + Gridline / openBUILD AI partner-anchored
     ├── data/          # analytics/, warehousing/, engineering/ sub-hubs
     ├── design/        # tokens, components, motion, AI-assisted design
+    ├── fin/           # financial services
+    ├── health/        # private practice management + ambient AI scribes
+    ├── leg/           # legal — data privacy, IP, commercial, corporate, disputes, employment
+    ├── media/         # voice / TTS / STT landscape
     ├── partners/      # co-branded leaves (no hub yet, not on root grid)
-    ├── people/        # coaching, leadership, typologies/
-    └── tech/          # cloudflare/, google/, microsoft/, frappe/, runtime/, android-hce/, embedded/, frameworks/
+    ├── people/        # ai-roles/, typologies/ — coaching and leadership still stubs
+    ├── software/      # the practice of building software with agents
+    ├── tech/          # cloudflare/, google/, microsoft/, frappe/, oracle/, runtime/,
+    │                  # android-hce/, embedded/, frameworks/
+    └── tools/         # runtime and tooling decision leaves
 ```
 
-Five additional domains exist on the root grid as cards but have **no folder yet**: `edu`, `fin`, `health`, `iot`, `leg`. Building any of them out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful.
+Two domains exist on the root grid as cards but have **no folder yet**: `edu` and `iot`. (`fin`, `health` and `leg` have shipped.) Building one out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful.
+
+**`explainers/tech/embedded/` and `explainers/data/engineering/` hold leaves but have no `index.html` hub**, so a directory link to either 404s. Same for `explainers/partners/`. Either ship a hub or link leaves directly.
 
 ## How leaves are built
 
@@ -98,7 +124,7 @@ Both work; pick whichever the surrounding hub uses. **Stubs use the `soon` modif
 - **JetBrains Mono** — code, labels, badges, nav brand
 
 ### Theme
-- Dark mode is default (`data-theme="dark"`)
+- **The tree is split on the default and the doc used to claim otherwise.** As of 2026-11-30 the `<html>` tag is `data-theme="dark"` on 119 pages under `explainers/` and `briefings/`, and `data-theme="light"` on 120 — root `index.html` is light, `about`/`join`/`ask` are dark. A first-time visitor with no `localStorage` therefore sees the theme flip as they navigate. **Unresolved:** pick one and sweep. Until then, match whatever the leaf you copied uses rather than switching it.
 - Light mode toggle persists via localStorage
 - All colours come from CSS custom properties — never hardcode hex in body markup. Define new tokens at `:root` if needed.
 
@@ -151,6 +177,12 @@ Same voice system as imbila.ai:
 - South African voice — natural, not performative
 - Technical depth without jargon gatekeeping
 - Sources-validated: cite primary sources only in the Resources section
+
+## Weekly maintenance routine
+
+A scheduled job opens a `chore/weekly-<YYYY-MM-DD>` PR each Sunday: audit one slice of the tree for drift, then author a few leaves from the `soon` backlog. It never merges — a human reviews the preview and merges.
+
+**Before authoring anything, list the open `chore/weekly-*` PRs and read what they already claim.** Each weekly branch is cut from `main`, so two runs that pick the same stub produce two separate implementations of the same leaf against the same hub card, and whichever merges second conflicts. Pick a slice and a set of stubs no open PR has taken, and say which in the PR body.
 
 ## Daily workflow
 

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Context / Eval Engineer — know.2nth.ai</title>
+<meta name="description" content="The context and eval engineer: the discipline that absorbed prompt engineering. Retrieval design, tool-catalogue design, context budgeting, and the eval harness that makes any of it measurable. What the job actually owns, how to hire for it, and when you don't need one.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/explainers/people/ai-roles/context-engineer">
+<meta property="og:title" content="Context / Eval Engineer — know.2nth.ai">
+<meta property="og:description" content="The role that absorbed prompt engineering. Retrieval design, tool catalogues, context budgets and eval harnesses — what the job owns, how to hire for it, and when you don't need one.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai — The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Context / Eval Engineer — know.2nth.ai">
+<meta name="twitter:description" content="The role that absorbed prompt engineering. Retrieval design, tool catalogues, context budgets and eval harnesses — what the job owns, how to hire for it, and when you don't need one.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23F43F5E' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23FB7185' stroke-width='1.3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0B1120; --ink-deep: #060A14; --navy: #121D33;
+    --blue: #2563EB; --blue-glow: #3B82F6;
+    --sky: #38BDF8; --sky-muted: #7DD3FC;
+    --paper: #F8FAFC; --mist: #E2E8F0; --slate: #94A3B8;
+    --warm: #F59E0B; --warm-glow: #FBBF24; --warm-soft: rgba(245, 158, 11, 0.12);
+    --green: #10B981; --green-soft: rgba(16, 185, 129, 0.12);
+    --violet: #8B5CF6; --violet-soft: rgba(139, 92, 246, 0.12);
+    --rose: #F43F5E; --rose-glow: #FB7185; --rose-soft: rgba(244, 63, 94, 0.12);
+    --bg: var(--ink); --bg-raised: var(--navy);
+    --bg-card: rgba(18, 29, 51, 0.7); --bg-card-hover: rgba(244, 63, 94, 0.06);
+    --text-primary: var(--paper); --text-secondary: var(--slate);
+    --text-muted: #64748B;
+    --border: rgba(148, 163, 184, 0.1); --border-hover: rgba(244, 63, 94, 0.3);
+    --max-w: 1200px; --read-w: 760px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 100px;
+    --domain: var(--rose); --domain-glow: var(--rose-glow);
+  }
+  [data-theme="light"] {
+    --bg: #F1F5F9; --bg-raised: #FFFFFF;
+    --bg-card: rgba(255, 255, 255, 0.85); --bg-card-hover: rgba(244, 63, 94, 0.04);
+    --text-primary: var(--ink); --text-secondary: #475569; --text-muted: #94A3B8;
+    --border: rgba(15, 23, 42, 0.08); --border-hover: rgba(244, 63, 94, 0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .glow-orb.rose { width: 600px; height: 600px; background: var(--rose); top: -200px; right: -100px; }
+  .glow-orb.warm { width: 500px; height: 500px; background: var(--warm); bottom: 20%; left: -150px; }
+  [data-theme="light"] .glow-orb { opacity: 0.04; }
+
+  nav { position: sticky; top: 0; z-index: 100; padding: 0 24px; backdrop-filter: blur(20px) saturate(1.4); background: rgba(11, 17, 32, 0.75); border-bottom: 1px solid var(--border); }
+  [data-theme="light"] nav { background: rgba(241, 245, 249, 0.8); }
+  .nav-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+  .nav-brand-mark { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; background: linear-gradient(135deg, var(--rose), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+  .nav-brand-sub { font-size: 12px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; padding-left: 10px; border-left: 1px solid var(--border); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--rose-glow); }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: all 0.2s; }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--rose-glow); }
+
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .read { max-width: var(--read-w); }
+  .crumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; padding: 28px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .crumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .crumb a:hover { color: var(--rose-glow); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-current { color: var(--text-secondary); }
+
+  .hero { padding: 48px 0 64px; }
+  .hero .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px; }
+  .hero .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 12px var(--rose); }
+  .hero h1 { font-size: clamp(40px, 6vw, 66px); font-weight: 800; line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; max-width: 16ch; }
+  .hero h1 .gradient { background: linear-gradient(135deg, var(--rose), var(--rose-glow), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .sub { font-size: 18px; color: var(--text-secondary); max-width: 680px; line-height: 1.65; font-weight: 300; margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border); color: var(--text-secondary); letter-spacing: 0.5px; }
+  .pill.accent { background: var(--rose-soft); color: var(--rose-glow); border-color: rgba(244, 63, 94, 0.25); }
+
+  section { padding: 52px 0; position: relative; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 14px; }
+  .section-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.8px; margin-bottom: 18px; line-height: 1.2; }
+  .section-lede { font-size: 16px; color: var(--text-secondary); max-width: var(--read-w); line-height: 1.75; font-weight: 300; margin-bottom: 32px; }
+  .prose p { font-size: 16px; color: var(--text-secondary); line-height: 1.75; max-width: var(--read-w); margin-bottom: 18px; }
+  .prose p strong { color: var(--text-primary); font-weight: 600; }
+  .prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--bg-card); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: var(--rose-glow); }
+
+  .info-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px 32px; max-width: var(--read-w); margin-bottom: 20px; }
+  .info-card.amber { border-left: 3px solid var(--warm); }
+  .info-card.rose { border-left: 3px solid var(--rose); }
+  .info-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .info-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+
+  .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; max-width: 1100px; }
+  .type-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 22px; transition: all 0.3s; }
+  .type-card:hover { border-color: var(--border-hover); }
+  .type-card .num { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; background: linear-gradient(135deg, var(--rose), var(--rose-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 8px; }
+  .type-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.2px; }
+  .type-card .triad { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; display: block; }
+  .type-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
+  .type-card .arrows { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); display: flex; gap: 14px; }
+  .type-card .arrows .grow { color: var(--green); }
+  .type-card .arrows .stress { color: var(--rose); }
+
+  .triad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: var(--read-w); }
+  .triad { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 24px; }
+  .triad-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 8px; }
+  .triad h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .triad .types-list { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--rose-glow); margin-bottom: 12px; }
+  .triad p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+  .compare-wrap { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; max-width: var(--read-w); margin-bottom: 20px; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare th, .compare td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare thead th { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--rose-glow); background: rgba(244, 63, 94, 0.04); }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td { color: var(--text-secondary); }
+  .compare td code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: var(--rose-glow); }
+
+  .gotcha-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .gotcha { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--rose); border-radius: var(--radius-md); padding: 18px 22px; }
+  .gotcha strong { display: block; color: var(--text-primary); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .gotcha p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .connect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .connect-node { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; transition: all 0.3s; text-decoration: none; color: inherit; display: block; }
+  .connect-node:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+  .connect-node.soon { cursor: default; opacity: 0.72; }
+  .connect-node.soon:hover { border-color: var(--border); background: var(--bg-card); }
+  .connect-node .tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 6px; }
+  .connect-node .skill { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .connect-node .why { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .resource { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; text-decoration: none; transition: all 0.3s; display: flex; flex-direction: column; gap: 4px; }
+  .resource:hover { border-color: var(--border-hover); }
+  .resource .r-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .resource .r-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .resource .r-url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--rose-glow); word-break: break-all; }
+
+  .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: var(--read-w); }
+  @media (max-width: 720px) { .decision-grid { grid-template-columns: 1fr; } }
+  .decision-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 24px; }
+  .decision-card.use { border-left: 3px solid var(--green); }
+  .decision-card.skip { border-left: 3px solid var(--rose); }
+  .decision-card h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .decision-card.use h4 { color: var(--green); }
+  .decision-card.skip h4 { color: var(--rose); }
+  .decision-card ul { list-style: none; padding: 0; }
+  .decision-card li { font-size: 13px; color: var(--text-secondary); line-height: 1.6; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .decision-card li:last-child { border-bottom: none; }
+
+  footer { padding: 60px 0 40px; border-top: 1px solid var(--border); text-align: center; margin-top: 40px; }
+  .footer-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; background: linear-gradient(135deg, var(--rose), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--rose-glow); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) { .nav-brand-sub { display: none; } .nav-link { display: none; } .compare { font-size: 12px; } .compare th, .compare td { padding: 10px 12px; } }
+
+  *, *::before, *::after { transition-property: background-color, border-color, color, box-shadow; transition-duration: 0.3s; transition-timing-function: ease; }
+</style>
+</head>
+<body>
+
+<div class="glow-orb rose"></div>
+<div class="glow-orb warm"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../../index.html" class="nav-brand">
+      <span class="nav-brand-mark">know.2nth.ai</span>
+      <span class="nav-brand-sub">people/ai-roles/context-engineer</span>
+    </a>
+    <div class="nav-right">
+      <a href="../" class="nav-link">&larr; AI roles</a>
+      <a href="../../../index.html#domains" class="nav-link">Tree</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#x2600;&#xFE0F;</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="crumb">
+    <a href="../../../index.html">know.2nth.ai</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="../../../index.html#domains">People</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="../">ai-roles</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <span class="crumb-current">Context / Eval Engineer</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up"><span class="dot"></span> people/ai-roles &middot; Context / Eval Engineer &middot; Skill Leaf</div>
+    <h1 class="fade-up" style="transition-delay: 0.05s">
+      The job is engineering state, <span class="gradient">not writing instructions.</span>
+    </h1>
+    <p class="sub fade-up" style="transition-delay: 0.1s">
+      Prompt engineering was a real skill for about three years. Then models got good enough that the clever phrasing stopped mattering and the hard part moved: deciding what goes into the context window on every turn of a long-running agent, and proving with an eval harness that your decision was better than the last one. That is a different job, with different artefacts, and it is an engineering job.
+    </p>
+    <div class="hero-meta fade-up" style="transition-delay: 0.15s">
+      <span class="pill accent">Live</span>
+      <span class="pill">Absorbed prompt engineering</span>
+      <span class="pill">Retrieval &middot; tools &middot; evals</span>
+      <span class="pill">Engineering, not writing</span>
+      <span class="pill">Title still unsettled</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 WHAT IT IS -->
+<section id="what">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">01 &middot; What it is</div>
+      <h2 class="section-title">Curating what the model sees, every turn.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Anthropic's engineering team put the distinction about as cleanly as it can be put: prompt engineering is about writing good instructions; context engineering covers <em>everything</em> that lands in the context window at inference time &mdash; the system prompt, the tool definitions, the message history, retrieved documents, memory files, the lot. And where writing a prompt is a discrete task you finish, context engineering is iterative: "the curation phase happens each time we decide what to pass to the model."</p>
+      <p>The organising question of the role is therefore not "what should I tell the model" but <strong>"what configuration of context is most likely to generate the desired behaviour"</strong> &mdash; and then, crucially, how do we know. A context engineer who cannot measure a change is a person with opinions.</p>
+      <p>The economic premise underneath it is that context is scarce. As token counts rise, recall accuracy falls &mdash; Anthropic calls this <strong>context rot</strong> &mdash; and because transformer attention is pairwise, every token spends from a finite attention budget. So context is "a finite resource with diminishing marginal returns", and the target is "the smallest possible set of high-signal tokens that maximise the likelihood of some desired outcome." Most of the craft is subtraction.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>Why this is not a rebranding exercise</h4>
+      <p>Prompt engineering produced a string. Context engineering produces a <em>system</em>: a retrieval layer with latency and relevance characteristics, a tool catalogue with an interface contract, a compaction policy, a memory format, and a test suite that scores the whole thing against recorded cases. Those are code artefacts with owners, reviews and regressions. The reason the title keeps changing is that the industry worked out it had hired a writer for an engineering problem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 WHAT THE ROLE OWNS -->
+<section id="owns">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">02 &middot; What the role owns</div>
+      <h2 class="section-title">Five artefacts, all of them code.</h2>
+      <p class="section-lede">If you are writing a job spec, write it against these. If none of them has an owner on your team, you have found the gap this role fills.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Artefact</th>
+            <th>The decision it encodes</th>
+            <th>How it fails when unowned</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>System prompt</td><td>Altitude &mdash; specific enough to steer, general enough not to be brittle</td><td>Grows into a thousand-line rulebook of patched edge cases nobody will delete</td></tr>
+          <tr><td>Tool catalogue</td><td>Which tools exist, what they return, how much of the window a result costs</td><td>Overlapping tools; the agent picks wrong; results blow the budget</td></tr>
+          <tr><td>Retrieval layer</td><td>What is pre-loaded versus fetched just in time, and on what identifier</td><td>Everything pre-loaded "to be safe"; recall degrades; latency and cost climb together</td></tr>
+          <tr><td>Context lifecycle</td><td>Compaction, note-taking, sub-agent boundaries on long tasks</td><td>Long sessions degrade, then fail, and nobody can say at which turn</td></tr>
+          <tr><td>Eval harness</td><td>What "better" means, as a number, on recorded cases</td><td>Changes ship on vibes; regressions are found by customers</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.08s">
+      <p><strong>On the system prompt.</strong> The guidance that holds up is to find the "right altitude" &mdash; above hardcoded if-else logic, below vague guidance that assumes context the model does not have. Start minimal, test, then add instructions to fix observed failures rather than imagined ones. Prefer a small set of diverse, canonical examples to an exhaustive list of edge-case rules. The failure mode is always the same direction: a prompt that accreted a paragraph per incident and is now too fragile to touch.</p>
+      <p><strong>On tools.</strong> Tools are the agent's contract with its environment, so they should be token-efficient and clearly scoped &mdash; "self-contained, robust to error, and extremely clear with respect to their intended use." The test is brutally practical: if a human engineer cannot tell which of two tools to use, "an AI agent can't be expected to do better." Bloated, overlapping tool sets are one of the most common failure modes in production agents, and pruning the catalogue is often the highest-leverage change available.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 THE LONG-HORIZON TECHNIQUES -->
+<section id="techniques">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">03 &middot; The long-horizon toolkit</div>
+      <h2 class="section-title">Four techniques, chosen by task shape.</h2>
+      <p class="section-lede">Once an agent runs longer than a single window, something has to give. These are the four documented moves, and the choice between them is the context engineer's most consequential design call.</p>
+    </div>
+    <div class="gotcha-list fade-up" style="transition-delay: 0.05s">
+      <div class="gotcha">
+        <strong>Compaction</strong>
+        <p>Summarise a conversation approaching its limit and restart from the summary. Maximise recall first, then trim. Clearing stale tool results is the light-touch version and often enough on its own. Best fit: conversational flow where continuity matters more than an audit trail.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Structured note-taking</strong>
+        <p>The agent writes notes persisted outside the context window &mdash; a to-do list, a <code>NOTES.md</code> &mdash; and reads them back when needed. Cheap, inspectable, debuggable by a human. Best fit: milestone-driven work where progress must survive a window reset.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Sub-agent architectures</strong>
+        <p>A specialised sub-agent works in a clean window and returns a condensed summary to a lead agent that keeps the plan. The detailed search context never pollutes the coordinator. Best fit: parallel research and anything where exploration is wide but the answer is narrow.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Just-in-time retrieval</strong>
+        <p>Hold lightweight identifiers &mdash; file paths, queries, record IDs &mdash; and load the content at runtime with a tool rather than pre-loading it. Claude Code is the documented hybrid: pre-load a little for speed, explore the rest on demand. Best fit: large corpora where most of it is irrelevant to any given task.</p>
+      </div>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>The default should be "do the simplest thing that works"</h4>
+      <p>This is the part most teams skip. The published guidance is explicitly to start simple and expect that more capable models need <em>less</em> prescriptive engineering, not more. A three-agent architecture with a compaction policy and a memory layer, built for a task a single well-scoped prompt handles, is not sophistication. It is four extra failure modes and a harder thing to evaluate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 THE EVAL HALF -->
+<section id="evals">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">04 &middot; The eval half of the title</div>
+      <h2 class="section-title">The part that makes it engineering.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Everything in the sections above is a hypothesis. Pruning two tools, moving a document from pre-load to just-in-time, raising the compaction threshold &mdash; each one is a change that might help, might do nothing, and might quietly cost you four points of task success in a case nobody tests. Without a harness, the role collapses back into prompt engineering with extra steps: a confident person making untested changes to a critical path.</p>
+      <p>A working harness is unglamorous. A set of recorded cases drawn from real traffic rather than invented. A scoring function per case &mdash; exact match where you can get it, a rubric scored by a model where you cannot, human review on the sample that decides releases. A runner in CI. A results table in version control so a regression is a diff. Teams that have this ship context changes weekly; teams that don't freeze their prompt after the first incident and never touch it again.</p>
+      <p><strong>The honest caveat on model-graded evals:</strong> a model scoring another model's output inherits its biases, and an LLM judge will reliably prefer longer, more confident answers. Calibrate the judge against human labels on a subset before you trust the number, and re-calibrate when you change judge models. An uncalibrated eval score is worse than no score, because people act on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 DECISION -->
+<section id="decision">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">05 &middot; Decision guide</div>
+      <h2 class="section-title">Hire one, or don't.</h2>
+    </div>
+    <div class="decision-grid fade-up" style="transition-delay: 0.05s">
+      <div class="decision-card use">
+        <h4>You need this role when</h4>
+        <ul>
+          <li>You run an agent in production that takes actions with consequences &mdash; writes to a system of record, spends money, talks to customers.</li>
+          <li>Sessions run long enough that context management is an architecture decision rather than a configuration value.</li>
+          <li>Your retrieval layer has become the thing that determines answer quality, and nobody owns whether it is working.</li>
+          <li>You cannot currently answer "is this week's version better than last week's" with a number.</li>
+          <li>The tool catalogue has grown past the point where a new engineer can tell which tool to call.</li>
+          <li>Model costs are rising faster than usage &mdash; almost always a context-budget problem wearing a finance costume.</li>
+        </ul>
+      </div>
+      <div class="decision-card skip">
+        <h4>Skip it when</h4>
+        <ul>
+          <li><strong>You have one chat feature and a short prompt.</strong> A good backend engineer who reads the model docs is enough. Hiring a specialist signals seriousness you cannot yet use.</li>
+          <li><strong>You have no traffic.</strong> Evals need real cases. Before you have users, you are tuning against your own imagination, and a specialist will tune harder and be wronger.</li>
+          <li>The actual problem is data quality or a missing integration. Context engineering cannot retrieve a document that was never ingested, and it is an expensive way to discover that.</li>
+          <li>You would hire for the title rather than the artefacts. "Context engineer" with no eval harness in the job spec is a prompt engineer with a raise.</li>
+          <li>Your platform team already owns retrieval, tools and evals and simply hasn't named it. Naming it is free; adding a headcount beside it is not.</li>
+          <li>You want someone to make the model behave without changing the product. That is not a role, that is a wish.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SA CONTEXT -->
+<section id="sa">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">06 &middot; South African context</div>
+      <h2 class="section-title">The skill is local; the title is imported.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p><strong>Nobody is advertising this role by name here yet</strong>, and that is an opportunity rather than a problem. The capability exists in local teams &mdash; it is sitting inside senior backend and data engineers who have been quietly running the retrieval layer and arguing about whether the agent got better. Promote and name it before a London recruiter does. The pool you are competing in for anyone with the title on their CV is global and dollar-denominated; the pool for "senior engineer who can learn this in a quarter" is local and reachable.</p>
+      <p><strong>POPIA makes the context window a processing decision.</strong> Every document your retrieval layer pulls in is personal information you have transferred to a model provider, usually offshore. That means minimisation is not only a token-budget argument &mdash; it is the lawful basis argument too, and the two happen to point the same way. The context engineer is the person who can say exactly which fields reach the provider on a given turn, which is precisely what an operator agreement and a PAIA request both need. Have them write it down; it is the cheapest compliance artefact you will ever produce.</p>
+      <p><strong>Context budgets are FX exposure.</strong> Token spend is billed in US dollars and a context window that quietly doubled is a rand cost that quietly doubled, on top of whatever the currency did. Compaction policy and just-in-time retrieval are the two levers that actually move that number. For an SA business running an agent at volume, this role frequently pays for itself out of the model bill alone &mdash; which is a much easier case to make internally than "better answers".</p>
+      <p><strong>The honest read on seniority.</strong> This is not a graduate role. It needs someone who has debugged a distributed system, because that is what a multi-turn agent with retrieval and tools is. Hiring junior into it produces elaborate architectures with no evals. If the budget is junior, hire a backend engineer and give the context ownership to a senior who already has it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CONNECTIONS -->
+<section id="connect">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">07 &middot; Connections</div>
+      <h2 class="section-title">Where this leaf links.</h2>
+    </div>
+    <div class="connect-grid fade-up" style="transition-delay: 0.05s">
+      <a href="forward-deployed-engineer.html" class="connect-node">
+        <span class="tag">people/ai-roles/forward-deployed-engineer</span>
+        <div class="skill">Forward Deployed Engineer</div>
+        <div class="why">The sibling role. The FDE owns the deployment inside a customer; the context engineer owns whether the thing being deployed actually works. On small teams they are the same person, and that person burns out.</div>
+      </a>
+      <a href="../../agents/effective-agents.html" class="connect-node">
+        <span class="tag">agents/effective-agents</span>
+        <div class="skill">Building effective agents</div>
+        <div class="why">The architectural patterns this role chooses between. Read it before designing a sub-agent topology &mdash; most of the time the answer is a simpler pattern than the one you reached for.</div>
+      </a>
+      <a href="../../agents/mcp.html" class="connect-node">
+        <span class="tag">agents/mcp</span>
+        <div class="skill">Model Context Protocol</div>
+        <div class="why">How the tool catalogue gets defined and served in practice. MCP makes tools easy to add, which makes catalogue discipline a job rather than a default.</div>
+      </a>
+      <a href="../../data/engineering/chonkie.html" class="connect-node">
+        <span class="tag">data/engineering/chonkie</span>
+        <div class="skill">Chonkie</div>
+        <div class="why">Chunking is where retrieval quality is won or lost. The context engineer specifies the strategy; this is the layer that implements it.</div>
+      </a>
+      <a href="../index.html" class="connect-node">
+        <span class="tag">people/ai-roles</span>
+        <div class="skill">AI roles hub</div>
+        <div class="why">The rest of the band &mdash; the AI product manager, the agent manager, and the harder question of which of these titles survive contact with a real org chart.</div>
+      </a>
+      <a href="../../agents/index.html" class="connect-node">
+        <span class="tag">agents</span>
+        <div class="skill">Agents domain</div>
+        <div class="why">The technical half of this role's remit. Frameworks, protocols, models and inference &mdash; the material a context engineer is making trade-offs across.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">08 &middot; Resources</div>
+      <h2 class="section-title">Go deeper.</h2>
+      <p class="section-lede">There is very little primary writing on this role as a role. There is good primary writing on the practice, and it is the same material a candidate should have read.</p>
+    </div>
+    <div class="resource-grid fade-up" style="transition-delay: 0.05s">
+      <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary source</span>
+        <span class="r-title">Effective context engineering for AI agents</span>
+        <span class="r-url">anthropic.com/engineering/effective-context-engineering-for-ai-agents</span>
+      </a>
+      <a href="https://www.anthropic.com/engineering" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary source</span>
+        <span class="r-title">Anthropic engineering blog</span>
+        <span class="r-url">anthropic.com/engineering</span>
+      </a>
+      <a href="https://modelcontextprotocol.io" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Specification</span>
+        <span class="r-title">Model Context Protocol</span>
+        <span class="r-url">modelcontextprotocol.io</span>
+      </a>
+      <a href="../../agents/effective-agents.html" class="resource">
+        <span class="r-kind">In this tree</span>
+        <span class="r-title">Building effective agents</span>
+        <span class="r-url">know.2nth.ai/explainers/agents/effective-agents</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">know.2nth.ai</div>
+    <p class="footer-tagline">The operational intelligence layer for the modern stack.</p>
+    <div class="footer-links">
+      <a href="../../../index.html">Skills tree</a>
+      <a href="../">AI roles</a>
+      <a href="../../agents/index.html">Agents domain</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 2nth.ai &middot; Built in South Africa &mdash; Globally relevant &middot; Last reviewed: 2026-11-30</p>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  }
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script src="/gate.js" defer></script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Analytics — know.2nth.ai</title>
-<meta name="description" content="The Analytics sub-hub of the 2nth data domain. Five BI tools — Superset, Metabase, Evidence, Druid, Grafana — with Superset as the default for new builds.">
+<meta name="description" content="The Analytics sub-hub of the 2nth data domain. Six BI tools — Superset, Tableau, Metabase, Evidence, Druid, Grafana — with Superset as the default for new builds.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="know.2nth.ai">
 <meta property="og:url" content="https://know.2nth.ai/explainers/data/analytics/">
 <meta property="og:title" content="Analytics — know.2nth.ai">
-<meta property="og:description" content="The Analytics sub-hub of the 2nth data domain. Five BI tools — Superset, Metabase, Evidence, Druid, Grafana — with Superset as the default for new builds.">
+<meta property="og:description" content="The Analytics sub-hub of the 2nth data domain. Six BI tools — Superset, Tableau, Metabase, Evidence, Druid, Grafana — with Superset as the default for new builds.">
 <meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="know.2nth.ai — The Knowledge Tree">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Analytics — know.2nth.ai">
-<meta name="twitter:description" content="The Analytics sub-hub of the 2nth data domain. Five BI tools — Superset, Metabase, Evidence, Druid, Grafana — with Superset as the default for new builds.">
+<meta name="twitter:description" content="The Analytics sub-hub of the 2nth data domain. Six BI tools — Superset, Tableau, Metabase, Evidence, Druid, Grafana — with Superset as the default for new builds.">
 <meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -303,14 +303,14 @@
   <div class="container">
     <div class="eyebrow fade-up"><span class="dot"></span> data/analytics · Sub-domain hub</div>
     <h1 class="fade-up" style="transition-delay: 0.05s">
-      Five BI tools.<br><span class="gradient">One default.</span>
+      Six BI tools.<br><span class="gradient">One default.</span>
     </h1>
     <p class="sub fade-up" style="transition-delay: 0.1s">
-      Apache Superset is the 2nth default for new builds — open-source, self-hosted, and flexible enough to cover most BI needs without a per-seat licensing conversation. Metabase, Evidence, Druid, and Grafana are mapped for the cases where Superset isn't the right shape.
+      Apache Superset is the 2nth default for new builds — open-source, self-hosted, and flexible enough to cover most BI needs without a per-seat licensing conversation. Tableau, Evidence and Druid cover the cases where Superset isn't the right shape: an existing Salesforce estate, reports authored as reviewable code, and sub-second aggregation over event streams.
     </p>
     <div class="hub-stats fade-up" style="transition-delay: 0.15s">
-      <div class="hub-stat"><div class="num">5</div><div class="label">Tools</div></div>
-      <div class="hub-stat"><div class="num">1</div><div class="label">Live explainer</div></div>
+      <div class="hub-stat"><div class="num">6</div><div class="label">Tools</div></div>
+      <div class="hub-stat"><div class="num">4</div><div class="label">Live explainers</div></div>
     </div>
   </div>
 </section>
@@ -321,7 +321,7 @@
     <div class="fade-up">
       <div class="hub-label">01 · Tools</div>
       <h2 class="hub-title">The analytics toolkit.</h2>
-      <p class="hub-lede">Six tools that cover different points on the BI spectrum — from full-featured SQL exploration to enterprise-grade dashboarding to code-first reporting to real-time OLAP. Superset and Tableau are live; the rest land as content ships.</p>
+      <p class="hub-lede">Six tools that cover different points on the BI spectrum — from full-featured SQL exploration to enterprise-grade dashboarding to code-first reporting to real-time OLAP. Superset, Tableau, Evidence and Druid are live; Metabase and Grafana land as content ships.</p>
     </div>
 
     <div class="svc-grid fade-up" style="transition-delay: 0.03s">
@@ -353,23 +353,23 @@
         <p>Self-service BI with a friendlier learning curve. Point-and-click questions, embeddable dashboards, and a community edition that covers most small-to-mid reporting needs without writing SQL.</p>
       </div>
 
-      <div class="svc-card soon">
+      <a href="evidence.html" class="svc-card">
         <div class="svc-head">
           <div class="svc-name">Evidence</div>
-          <span class="svc-state stub">Stub</span>
+          <span class="svc-state live">Live</span>
         </div>
         <span class="svc-path">data/analytics/evidence</span>
-        <p>Code-first BI with markdown reports. Write SQL in .md files, generate interactive pages, version control your dashboards alongside your dbt models. For teams that live in the IDE.</p>
-      </div>
+        <p>BI as code. Reports are markdown files with SQL blocks and Markdoc components, reviewed in pull requests and queryable by an agent. Read the leaf before you commit: the product is now a hosted platform, and the self-hosted subset is rendering plus HTTP Basic Auth.</p>
+      </a>
 
-      <div class="svc-card soon">
+      <a href="druid.html" class="svc-card">
         <div class="svc-head">
           <div class="svc-name">Apache Druid</div>
-          <span class="svc-state stub">Stub</span>
+          <span class="svc-state live">Live</span>
         </div>
         <span class="svc-path">data/analytics/druid</span>
-        <p>Real-time OLAP for sub-second queries on event streams. Not a BI tool in the traditional sense — more the engine underneath one. Pairs with Superset as the query backend for high-cardinality, time-series-heavy workloads.</p>
-      </div>
+        <p>Real-time OLAP for sub-second aggregations on event streams. Not a BI tool — the engine underneath one. Pairs with Superset for high-cardinality, time-partitioned workloads, and costs you seven services, a metadata store, deep storage and ZooKeeper to run.</p>
+      </a>
 
       <div class="svc-card soon">
         <div class="svc-head">
