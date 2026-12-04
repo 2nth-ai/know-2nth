@@ -260,7 +260,7 @@ Honest two-sided guidance.
 
 ---
 
-## 08 · Imbila Perspective
+## 08 · 2nth Perspective
 
 Where ADK fits in our delivery model — and where it doesn't.
 
@@ -314,4 +314,4 @@ Where third-party comparisons are cited (framework comparisons in section 04, de
 
 ---
 
-*Imbila.AI — AI Strategy & Implementation That Actually Delivers ROI · Johannesburg, South Africa · [imbila.ai](https://imbila.ai)*
+*2nth.ai — AI engineering practice · Built in South Africa · [2nth.ai](https://2nth.ai)*

@@ -129,7 +129,7 @@ For the factory: treat Antigravity as a **proprietary-runtime, agent-driveable p
 
 ---
 
-## 08 · Imbila Perspective
+## 08 · 2nth Perspective
 
 **Enterprise.** The proprietary compiled runtime and Research Preview status matter for procurement and POPIA reviews — Antigravity is a velocity tool and MCP host, not a self-hostable dependency you can audit end-to-end. For SA clients with data-residency constraints, note that Managed Agents run in Google-managed Linux environments; the in-country / open-weights path (Gemma runtime) is roadmap, not shipped. Treat the Gemini Enterprise Agent Platform connection as the route to keep workloads inside an existing Google Cloud project.
 
