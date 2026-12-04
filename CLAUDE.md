@@ -8,7 +8,7 @@ Sibling sites in the ecosystem:
 - **2nth.ai** — framework / GTM site (Human + AI = 2ⁿ)
 - **dev.2nth.ai** — partner / Gridline / openBUILD AI source content (Construction domain pulls from here)
 - **2nth.io** — compute infrastructure layer
-- **imbila.ai** — parent consultancy brand
+- **imbila.ai** — retired Dec 2026 (domain lapsed). 2nth.ai is the only brand; do not link to imbila.ai
 
 ### Related repos that are NOT this one
 
@@ -144,7 +144,7 @@ History: gating was switched on for decision leaves on 2026-05-17 (`/explainers/
 
 ## Voice
 
-Same voice system as imbila.ai:
+Voice system:
 - Sharp, experienced colleague — not a corporate brochure
 - Anti-hype: no "cutting-edge", "revolutionary", "paradigm shift"
 - Honest decision guides — tell people when NOT to use the technology
