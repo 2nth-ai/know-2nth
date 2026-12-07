@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frappe Suite — know.2nth.ai</title>
+<meta name="description" content="Frappe Suite — Drive, Writer, Sheets, Slides, Meet, Mail and Calendar consolidated into one AGPL v3 app. As at December 2026 it is work-in-progress, pre-1.0, with no published release. The honest read on the destructive migration from the standalone apps, the archived frappe/drive, and what it means for a South African organisation under FX and POPIA pressure.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/explainers/tech/frappe/suite">
+<meta property="og:title" content="Frappe Suite — know.2nth.ai">
+<meta property="og:description" content="Frappe Suite — Drive, Writer, Sheets, Slides, Meet, Mail and Calendar consolidated into one AGPL v3 app. As at December 2026 it is work-in-progress, pre-1.0, with no published release. The honest read on the destructive migration from the standalone apps, the archived frappe/drive, and what it means for a South African organisation under FX and POPIA pressure.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai — The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Frappe Suite — know.2nth.ai">
+<meta name="twitter:description" content="Frappe Suite — Drive, Writer, Sheets, Slides, Meet, Mail and Calendar consolidated into one AGPL v3 app. As at December 2026 it is work-in-progress, pre-1.0, with no published release. The honest read on the destructive migration from the standalone apps, the archived frappe/drive, and what it means for a South African organisation under FX and POPIA pressure.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%233B82F6' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%2338BDF8' stroke-width='1.3'/%3E%3Cline x1='16' y1='3' x2='16' y2='7' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='16' y1='25' x2='16' y2='29' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='3' y1='16' x2='7' y2='16' stroke='%2338BDF8' stroke-width='1.2'/%3E%3Cline x1='25' y1='16' x2='29' y2='16' stroke='%2338BDF8' stroke-width='1.2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0B1120; --ink-deep: #060A14; --navy: #121D33;
+    --blue: #2563EB; --blue-glow: #3B82F6;
+    --sky: #38BDF8; --sky-muted: #7DD3FC;
+    --paper: #F8FAFC; --mist: #E2E8F0; --slate: #94A3B8;
+    --warm: #F59E0B; --warm-glow: #FBBF24; --warm-soft: rgba(245, 158, 11, 0.12);
+    --green: #10B981; --green-soft: rgba(16, 185, 129, 0.12);
+    --violet: #8B5CF6; --violet-soft: rgba(139, 92, 246, 0.12);
+    --rose: #F43F5E; --rose-soft: rgba(244, 63, 94, 0.12);
+    --bg: var(--ink); --bg-raised: var(--navy);
+    --bg-card: rgba(18, 29, 51, 0.7); --bg-card-hover: rgba(37, 99, 235, 0.06);
+    --text-primary: var(--paper); --text-secondary: var(--slate);
+    --text-muted: #64748B;
+    --border: rgba(148, 163, 184, 0.1); --border-hover: rgba(56, 189, 248, 0.3);
+    --max-w: 1200px; --read-w: 760px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 100px;
+  }
+  [data-theme="light"] {
+    --bg: #F1F5F9; --bg-raised: #FFFFFF;
+    --bg-card: rgba(255, 255, 255, 0.85); --bg-card-hover: rgba(37, 99, 235, 0.04);
+    --text-primary: var(--ink); --text-secondary: #475569; --text-muted: #94A3B8;
+    --border: rgba(15, 23, 42, 0.08); --border-hover: rgba(37, 99, 235, 0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text-primary);
+    line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+  }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .glow-orb.blue { width: 600px; height: 600px; background: var(--blue); top: -200px; right: -100px; }
+  .glow-orb.sky { width: 500px; height: 500px; background: var(--sky); bottom: 20%; left: -150px; }
+  [data-theme="light"] .glow-orb { opacity: 0.04; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100; padding: 0 24px;
+    backdrop-filter: blur(20px) saturate(1.4);
+    background: rgba(11, 17, 32, 0.75);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="light"] nav { background: rgba(241, 245, 249, 0.8); }
+  .nav-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+  .nav-brand-mark {
+    font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-brand-sub {
+    font-size: 12px; color: var(--text-muted);
+    letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500;
+    padding-left: 10px; border-left: 1px solid var(--border);
+  }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--sky); }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border); color: var(--text-secondary);
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; font-size: 16px; transition: all 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--sky); }
+
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .read { max-width: var(--read-w); }
+
+  .crumb {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted);
+    letter-spacing: 0.5px; padding: 28px 0 0;
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .crumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .crumb a:hover { color: var(--sky); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-current { color: var(--text-secondary); }
+
+  .hero { padding: 48px 0 64px; }
+  .hero .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--sky);
+    margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px;
+  }
+  .hero .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue-glow); box-shadow: 0 0 12px var(--blue-glow);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 66px); font-weight: 800;
+    line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; max-width: 14ch;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, var(--blue-glow), var(--sky), var(--sky-muted));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .sub { font-size: 18px; color: var(--text-secondary); max-width: 680px; line-height: 1.65; font-weight: 300; margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border); color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+  .pill.accent { background: rgba(37, 99, 235, 0.12); color: var(--blue-glow); border-color: rgba(37, 99, 235, 0.25); }
+
+  section { padding: 52px 0; position: relative; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--sky);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: clamp(26px, 3.4vw, 36px); font-weight: 700;
+    letter-spacing: -0.8px; margin-bottom: 18px; line-height: 1.2;
+  }
+  .section-lede {
+    font-size: 16px; color: var(--text-secondary); max-width: var(--read-w);
+    line-height: 1.75; font-weight: 300; margin-bottom: 32px;
+  }
+  .prose p {
+    font-size: 16px; color: var(--text-secondary); line-height: 1.75;
+    max-width: var(--read-w); margin-bottom: 18px;
+  }
+  .prose p strong { color: var(--text-primary); font-weight: 600; }
+  .prose code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: 4px; color: var(--sky);
+  }
+
+  pre.code {
+    background: var(--ink-deep); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 20px 22px;
+    overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px; line-height: 1.65; color: var(--mist);
+    margin: 0 0 20px; max-width: var(--read-w);
+  }
+  [data-theme="light"] pre.code { background: #0F172A; color: #E2E8F0; }
+  pre.code .k { color: var(--sky); }
+  pre.code .s { color: #A5F3B8; }
+  pre.code .c { color: var(--text-muted); font-style: italic; }
+  pre.code .n { color: #FCD34D; }
+
+  .info-card {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px 32px; max-width: var(--read-w);
+    margin-bottom: 20px;
+  }
+  .info-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .info-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+
+  .compare-wrap {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; max-width: var(--read-w);
+    margin-bottom: 20px;
+  }
+  .compare { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare th, .compare td {
+    padding: 12px 16px; text-align: left;
+    border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .compare thead th {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 1.2px; text-transform: uppercase; color: var(--sky);
+    background: rgba(37, 99, 235, 0.04);
+  }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td { color: var(--text-secondary); }
+  .compare td code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.9em;
+    color: var(--sky);
+  }
+
+  .gotcha-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .gotcha {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-left: 3px solid var(--rose);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+  }
+  .gotcha strong { display: block; color: var(--text-primary); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .gotcha p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .connect-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .connect-node {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 18px 22px; transition: all 0.3s;
+    text-decoration: none; color: inherit; display: block;
+  }
+  .connect-node:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+  .connect-node.soon { cursor: default; opacity: 0.72; }
+  .connect-node.soon:hover { border-color: var(--border); background: var(--bg-card); }
+  .connect-node .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text-muted); display: block; margin-bottom: 6px;
+  }
+  .connect-node .skill { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .connect-node .why { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  .resource-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .resource {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 18px 22px; text-decoration: none; transition: all 0.3s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .resource:hover { border-color: var(--border-hover); }
+  .resource .r-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .resource .r-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .resource .r-url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sky); word-break: break-all; }
+
+  .decision-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    max-width: var(--read-w);
+  }
+  @media (max-width: 720px) { .decision-grid { grid-template-columns: 1fr; } }
+  .decision-card {
+    background: var(--bg-card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 22px 24px;
+  }
+  .decision-card.use { border-left: 3px solid var(--green); }
+  .decision-card.skip { border-left: 3px solid var(--rose); }
+  .decision-card h4 {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .decision-card.use h4 { color: var(--green); }
+  .decision-card.skip h4 { color: var(--rose); }
+  .decision-card ul { list-style: none; padding: 0; }
+  .decision-card li {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    padding: 6px 0; border-bottom: 1px solid var(--border);
+  }
+  .decision-card li:last-child { border-bottom: none; }
+
+  footer {
+    padding: 60px 0 40px; border-top: 1px solid var(--border);
+    text-align: center; margin-top: 40px;
+  }
+  .footer-brand {
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sky); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .nav-brand-sub { display: none; }
+    .nav-link { display: none; }
+    pre.code { font-size: 11px; padding: 14px 16px; }
+    .compare { font-size: 12px; }
+    .compare th, .compare td { padding: 10px 12px; }
+  }
+
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 0.3s; transition-timing-function: ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb blue"></div>
+<div class="glow-orb sky"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../../index.html" class="nav-brand">
+      <span class="nav-brand-mark">know.2nth.ai</span>
+      <span class="nav-brand-sub">tech/frappe/suite</span>
+    </a>
+    <div class="nav-right">
+      <a href="./" class="nav-link">← Frappe</a>
+      <a href="../../../index.html#domains" class="nav-link">Tree</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="crumb">
+    <a href="../../../index.html">know.2nth.ai</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../index.html#domains">Technology</a>
+    <span class="crumb-sep">›</span>
+    <a href="../">tech</a>
+    <span class="crumb-sep">›</span>
+    <a href="./">frappe</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">suite</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up"><span class="dot"></span> tech/frappe &middot; Suite &middot; Skill Leaf</div>
+    <h1 class="fade-up" style="transition-delay: 0.05s">
+      Seven apps became one.<br><span class="gradient">Don't move yet.</span>
+    </h1>
+    <p class="sub fade-up" style="transition-delay: 0.1s">
+      Frappe Suite folds Drive, Writer, Sheets, Slides, Meet, Mail and Calendar into a single app and a single repository. It is the most consequential thing to happen in the Frappe collaboration stack, and as at December 2026 it is still marked work-in-progress, pre-1.0, with no published release. If you run Frappe Drive today, this leaf is about what that means for you.
+    </p>
+    <div class="hero-meta fade-up" style="transition-delay: 0.15s">
+      <span class="pill accent">Live leaf &middot; pre-1.0 product</span>
+      <span class="pill">Frappe Framework app</span>
+      <span class="pill">AGPL v3</span>
+      <span class="pill">Yjs &middot; mediasoup</span>
+      <span class="pill">Reviewed Dec 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 WHAT IT IS -->
+<section id="what">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">01 &middot; What it is</div>
+      <h2 class="section-title">A consolidation, not a new product.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Frappe spent several years shipping its productivity tools as separate apps: Drive for files, Writer for documents, Sheets for spreadsheets, Slides for presentations, Meet for video, Mail for email, Calendar for scheduling. Each had its own repository, its own release cadence, and its own install. In the course of 2026 that was reversed. All seven now live together in one app, in one repository, <code>frappe/suite</code>, described by its own maintainers as "[WIP] Original, intentionally designed productivity tools".</p>
+      <p>The strategic logic is obvious and probably correct. Seven separately-installed apps that need to share a file picker, an identity, a sharing model and a notification surface are seven apps fighting each other. A single Suite can have one coherent design and one place where "attach a file from Drive to a Calendar invite" is a function call rather than an integration. Google Workspace and Microsoft 365 are integrated products, and competing with them from seven repositories was never going to work.</p>
+      <p>The cost is paid by anyone who adopted the standalone apps early. Which brings us to the part that matters.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>Frappe Drive as a standalone app is over</h4>
+      <p>The <code>frappe/drive</code> repository is archived, and its own description now reads that Drive is part of Frappe Suite. It is not being developed as a separate product any more. If your plan was "adopt Frappe Drive", the plan has changed underneath you &mdash; and the migration is not a version upgrade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE SEVEN -->
+<section id="apps">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">02 &middot; What's inside</div>
+      <h2 class="section-title">The seven, and what each replaces.</h2>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>App</th>
+            <th>Does</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Drive</strong></td><td>File storage, sharing, previews</td><td>The former standalone app, now archived upstream. Multipart uploads, folder uploads, per-user quotas or pooled storage</td></tr>
+          <tr><td><strong>Writer</strong></td><td>Collaborative documents</td><td>Realtime editing via Yjs CRDTs; the standalone version imported <code>.docx</code></td></tr>
+          <tr><td><strong>Sheets</strong></td><td>Spreadsheets</td><td>The newest and least proven surface of the seven</td></tr>
+          <tr><td><strong>Slides</strong></td><td>Presentations</td><td>&mdash;</td></tr>
+          <tr><td><strong>Meet</strong></td><td>Video calls</td><td>Needs a separate mediasoup SFU server you run and operate yourself</td></tr>
+          <tr><td><strong>Mail</strong></td><td>Email</td><td>The heaviest operational commitment in the set &mdash; see gotchas</td></tr>
+          <tr><td><strong>Calendar</strong></td><td>Scheduling</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>Wiki is not part of Suite</h4>
+      <p>Worth stating plainly, because people assume it. Frappe Wiki remains a separate, actively developed product with its own repository and its own MIT licence. So do Raven, HR, CRM, Helpdesk, Books and ERPNext. Suite is specifically the productivity and communication seven.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 STATUS -->
+<section id="status">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">03 &middot; Status</div>
+      <h2 class="section-title">What "work in progress" means here.</h2>
+      <p class="section-lede">Not a hedge on a finished product. A literal description.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>As read from the repository in December 2026: the project carries a <strong>WIP</strong> label in its own description. Its versioning scheme states that before <code>1.0.0</code> the final number is a plain counter rather than a semantic patch level &mdash; which is the maintainers telling you not to infer stability from a version string. The releases list is <strong>empty</strong>. Alongside that there are roughly sixteen thousand commits, a few dozen open issues and a handful of open pull requests: real, sustained engineering, on something that has not declared itself done.</p>
+      <p>Community discussion through late 2026 reports no official release published, and conference coverage from Frappeverse 2026 put the public release target at the end of 2026 &mdash; that target is secondary reporting, not a commitment from the repository, and it has not landed as a release as at this review. The documented installation path is the development path: get the app on a bench, create a site, run the dev server. There is no production install guide, because there is not yet a production release to guide you to.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>The read</h4>
+      <p>This is a serious project being built in the open by a company with a track record of finishing things. It is also, today, pre-release software with no stable version, proposed as the home for your company's files, documents and email. Both of those are true at once, and the second one decides what you do this quarter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 MIGRATION -->
+<section id="migration">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">04 &middot; The migration</div>
+      <h2 class="section-title">Read this before you plan anything.</h2>
+      <p class="section-lede">Moving from the standalone apps to Suite is a destructive, manual operation. The repository says so; most summaries of the consolidation don't.</p>
+    </div>
+    <div class="gotcha-list fade-up" style="transition-delay: 0.05s">
+      <div class="gotcha">
+        <strong>Suite will not install beside the standalone apps</strong>
+        <p>If the site still has any of Drive, Writer, Sheets, Slides, Meet, Mail or Calendar installed, the Suite installation aborts. There is no coexistence period, no side-by-side evaluation on a production site, and no gradual cutover app by app. It is all of them or none.</p>
+      </div>
+      <div class="gotcha">
+        <strong>The documented path is back up, uninstall, install, restore</strong>
+        <p>Take a backup. Uninstall the standalone apps. Install Suite. Restore the backup. That sequence is the migration. Every step of it is on a site your organisation is using, and the rollback story is the backup you took at the start.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Standalone Drive data does not come across</strong>
+        <p>This is the one that costs real money. Files held in standalone Frappe Drive are <em>not</em> carried over. They have to be downloaded out and re-uploaded in. For a few gigabytes that's an afternoon. For a department that has been using Drive as its file server for two years, it is a project &mdash; and on South African bandwidth, a slow one. Sharing permissions and folder ACLs you rebuilt by hand once will be rebuilt by hand again.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Mail has an ordering dependency that breaks admin silently</strong>
+        <p>Suite's Mail administration depends on Suite Cloud and Mailroom, the Stalwart-based mail cluster components. Suite Cloud must be updated to a release that includes <code>tenant.get_mail_settings</code> <em>before</em> Suite itself is updated. Get the order wrong and users can still read and send mail while every administrative function fails &mdash; the worst failure shape there is, because nothing looks broken until you need to change something.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Early mail adopters have a separate trap</strong>
+        <p>Sites that deployed mail servers through Suite before Suite Cloud existed are told not to install Suite Cloud or Mailroom, because those components could reuse existing tables. If that describes you, do not follow the general guidance; read the repository notes for your situation specifically.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Meet needs infrastructure the app doesn't bring</strong>
+        <p>Video calling runs on mediasoup, and you stand up and operate that SFU yourself. An SFU is a latency-sensitive, bandwidth-hungry, stateful service &mdash; a genuinely different operational animal from a web app, and the component most likely to make self-hosted video feel worse than the thing you replaced.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 DECISION -->
+<section id="decision">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">05 &middot; Decision guide</div>
+      <h2 class="section-title">Use it for, skip it for.</h2>
+    </div>
+    <div class="decision-grid fade-up" style="transition-delay: 0.05s">
+      <div class="decision-card use">
+        <h4>Engage with Suite now when</h4>
+        <ul>
+          <li>You're evaluating, on a throwaway site, so you know what's coming before it's a decision under time pressure.</li>
+          <li>You were about to adopt standalone Frappe Drive &mdash; in which case stop, because that product is archived, and plan around Suite instead.</li>
+          <li>You run Frappe Drive today and need to understand that your eventual migration includes a manual file re-upload. Budget it now rather than discovering it later.</li>
+          <li>You want to contribute. It's open, active, AGPL v3, and pre-1.0 is when contributions shape a product.</li>
+          <li>You're building a long-horizon case for moving off Google Workspace or Microsoft 365 and need to know whether a credible self-hosted option is coming. It is &mdash; just not this quarter.</li>
+        </ul>
+      </div>
+      <div class="decision-card skip">
+        <h4>Don't put Suite in production when</h4>
+        <ul>
+          <li>It would hold your company email. Pre-1.0 software should not be between your organisation and its mail.</li>
+          <li>You need a dependable migration from the standalone apps. The path is manual, destructive and documented in a README rather than a runbook.</li>
+          <li>You can't absorb breaking changes. No published release means no release notes, no upgrade notes, and no deprecation policy to rely on.</li>
+          <li>Video calling is business-critical. Operating a mediasoup SFU well is a specialisation, and getting it wrong is visible to every participant.</li>
+          <li>You need the document formats to round-trip faithfully with Office or Google. Verify that against your real files, not a sample.</li>
+          <li>You're choosing a file store for a regulated workload. Wait for a release you can name in an audit.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SA CONTEXT -->
+<section id="sa">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">06 &middot; South African context</div>
+      <h2 class="section-title">The right answer to a real question, arriving a year early.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>The demand Suite is aimed at is sharply real for South African organisations. Google Workspace and Microsoft 365 are billed per user in dollars, which means your productivity software cost tracks the rand rather than your headcount &mdash; a budget line that moves for reasons entirely outside your business. And both put your organisation's documents, mail and calendars on infrastructure outside the country, which turns every POPIA conversation about cross-border transfer under section 72 into a standing condition rather than a decision you made once.</p>
+      <p>A self-hosted, AGPL-licensed, rand-cost alternative holding files, documents, mail and calendars on infrastructure you chose answers both at once. That is a genuinely attractive proposition, and it is why this leaf exists rather than waiting for a release.</p>
+      <p>It is also why the pre-1.0 status needs saying out loud. A South African organisation feeling FX pressure is exactly the organisation most tempted to migrate early, and self-hosted email is where that enthusiasm gets punished. Running your own mail means owning deliverability &mdash; SPF, DKIM, DMARC, IP reputation, and the slow grind of getting off blocklists after one misconfigured week. Combine that with software whose maintainers have not declared it stable and you have assembled the conditions for losing a month. The saving is worth having. It will still be worth having when there's a 1.0.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>What to do this quarter</h4>
+      <p>Stand it up on a test site and see for yourself. If you're on standalone Drive, inventory what's in there and size the download-and-re-upload honestly, including the permissions you'll rebuild. Keep paying the dollar bill for now, with a number attached to what you'd save, so that when Suite ships a release you have a decision ready instead of a research project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CONNECTIONS -->
+<section id="connect">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">07 &middot; Connections</div>
+      <h2 class="section-title">Where this leaf links.</h2>
+    </div>
+    <div class="connect-grid fade-up" style="transition-delay: 0.05s">
+      <a href="framework.html" class="connect-node">
+        <span class="tag">tech/frappe/framework</span>
+        <div class="skill">Frappe Framework</div>
+        <div class="why">The engine underneath all seven apps, and the reason a single Suite can share one identity and permission model across files, mail and calendar.</div>
+      </a>
+      <a href="wiki.html" class="connect-node">
+        <span class="tag">tech/frappe/wiki</span>
+        <div class="skill">Frappe Wiki</div>
+        <div class="why">Explicitly not part of Suite. Still a separate, actively developed, MIT-licensed product &mdash; and a stable place to put documentation while Suite settles.</div>
+      </a>
+      <a href="raven.html" class="connect-node">
+        <span class="tag">tech/frappe/raven</span>
+        <div class="skill">Raven</div>
+        <div class="why">Also outside Suite. Chat is the one piece of a self-hosted workplace stack you can adopt today without pre-1.0 risk.</div>
+      </a>
+      <a href="../../leg/" class="connect-node">
+        <span class="tag">leg</span>
+        <div class="skill">Legal domain</div>
+        <div class="why">POPIA section 72 on cross-border transfer &mdash; the obligation that makes a locally hosted document and mail store worth the operational cost.</div>
+      </a>
+      <a href="./" class="connect-node">
+        <span class="tag">tech/frappe</span>
+        <div class="skill">Frappe sub-hub</div>
+        <div class="why">The hub for the whole Frappe estate, and the map of which apps consolidated into Suite and which stayed separate.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">08 &middot; Resources</div>
+      <h2 class="section-title">Go deeper.</h2>
+    </div>
+    <div class="resource-grid fade-up" style="transition-delay: 0.05s">
+      <a href="https://github.com/frappe/suite" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Source</span>
+        <span class="r-title">frappe/suite on GitHub &mdash; including the migration notes</span>
+        <span class="r-url">github.com/frappe/suite</span>
+      </a>
+      <a href="https://github.com/frappe/drive" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Source</span>
+        <span class="r-title">frappe/drive &mdash; archived, superseded by Suite</span>
+        <span class="r-url">github.com/frappe/drive</span>
+      </a>
+      <a href="https://frappe.io/product-updates" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Release</span>
+        <span class="r-title">Frappe product updates &mdash; where the consolidation was announced</span>
+        <span class="r-url">frappe.io/product-updates</span>
+      </a>
+      <a href="https://discuss.frappe.io" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Community</span>
+        <span class="r-title">Frappe Forum &mdash; Suite readiness threads</span>
+        <span class="r-url">discuss.frappe.io</span>
+      </a>
+      <a href="https://inforegulator.org.za" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Regulator</span>
+        <span class="r-title">Information Regulator (South Africa) &mdash; POPIA</span>
+        <span class="r-url">inforegulator.org.za</span>
+      </a>
+    </div>
+    <p class="section-lede fade-up" style="transition-delay: 0.08s; margin-top: 22px;">Status, app list, licence and migration constraints on this leaf were read from <code>frappe/suite</code> and <code>frappe/drive</code> in December 2026. This is a fast-moving, pre-release project: check the repository before acting on anything here, and expect the release status to have changed before this leaf is next reviewed.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">know.2nth.ai</div>
+    <p class="footer-tagline">The operational intelligence layer for the modern stack.</p>
+    <div class="footer-links">
+      <a href="../../../index.html">Skills tree</a>
+      <a href="./">Frappe sub-hub</a>
+      <a href="https://github.com/frappe/suite" target="_blank" rel="noopener">frappe/suite ↗</a>
+    </div>
+    <p class="footer-copy">© 2026 2nth.ai · Built in South Africa — Globally relevant</p>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  }
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script src="/gate.js" defer></script>
+</body>
+</html>

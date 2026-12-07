@@ -8,6 +8,7 @@ Sibling sites in the ecosystem:
 - **2nth.ai** — framework / GTM site (Human + AI = 2ⁿ)
 - **dev.2nth.ai** — partner / Gridline / openBUILD AI source content (Construction domain pulls from here)
 - **2nth.io** — compute infrastructure layer
+- **2nth.me**, **2nth.org**, **pay.2nth.ai** — further ecosystem properties that draw on leaves from this tree as source material. Separate repos and deploy flows; accuracy here propagates to them
 - **imbila.ai** — retired Dec 2026 (domain lapsed). 2nth.ai is the only brand; do not link to imbila.ai
 
 ### Related repos that are NOT this one
@@ -43,26 +44,46 @@ Sibling sites in the ecosystem:
 ```
 know-2nth/
 ├── CLAUDE.md
-├── index.html                # root: 12 top-level domain cards
+├── index.html                # root: 14 top-level domain cards
 ├── about.html                # access model + how the site works
 ├── join.html                 # "Stay in touch" lead capture → 2nth CRM (crm-form.js)
 ├── gate.js                   # tier-gate hook, loaded on every leaf, currently inert
 ├── og-image.jpg              # 1200×630 OG / Twitter card
 ├── og-image.svg              # source for the OG image
 ├── _redirects                # Cloudflare Pages redirects
-├── google-adk-explainer.md   # canonical source markdown for ADK leaf (PR #17)
+├── ask.html                  # natural-language search over the tree
+├── agent-index.json          # machine index — GENERATED, see scripts/
+├── llms.txt                  # plain-text tree index — GENERATED, see scripts/
+├── wrangler.toml             # Cloudflare Pages / Functions config
+├── *-explainer.md, *.md      # canonical source markdown for specific leaves
+├── scripts/                  # gen-agent-index.mjs — regenerates llms.txt + agent-index.json
+├── functions/                # Pages Functions: agent-fetch converter + MCP server
+├── briefings/                # CEO / CTO briefings (indexed alongside leaves)
+├── diagrams/                 # standalone interactive diagrams
+├── lab/                      # interactive demos (A2UI, JEV)
+├── claude/                   # Claude-facing assets
 └── explainers/
     ├── agents/        # Frameworks, Protocols, Models, Inference (the strategic priority)
     ├── biz/           # ERP, CRM, HR — has erp/ and crm/ sub-hubs
     ├── construction/  # openBIM + Gridline / openBUILD AI partner-anchored
     ├── data/          # analytics/, warehousing/, engineering/ sub-hubs
     ├── design/        # tokens, components, motion, AI-assisted design
+    ├── fin/           # finance
+    ├── health/        # private practice management + ambient AI scribes
+    ├── leg/           # legal — POPIA and related
+    ├── media/         # voice AI, TTS, voice agents
     ├── partners/      # co-branded leaves (no hub yet, not on root grid)
-    ├── people/        # coaching, leadership, typologies/
-    └── tech/          # cloudflare/, google/, microsoft/, frappe/, runtime/, android-hce/, embedded/, frameworks/
+    ├── people/        # coaching, leadership, typologies/, ai-roles/
+    ├── software/      # software engineering practice
+    ├── tech/          # cloudflare/, google/, microsoft/, frappe/, oracle/, runtime/, android-hce/, embedded/, frameworks/, game-engines/, hardware/
+    └── tools/         # tooling decision leaves (not on root grid)
 ```
 
-Five additional domains exist on the root grid as cards but have **no folder yet**: `edu`, `fin`, `health`, `iot`, `leg`. Building any of them out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful.
+Two domains exist on the root grid as cards but have **no folder yet**: `edu` and `iot`. Building either out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful. (`fin`, `health` and `leg` were in this list historically — all three now have folders and Live leaves.)
+
+Two folders exist that are **not** on the root grid: `partners/` (co-branded leaves) and `tools/` (tooling decision leaves). That's deliberate, not an oversight.
+
+Roughly 193 Live leaves across 28 hubs as at December 2026. `node scripts/gen-agent-index.mjs` prints the current counts.
 
 ## How leaves are built
 
