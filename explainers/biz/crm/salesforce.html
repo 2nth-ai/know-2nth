@@ -342,18 +342,18 @@ assertion=eyJhbGciOiJSUzI1NiIs...   <span class="c">// the signed JWT</span>
 }</pre>
 
     <pre class="code fade-up" style="transition-delay: 0.1s"><span class="c">// Then call REST or SOQL with the access token</span>
-GET https://yourorg.my.salesforce.com/services/data/v60.0/query/
+GET https://yourorg.my.salesforce.com/services/data/v68.0/query/
     ?q=<span class="s">SELECT+Id,Name,Industry+FROM+Account+LIMIT+10</span>
 Authorization: Bearer 00DXX...!AQ...
 
 <span class="c">// SObject CRUD endpoints — pattern is identical for every object</span>
-GET    /services/data/v60.0/sobjects/Account/{id}
-POST   /services/data/v60.0/sobjects/Account
-PATCH  /services/data/v60.0/sobjects/Account/{id}
-DELETE /services/data/v60.0/sobjects/Account/{id}
+GET    /services/data/v68.0/sobjects/Account/{id}
+POST   /services/data/v68.0/sobjects/Account
+PATCH  /services/data/v68.0/sobjects/Account/{id}
+DELETE /services/data/v68.0/sobjects/Account/{id}
 
 <span class="c">// Composite API — batch multiple operations in one round trip</span>
-POST   /services/data/v60.0/composite</pre>
+POST   /services/data/v68.0/composite</pre>
 
     <div class="info-card fade-up" style="transition-delay: 0.12s">
       <h4>Connected App scopes are real</h4>
@@ -424,7 +424,7 @@ POST   /services/data/v60.0/composite</pre>
       </div>
       <div class="gotcha">
         <strong>API versions are pinned per Connected App</strong>
-        <p>Salesforce's REST API is versioned (<code>v60.0</code>, <code>v61.0</code>, ...). A Connected App declares a default version. New SObject fields only show up in the version they were introduced. Always pin and bump deliberately.</p>
+        <p>Salesforce's REST API is versioned (<code>v67.0</code>, <code>v68.0</code>, ...). A Connected App declares a default version. New SObject fields only show up in the version they were introduced. Always pin and bump deliberately.</p>
       </div>
     </div>
   </div>

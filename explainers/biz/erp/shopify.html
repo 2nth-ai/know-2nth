@@ -452,11 +452,11 @@ X-Shopify-Access-Token: <span class="s">shpat_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</
 X-Shopify-Storefront-Access-Token: <span class="s">xxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
 
 <span class="c"># Admin API base URLs</span>
-https://{store}.myshopify.com/admin/api/<span class="n">2024-10</span>/{resource}.json    <span class="c"># REST</span>
-https://{store}.myshopify.com/admin/api/<span class="n">2024-10</span>/graphql.json       <span class="c"># GraphQL</span></pre>
+https://{store}.myshopify.com/admin/api/<span class="n">2026-10</span>/{resource}.json    <span class="c"># REST</span>
+https://{store}.myshopify.com/admin/api/<span class="n">2026-10</span>/graphql.json       <span class="c"># GraphQL</span></pre>
     <pre class="code fade-up" style="transition-delay: 0.08s"><span class="c">// Cloudflare Worker — Shopify Admin API call</span>
 <span class="k">const</span> res = <span class="k">await</span> fetch(
-  `https://${env.SHOPIFY_STORE}.myshopify.com/admin/api/2024-10/products.json?limit=50&status=active`,
+  `https://${env.SHOPIFY_STORE}.myshopify.com/admin/api/2026-10/products.json?limit=50&status=active`,
   { headers: { <span class="s">'X-Shopify-Access-Token'</span>: env.SHOPIFY_ADMIN_TOKEN } }
 );
 <span class="k">const</span> { products } = <span class="k">await</span> res.json();</pre>
@@ -480,21 +480,21 @@ https://{store}.myshopify.com/admin/api/<span class="n">2024-10</span>/graphql.j
       <p><strong>Admin REST — the resources you'll touch most.</strong></p>
     </div>
     <pre class="code fade-up" style="transition-delay: 0.08s"><span class="c"># Products</span>
-GET  /admin/api/<span class="n">2024-10</span>/products.json?limit=<span class="n">50</span>&status=active
-POST /admin/api/<span class="n">2024-10</span>/products.json
-PUT  /admin/api/<span class="n">2024-10</span>/products/{id}.json
+GET  /admin/api/<span class="n">2026-10</span>/products.json?limit=<span class="n">50</span>&status=active
+POST /admin/api/<span class="n">2026-10</span>/products.json
+PUT  /admin/api/<span class="n">2026-10</span>/products/{id}.json
 
 <span class="c"># Orders</span>
-GET  /admin/api/<span class="n">2024-10</span>/orders.json?status=open&limit=<span class="n">50</span>
-POST /admin/api/<span class="n">2024-10</span>/orders/{id}/fulfillments.json
+GET  /admin/api/<span class="n">2026-10</span>/orders.json?status=open&limit=<span class="n">50</span>
+POST /admin/api/<span class="n">2026-10</span>/orders/{id}/fulfillments.json
 
 <span class="c"># Customers</span>
-GET /admin/api/<span class="n">2024-10</span>/customers.json?limit=<span class="n">50</span>
-GET /admin/api/<span class="n">2024-10</span>/customers/search.json?query=email:user@example.com
+GET /admin/api/<span class="n">2026-10</span>/customers.json?limit=<span class="n">50</span>
+GET /admin/api/<span class="n">2026-10</span>/customers/search.json?query=email:user@example.com
 
 <span class="c"># Inventory</span>
-GET  /admin/api/<span class="n">2024-10</span>/inventory_levels.json?location_ids=<span class="n">1234</span>
-POST /admin/api/<span class="n">2024-10</span>/inventory_levels/set.json</pre>
+GET  /admin/api/<span class="n">2026-10</span>/inventory_levels.json?location_ids=<span class="n">1234</span>
+POST /admin/api/<span class="n">2026-10</span>/inventory_levels/set.json</pre>
 
     <div class="prose fade-up" style="transition-delay: 0.1s">
       <p><strong>Admin GraphQL — when you need joins.</strong> REST makes you chain calls to get a product with its variants, SEO metadata, and tags. GraphQL gets it in one round trip. Cost-based rate limiting applies — check <code>extensions.cost</code> in responses to know what you just spent.</p>
@@ -584,7 +584,7 @@ POST /admin/api/<span class="n">2024-10</span>/inventory_levels/set.json</pre>
     <div class="gotcha-list fade-up" style="transition-delay: 0.05s">
       <div class="gotcha">
         <strong>Always specify API version</strong>
-        <p>Pin to <code>2024-10</code> (or whatever the current stable is). Deprecated versions return errors — not warnings — after their sunset date. Shopify ships a new version each quarter.</p>
+        <p>Pin to <code>2026-10</code> (or whatever the current stable is). Deprecated versions return errors — not warnings — after their sunset date. Shopify ships a new version each quarter.</p>
       </div>
       <div class="gotcha">
         <strong>Pagination is different in REST vs GraphQL</strong>
