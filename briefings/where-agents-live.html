@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Where Do Your Agents Live? &mdash; A CEO Briefing on Durable Objects</title>
-<meta name="description" content="A non-technical CEO briefing: an AI agent needs a memory, a schedule and a place to run. Durable Objects give each agent that cheaply, but only on Cloudflare&#39;s network, which cannot keep data in South Africa. Cloudflare has now shown a self-hosted version. What it changes, how agents are built this way, and what to do before it ships.">
+<meta name="description" content="A non-technical CEO briefing: an AI agent needs a memory, a schedule and a place to run. Durable Objects give each agent that cheaply, but only on Cloudflare&#39;s network, and although Cloudflare runs code in Johannesburg, Cape Town and Durban, it does not place Durable Objects in Africa today. Cloudflare has now shown a self-hosted version. What it changes, how agents are built this way, and what to do before it ships.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="know.2nth.ai">
 <meta property="og:url" content="https://know.2nth.ai/briefings/where-agents-live">
@@ -187,7 +187,7 @@
     <div class="eyebrow fade"><span class="dot"></span> CEO Briefing &middot; Where AI agents run</div>
     <h1 class="fade" style="transition-delay:.05s">Every agent needs somewhere to live. <span class="hl">That place is about to become yours to choose.</span></h1>
     <p class="lede fade" style="transition-delay:.1s">
-      An AI agent that does real work is more than a clever model. It needs a memory, a schedule and a place to run, for every customer, order or claim it looks after. Cloudflare's <strong>Durable Objects</strong> give each agent exactly that, for very little money, but only on Cloudflare's network, which cannot keep the data in South Africa. In October 2026 Cloudflare showed the same thing running on ordinary servers you control. This briefing covers what that changes, how agents are built this way, and what to do before it ships.
+      An AI agent that does real work is more than a clever model. It needs a memory, a schedule and a place to run, for every customer, order or claim it looks after. Cloudflare's <strong>Durable Objects</strong> give each agent exactly that, for very little money, but only on Cloudflare's network. Cloudflare has data centres in Johannesburg, Cape Town and Durban and will run your code there, yet the Durable Object itself, where the agent's memory is kept, is not placed anywhere in Africa today. In October 2026 Cloudflare showed the same thing running on ordinary servers you control. This briefing covers what that changes, how agents are built this way, and what to do before it ships.
     </p>
     <div class="chips fade" style="transition-delay:.15s">
       <span class="chip">6-minute read</span>
@@ -201,7 +201,7 @@
 <div class="wrap">
   <div class="bluf fade">
     <div class="tag">The bottom line, up front</div>
-    <p>The cheapest, simplest way to run thousands of AI agents has been tied to one vendor's network and to data centres outside the country. That tie is loosening: Cloudflare is building a version you can run on your own machines, with your data in a storage bucket you choose. It is <strong>not released yet</strong>. So the move today is to <strong>design your agents this way now</strong>, run them on the hosted service where the data is allowed to leave the country, and be ready to bring the regulated ones home when the self-hosted version arrives.</p>
+    <p>The cheapest, simplest way to run thousands of AI agents has been tied to one vendor's network, and it stores each agent's memory outside the country even though that vendor has data centres here. That tie is loosening: Cloudflare is building a version you can run on your own machines, with your data in a storage bucket you choose. It is <strong>not released yet</strong>. So the move today is to <strong>design your agents this way now</strong>, run them on the hosted service where the data is allowed to leave the country, and be ready to bring the regulated ones home when the self-hosted version arrives.</p>
   </div>
 </div>
 
@@ -294,7 +294,7 @@
     <div class="vs fade" style="transition-delay:.05s">
       <div class="vcol bad">
         <div class="vt">Until now</div>
-        <p>Durable Objects ran only on Cloudflare's network. Cloudflare decides where; the guaranteed regions are the EU, the US and US government data centres. Its documentation says they do not currently run in Africa at all.</p>
+        <p>Durable Objects ran only on Cloudflare's network. Its Johannesburg, Cape Town and Durban data centres serve your pages and run your code, but its documentation says Durable Objects are not currently placed in Africa: one requested here starts in a nearby region. The only guaranteed regions are the EU, the US and US government data centres.</p>
       </div>
       <div class="vmid">&rarr;</div>
       <div class="vcol good">
