@@ -35,13 +35,13 @@
   <div class="hero-eyebrow fade-up"><span class="dot"></span> Technology &middot; Cloudflare &middot; Skill Node</div>
   <h1 class="fade-up" style="transition-delay:0.05s">Durable<br><span class="gradient">Objects.</span></h1>
   <p class="hero-sub fade-up" style="transition-delay:0.1s">Single-writer stateful compute at the edge. Each Durable Object is a uniquely addressable instance with in-memory state, durable storage, and WebSocket support. The primitive behind real-time collaboration, game servers, and anything that needs strong consistency per entity.</p>
-  <div class="hero-meta fade-up" style="transition-delay:0.15s"><span class="pill accent">Technology</span><span class="pill">Stateful Compute</span><span class="pill">Open Tier</span><span class="pill">Last updated &middot; Apr 2026</span></div>
+  <div class="hero-meta fade-up" style="transition-delay:0.15s"><span class="pill accent">Technology</span><span class="pill">Stateful Compute</span><span class="pill">Open Tier</span><span class="pill">Last updated &middot; Dec 2026</span></div>
 </div></section>
 
 <section id="what"><div class="container">
   <div class="fade-up"><div class="section-label">01 &middot; What it is</div><h2 class="section-title">A named object with state that survives requests.</h2></div>
   <div class="prose fade-up" style="transition-delay:0.05s">
-    <p><strong>Durable Objects</strong> solve the problem Workers can't: state that persists across requests and coordinates concurrent access. Each DO has a unique ID, a single location where it runs, and a transactional key-value storage API. Because there's exactly one instance per ID at any time, you never have to worry about race conditions &mdash; all requests to that ID are serialised.</p>
+    <p><strong>Durable Objects</strong> solve the problem Workers can't: state that persists across requests and coordinates concurrent access. Each DO has a unique ID, a single location where it runs, and transactional storage of its own: an embedded SQLite database on current classes, a key-value store on older ones. Because there's exactly one instance per ID at any time, you never have to worry about race conditions &mdash; all requests to that ID are serialised.</p>
     <p>The "durable" part: the object's storage survives restarts. The "object" part: it's a JavaScript class with methods you call over RPC or HTTP. Think of it as a micro-service with exactly one instance, pinned to a location, with built-in persistence.</p>
     <p>The killer feature is <strong>WebSocket hibernation</strong>. A DO can accept thousands of WebSocket connections, and when there are no messages, it hibernates &mdash; you only pay for active time, not idle connections.</p>
   </div>
@@ -127,15 +127,36 @@ new_classes = [<span class="tok-str">"Counter"</span>]
       <li><strong>You need a coordination point between Workers.</strong> Leader election, distributed locks, or single-writer patterns.</li>
     </ul></div>
     <div class="decide-col skip"><div class="decide-head">&#10007; Skip it when</div><ul>
+      <li><strong>You want to self-host in production today.</strong> <code>celld</code> is an experiment and the <code>workerd</code> work is not released. See section 05.</li>
       <li><strong>You just need a cache.</strong> KV is simpler and cheaper for read-heavy, eventually consistent data.</li>
-      <li><strong>You need relational queries.</strong> DO storage is key-value. Use D1 for SQL.</li>
+      <li><strong>You need one shared relational database.</strong> Each DO has its own private storage, so a query cannot span objects. Use D1 for SQL across the whole application.</li>
       <li><strong>Global low-latency reads.</strong> A DO is pinned to one location. For global read performance, replicate data to KV.</li>
     </ul></div>
   </div>
 </div></section>
 
+<section id="self-host"><div class="container">
+  <div class="fade-up"><div class="section-label">05 &middot; Self-hosting</div><h2 class="section-title">celld: Durable Objects on your own VMs.</h2></div>
+  <div class="prose fade-up" style="transition-delay:0.05s">
+    <p>Durable Objects have only ever run on Cloudflare's network. At Cloudflare Connect in San Francisco on 20 October 2026, Ryan Dahl (who wrote Node.js and Deno, now Senior Principal Systems Engineer at Cloudflare) showed <strong><code>celld</code></strong>: a runtime that implements the Workers and Durable Objects API outside that network. It takes the same Wrangler config and bindings, so the Worker code does not change.</p>
+    <p>The design is small. You run <code>celld</code> on ordinary virtual machines and point every node at one object-storage bucket, R2 or S3. The nodes find each other through the bucket, route each request to the node holding the object, and copy each object's SQLite database to the bucket. There is no separate coordination database and no orchestrator. Dahl credits three sources: the V8 runtime work from Deno, Cloudflare's own API, and the storage model of Litestream, the Fly.io project that streams a SQLite database to S3.</p>
+    <p>In the demo a chat application ran on three VMs outside Cloudflare with an R2 bucket behind them, one Durable Object per chat room. He stopped the node holding the active room and the object moved to another node within a couple of seconds; he stopped that node too and it moved again. Besides Durable Objects, he listed stateless Workers, KV, Queues, R2 or S3 storage, Workflows, cron triggers and static assets as working.</p>
+    <p>The argument for AI agents is density. An agent loop is a light JavaScript loop that waits on a model API. Dahl measured a bare Node.js process on Linux at about 44 MB of memory, against just under half a megabyte for each additional Durable Object in <code>celld</code>. A thousand Node.js servers will not fit on one 8 GB machine; a thousand Durable Objects will.</p>
+    <p><strong>Where it stands.</strong> Dahl called <code>celld</code> an experiment to see how well the model works. Cloudflare is now merging it into <code>workerd</code>, the open-source Workers runtime, which until now has run as a single instance and was meant mostly for local testing. The stated plan is many <code>workerd</code> instances joined through a bucket, with more to be said "in the coming months". The <code>celld.dev</code> address now redirects to <code>workerd.dev</code>.</p>
+  </div>
+  <div class="gotcha-grid fade-up" style="transition-delay:0.1s">
+    <div class="gotcha"><span class="tag">Status</span><h4>Not a released product</h4><p>Nothing in the talk gives a release date, a licence for <code>celld</code> or a support statement. Treat it as a direction, not something to plan a go-live around.</p></div>
+    <div class="gotcha"><span class="tag">Failover</span><h4>Shown on a clean shutdown</h4><p>The demo stopped nodes deliberately. The talk does not say how much recent data can be lost when a node crashes before its last writes reach the bucket.</p></div>
+    <div class="gotcha"><span class="tag">Operations</span><h4>You run the machines</h4><p>Self-hosting brings back patching, capacity, monitoring and the bucket bill. Dahl's own line: in the 99% case Cloudflare's hosted network is the right tool.</p></div>
+    <div class="gotcha"><span class="tag">Fit</span><h4>Who it is for</h4><p>His reasons to self-host were compliance, data residency, and plants that need compute beside the machinery. It also answers the lock-in question: the programming model no longer depends on one vendor.</p></div>
+  </div>
+  <div class="prose fade-up" style="transition-delay:0.15s">
+    <p><strong>South African context.</strong> On Cloudflare you cannot keep a Durable Object in the country. The jurisdictions that guarantee where an object runs and stores data are the EU, the US and FedRAMP. The <code>afr</code> location hint is best effort, and Cloudflare's docs say Durable Objects do not currently spawn in Africa at all, so a hinted object starts in a nearby region instead. For clients whose policy is that state stays in South Africa (banks, insurers, public sector), that rules Durable Objects out today. A runtime that needs only VMs and an S3 bucket could run entirely in a local region such as AWS Cape Town. If the <code>workerd</code> work ships as described, the answer changes; until then, keep in-country state in Postgres or another store you host.</p>
+  </div>
+</div></section>
+
 <section id="connect"><div class="container">
-  <div class="fade-up"><div class="section-label">05 &middot; Connections</div><h2 class="section-title">Where this node connects.</h2></div>
+  <div class="fade-up"><div class="section-label">06 &middot; Connections</div><h2 class="section-title">Where this node connects.</h2></div>
   <div class="connect-grid fade-up" style="transition-delay:0.05s">
     <a href="workers.html" class="connect-node infra"><span class="domain-tag">tech/cloudflare</span><div class="skill">Workers</div><div class="why">Workers create and address DO instances. The Worker is the router; the DO is the state.</div></a>
     <a href="workflows.html" class="connect-node infra"><span class="domain-tag">tech/cloudflare</span><div class="skill">Workflows</div><div class="why">Workflows are built on DOs. Understanding DOs helps debug workflow behaviour.</div></a>
@@ -144,13 +165,17 @@ new_classes = [<span class="tok-str">"Counter"</span>]
 </div></section>
 
 <section id="resources"><div class="container">
-  <div class="fade-up"><div class="section-label">06 &middot; Resources</div><h2 class="section-title">Go deeper.</h2></div>
+  <div class="fade-up"><div class="section-label">07 &middot; Resources</div><h2 class="section-title">Go deeper.</h2></div>
   <div class="resource-grid fade-up" style="transition-delay:0.05s">
     <a href="https://developers.cloudflare.com/durable-objects/" class="resource" target="_blank" rel="noopener"><span class="r-kind">Docs</span><span class="r-title">Durable Objects developer docs</span><span class="r-url">developers.cloudflare.com/durable-objects</span></a>
     <a href="https://developers.cloudflare.com/durable-objects/api/websockets/" class="resource" target="_blank" rel="noopener"><span class="r-kind">API</span><span class="r-title">WebSocket hibernation API</span><span class="r-url">developers.cloudflare.com/durable-objects/api/websockets</span></a>
   
     <a href="https://developers.cloudflare.com/durable-objects/platform/pricing/" class="resource" target="_blank" rel="noopener"><span class="r-kind">Pricing</span><span class="r-title">Durable Objects pricing</span><span class="r-url">developers.cloudflare.com/durable-objects/platform/pricing</span></a>
     <a href="https://developers.cloudflare.com/durable-objects/api/storage-api/" class="resource" target="_blank" rel="noopener"><span class="r-kind">API</span><span class="r-title">Storage API reference</span><span class="r-url">developers.cloudflare.com/durable-objects/api/storage-api</span></a>
+    <a href="https://developers.cloudflare.com/durable-objects/reference/data-location/" class="resource" target="_blank" rel="noopener"><span class="r-kind">Docs</span><span class="r-title">Data location: jurisdictions and location hints</span><span class="r-url">developers.cloudflare.com/durable-objects/reference/data-location</span></a>
+    <a href="https://www.cloudflare.com/connect/2026/session/self-hosting-durable-objects" class="resource" target="_blank" rel="noopener"><span class="r-kind">Talk</span><span class="r-title">Self-hosting Durable Objects &mdash; Ryan Dahl, Connect 2026 (session and transcript)</span><span class="r-url">cloudflare.com/connect/2026/session/self-hosting-durable-objects</span></a>
+    <a href="https://www.youtube.com/watch?v=1MAbxxGnsDk" class="resource" target="_blank" rel="noopener"><span class="r-kind">Video</span><span class="r-title">Self-hosting Durable Objects (19 min)</span><span class="r-url">youtube.com/watch?v=1MAbxxGnsDk</span></a>
+    <a href="https://github.com/cloudflare/workerd" class="resource" target="_blank" rel="noopener"><span class="r-kind">Code</span><span class="r-title">workerd, the open-source Workers runtime</span><span class="r-url">github.com/cloudflare/workerd</span></a>
   </div>
 </div></section>
 
