@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Do Your Agents Live? &mdash; A CEO Briefing on Durable Objects</title>
+<meta name="description" content="A non-technical CEO briefing: an AI agent needs a memory, a schedule and a place to run. Durable Objects give each agent that cheaply, but only on Cloudflare&#39;s network, which cannot keep data in South Africa. Cloudflare has now shown a self-hosted version. What it changes, how agents are built this way, and what to do before it ships.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/briefings/where-agents-live">
+<meta property="og:title" content="Where Do Your Agents Live? — CEO Briefing">
+<meta property="og:description" content="Every AI agent needs somewhere to live. Durable Objects make that cheap; a self-hosted version shown at Cloudflare Connect 2026 would let it stay in South Africa. Not released yet: what to do now.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai — The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where Do Your Agents Live?">
+<meta name="twitter:description" content="Every AI agent needs somewhere to live. Durable Objects make that cheap; a self-hosted version shown at Cloudflare Connect 2026 would let it stay in South Africa. Not released yet: what to do now.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236366F1' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23EDAF42' stroke-width='1.3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0B1120; --navy: #121D33; --blue: #2563EB; --blue-glow: #3B82F6;
+    --sky: #38BDF8; --paper: #F8FAFC; --slate: #94A3B8;
+    --warm: #F59E0B; --warm-soft: rgba(245,158,11,0.12);
+    --gold: #EDAF42; --gold-deep: #C98A1E;
+    --green: #10B981; --green-soft: rgba(16,185,129,0.12);
+    --rose: #F43F5E; --rose-soft: rgba(244,63,94,0.12);
+    --indigo: #6366F1; --indigo-glow: #818CF8; --indigo-soft: rgba(99,102,241,0.12);
+    --max-w: 1080px; --read-w: 820px;
+    --radius-md: 14px; --radius-lg: 22px; --radius-pill: 100px;
+    --bg: #F4F6FB; --bg-soft: #EAEEF6; --card: #FFFFFF; --card-2: #FBFCFE;
+    --text: #0B1120; --text-2: #475569; --text-3: #8A97AB;
+    --border: rgba(15,23,42,0.10); --border-strong: rgba(15,23,42,0.16);
+    --shadow: 0 14px 40px rgba(15,23,42,0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0B1120; --bg-soft: #0E1626; --card: #121D33; --card-2: #0F1929;
+    --text: #F8FAFC; --text-2: #B6C2D6; --text-3: #6B7A92;
+    --border: rgba(148,163,184,0.14); --border-strong: rgba(148,163,184,0.24);
+    --shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -100px, var(--bg-soft), var(--bg)) fixed;
+    color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+  .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 14px;
+    background: linear-gradient(135deg, var(--indigo), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+  .brand-sub { font-size: 11px; color: var(--text-3); letter-spacing: 1.5px; text-transform: uppercase;
+    margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--border); font-weight: 500; }
+  .toggle { background: none; border: 1px solid var(--border); color: var(--text-2);
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    font-size: 15px; transition: all 0.2s; }
+  .toggle:hover { border-color: var(--border-strong); }
+
+  .hero { padding: 64px 0 36px; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    letter-spacing: 2.5px; text-transform: uppercase; color: var(--indigo);
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--indigo); box-shadow: 0 0 12px var(--indigo); }
+  .hero h1 { font-size: clamp(34px, 5.6vw, 58px); font-weight: 800; line-height: 1.06;
+    letter-spacing: -1.8px; margin-bottom: 22px; max-width: 17ch; }
+  .hero h1 .hl { background: linear-gradient(135deg, var(--indigo-glow), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .lede { font-size: 19px; color: var(--text-2); max-width: 700px; line-height: 1.6; font-weight: 300; margin-bottom: 26px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; padding: 7px 14px;
+    border-radius: var(--radius-pill); border: 1px solid var(--border); color: var(--text-2); background: var(--card); }
+
+  .bluf { background: linear-gradient(135deg, var(--indigo-soft), transparent);
+    border: 1px solid var(--border); border-left: 4px solid var(--indigo);
+    border-radius: var(--radius-lg); padding: 28px 32px; box-shadow: var(--shadow); margin: 12px 0 8px; }
+  .bluf .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--indigo); font-weight: 600; margin-bottom: 10px; }
+  .bluf p { font-size: 18px; line-height: 1.6; color: var(--text); font-weight: 400; }
+  .bluf p strong { font-weight: 700; }
+
+  section { padding: 46px 0; }
+  .s-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--indigo); font-weight: 600; margin-bottom: 12px; }
+  .s-title { font-size: clamp(26px, 4vw, 38px); font-weight: 700; letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 16px; max-width: 21ch; }
+  .s-lede { font-size: 17px; color: var(--text-2); max-width: var(--read-w); line-height: 1.65; font-weight: 300; margin-bottom: 30px; }
+
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; }
+  @media (max-width: 720px){ .vs { grid-template-columns: 1fr; } .vs .vmid { transform: rotate(90deg); } }
+  .vcol { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 26px; box-shadow: var(--shadow); }
+  .vcol.bad { border-top: 4px solid var(--rose); }
+  .vcol.good { border-top: 4px solid var(--green); }
+  .vcol .vt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+  .vcol.bad .vt { color: var(--rose); } .vcol.good .vt { color: var(--green); }
+  .vcol p { font-size: 15px; color: var(--text-2); line-height: 1.6; }
+  .vcol p strong { color: var(--text); }
+  .vmid { display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: var(--text-3); }
+
+  .vals { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; max-width: var(--read-w); }
+  @media (max-width: 680px){ .vals { grid-template-columns: 1fr; } }
+  .val { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 26px; box-shadow: var(--shadow); border-left: 4px solid var(--indigo); }
+  .val .vi { font-size: 22px; margin-bottom: 10px; }
+  .val h4 { font-size: 17.5px; font-weight: 700; margin-bottom: 7px; }
+  .val p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+
+  .callout { background: var(--card-2); border: 1px solid var(--border); border-left: 4px solid var(--indigo); border-radius: var(--radius-lg); padding: 28px 32px; max-width: var(--read-w); box-shadow: var(--shadow); }
+  .callout.warn { border-left-color: var(--warm); }
+  .callout.good { border-left-color: var(--green); }
+  .callout h4 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+  .callout p { font-size: 15.5px; color: var(--text-2); line-height: 1.7; }
+  .callout p strong { color: var(--text); }
+  .callout p + p { margin-top: 12px; }
+
+  /* 2nth CTA */
+  .cta { background: linear-gradient(135deg, rgba(237,175,66,0.16), rgba(237,175,66,0.04)); border: 1px solid rgba(237,175,66,0.4); border-left: 4px solid var(--gold); border-radius: var(--radius-lg); padding: 34px 38px; max-width: var(--read-w); box-shadow: var(--shadow); }
+  .cta .cta-ey { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin-bottom: 10px; }
+  .cta h4 { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 12px; line-height: 1.18; }
+  .cta p { font-size: 15.5px; color: var(--text-2); line-height: 1.7; margin-bottom: 20px; }
+  .cta p strong { color: var(--text); }
+  .cta-btn { display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 13px 24px; border-radius: var(--radius-pill); background: var(--gold); color: #1A1407; text-decoration: none; transition: filter 0.2s; }
+  .cta-btn:hover { filter: brightness(1.08); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 720px){ .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px 26px; box-shadow: var(--shadow); }
+  .step .n { font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700;
+    background: linear-gradient(135deg, var(--indigo), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 14px; display: block; }
+  .step h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+
+  .aside { background: var(--bg-soft); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); padding: 22px 26px; max-width: var(--read-w); margin-top: 8px; }
+  .aside h5 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; }
+  .aside .row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .aside .row:last-child { border-bottom: none; }
+  .aside .row .plain { font-weight: 600; color: var(--text); }
+  .aside .row .arr { color: var(--text-3); font-family: 'JetBrains Mono', monospace; }
+  .aside .row .tech { color: var(--text-2); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+  .finalbox { background: linear-gradient(135deg, #4F46E5, var(--indigo)); color: #fff; border-radius: var(--radius-lg); padding: 40px 40px; box-shadow: 0 20px 60px rgba(99,102,241,0.28); }
+  .finalbox .tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.82; margin-bottom: 14px; }
+  .finalbox p { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.45; max-width: 26ch; }
+
+  footer { padding: 56px 0 48px; border-top: 1px solid var(--border); text-align: center; margin-top: 40px; }
+  .footer-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
+    background: linear-gradient(135deg, var(--indigo), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .footer-tag { font-size: 13px; color: var(--text-3); margin-bottom: 18px; }
+  .footer-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-2); text-decoration: none; }
+  .footer-links a:hover { color: var(--indigo); }
+  .footer-copy { font-size: 12px; color: var(--text-3); margin-top: 18px; }
+
+  .fade { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade.vis { opacity: 1; transform: translateY(0); }
+  @media print {
+    .topbar, .toggle { position: static; }
+    .fade { opacity: 1 !important; transform: none !important; }
+    body { background: #fff; }
+    section { padding: 22px 0; page-break-inside: avoid; }
+    .vcol, .val, .step, .callout, .cta, .bluf, .finalbox { box-shadow: none; }
+  }
+  *, *::before, *::after { transition-property: background-color, border-color, color; transition-duration: 0.3s; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><span class="brand">know.2nth.ai</span><span class="brand-sub">CEO Briefing</span></div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="/briefings/" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-2);text-decoration:none;letter-spacing:0.5px;">&larr; All briefings</a>
+      <button class="toggle" onclick="toggleTheme()" aria-label="Toggle light/dark">🌙</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow fade"><span class="dot"></span> CEO Briefing &middot; Where AI agents run</div>
+    <h1 class="fade" style="transition-delay:.05s">Every agent needs somewhere to live. <span class="hl">That place is about to become yours to choose.</span></h1>
+    <p class="lede fade" style="transition-delay:.1s">
+      An AI agent that does real work is more than a clever model. It needs a memory, a schedule and a place to run, for every customer, order or claim it looks after. Cloudflare's <strong>Durable Objects</strong> give each agent exactly that, for very little money, but only on Cloudflare's network, which cannot keep the data in South Africa. In October 2026 Cloudflare showed the same thing running on ordinary servers you control. This briefing covers what that changes, how agents are built this way, and what to do before it ships.
+    </p>
+    <div class="chips fade" style="transition-delay:.15s">
+      <span class="chip">6-minute read</span>
+      <span class="chip">For CEO &amp; exec</span>
+      <span class="chip">Based on Cloudflare Connect 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- BLUF -->
+<div class="wrap">
+  <div class="bluf fade">
+    <div class="tag">The bottom line, up front</div>
+    <p>The cheapest, simplest way to run thousands of AI agents has been tied to one vendor's network and to data centres outside the country. That tie is loosening: Cloudflare is building a version you can run on your own machines, with your data in a storage bucket you choose. It is <strong>not released yet</strong>. So the move today is to <strong>design your agents this way now</strong>, run them on the hosted service where the data is allowed to leave the country, and be ready to bring the regulated ones home when the self-hosted version arrives.</p>
+  </div>
+</div>
+
+<!-- 01 THE PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="fade">
+      <div class="s-num">01 &middot; The problem</div>
+      <h2 class="s-title">An agent is not a chat window</h2>
+      <p class="s-lede">Most demos show a model answering a question. An agent that chases an overdue invoice for three weeks, or follows one insurance claim from first call to payout, needs things a chat window does not have.</p>
+    </div>
+    <div class="vs fade" style="transition-delay:.05s">
+      <div class="vcol bad">
+        <div class="vt">What the demo shows</div>
+        <p>A model that answers well. It forgets everything when the window closes, does nothing until someone types, and has no idea what it promised yesterday.</p>
+      </div>
+      <div class="vmid">&rarr;</div>
+      <div class="vcol good">
+        <div class="vt">What the work needs</div>
+        <p>One agent per case that <strong>remembers</strong> the history, <strong>wakes itself</strong> on Thursday to follow up, stays reachable while a person watches, and never does the same thing twice by accident.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 WHAT IT IS -->
+<section>
+  <div class="wrap">
+    <div class="fade">
+      <div class="s-num">02 &middot; The building block</div>
+      <h2 class="s-title">A Durable Object, in plain terms</h2>
+      <p class="s-lede">Think of it as a very small private office for one piece of work: one desk, one filing cabinet, one person working at a time. You can have millions of them, and an empty office costs nothing.</p>
+    </div>
+    <div class="vals fade" style="transition-delay:.05s">
+      <div class="val"><div class="vi">🏷️</div><h4>It has a name</h4><p>"Claim 48213" or "customer 1007" always reaches the same office. Nothing has to look up which server holds it.</p></div>
+      <div class="val"><div class="vi">🗄️</div><h4>It has its own records</h4><p>Each one carries a small private database. The history of that claim sits with the agent handling it, not in a shared table everyone queues for.</p></div>
+      <div class="val"><div class="vi">☝️</div><h4>One thing at a time</h4><p>Requests for the same office are handled in order. Two messages arriving together cannot both refund the customer.</p></div>
+      <div class="val"><div class="vi">😴</div><h4>It sleeps when idle</h4><p>When nothing is happening it goes to sleep and wakes on the next message or alarm. On Cloudflare, a sleeping object is not billed for running time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 BUILDING AGENTS -->
+<section>
+  <div class="wrap">
+    <div class="fade">
+      <div class="s-num">03 &middot; Building agents with them</div>
+      <h2 class="s-title">One agent per customer, order or claim</h2>
+      <p class="s-lede">Cloudflare's own Agents SDK is built on this: its documentation says plainly that "each agent is a Durable Object", and that the design scales to tens of millions of them. The pattern is easy to describe to a board.</p>
+    </div>
+    <div class="steps fade" style="transition-delay:.05s">
+      <div class="step"><span class="n">1</span><h4>Pick the unit of work</h4><p>One debtor account. One delivery. One job card. Each gets its own agent with its own name and its own records.</p></div>
+      <div class="step"><span class="n">2</span><h4>Give it a job and limits</h4><p>What it may read, what it may do alone, and where it must stop and ask a person. Approval steps are part of the toolkit, not an afterthought.</p></div>
+      <div class="step"><span class="n">3</span><h4>Let it run for weeks</h4><p>It schedules its own follow-ups, sleeps in between, and picks up where it left off, with the full history in its own database.</p></div>
+    </div>
+    <div class="callout good fade" style="transition-delay:.08s; margin-top:18px">
+      <h4>What it looks like in a business</h4>
+      <p>A collections agent per overdue account: it reads the ledger in your ERP, sends the first reminder, wakes in five days to check for payment, drafts the second letter for a credit controller to approve, and records every step. A thousand overdue accounts means a thousand small agents, most of them asleep at any moment. The model behind them can be whichever one you choose; the SDK works with OpenAI, Anthropic, open models and others, so you are not tied to one supplier's model either.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ECONOMICS -->
+<section>
+  <div class="wrap">
+    <div class="fade">
+      <div class="s-num">04 &middot; The economics</div>
+      <h2 class="s-title">A thousand agents on one ordinary machine</h2>
+      <p class="s-lede">The usual way to isolate an agent is to give it its own small server process. That works for ten agents and gets expensive at ten thousand.</p>
+    </div>
+    <div class="vals fade" style="transition-delay:.05s">
+      <div class="val"><div class="vi">🐘</div><h4>A process per agent</h4><p>A bare Node.js process on Linux took about <strong>44 MB</strong> of memory in Cloudflare's own measurement. A thousand of them will not fit on an 8 GB machine.</p></div>
+      <div class="val"><div class="vi">🪶</div><h4>An object per agent</h4><p>Each additional Durable Object took <strong>just under half a megabyte</strong>. A thousand agents is about half a gigabyte, on one modest machine.</p></div>
+    </div>
+    <div class="callout fade" style="transition-delay:.08s; margin-top:18px">
+      <h4>Keep the saving in proportion</h4>
+      <p>This makes the <em>housing</em> for agents cheap. It does nothing to the cost of the model calls each agent makes, and for most agents that is the larger bill. The practical gain is different: one agent per case stops being an infrastructure project, so it becomes a design choice you can afford to make.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 WHAT CHANGED -->
+<section>
+  <div class="wrap">
+    <div class="fade">
+      <div class="s-num">05 &middot; What changed</div>
+      <h2 class="s-title">The same thing, on machines you control</h2>
+      <p class="s-lede">At Cloudflare Connect on 20 October 2026, Ryan Dahl, who created Node.js and now works at Cloudflare, showed a program called <code>celld</code> running Durable Objects on three rented servers outside Cloudflare, with one storage bucket holding the data.</p>
+    </div>
+    <div class="vs fade" style="transition-delay:.05s">
+      <div class="vcol bad">
+        <div class="vt">Until now</div>
+        <p>Durable Objects ran only on Cloudflare's network. Cloudflare decides where; the guaranteed regions are the EU, the US and US government data centres. Its documentation says they do not currently run in Africa at all.</p>
+      </div>
+      <div class="vmid">&rarr;</div>
+      <div class="vcol good">
+        <div class="vt">What was shown</div>
+        <p>The same code on ordinary servers. He switched one server off during the demo and the live chat room moved to another within a couple of seconds. Then he switched that one off too.</p>
+      </div>
+    </div>
+    <div class="callout good fade" style="transition-delay:.08s; margin-top:18px">
+      <h4>Why a South African board should care</h4>
+      <p>If your policy is that customer or financial records stay in the country, this style of agent has been off the table. A version that needs only servers and a storage bucket could run in a Cape Town or Johannesburg data centre, or on the factory floor next to the machines. It also answers the lock-in question in advance: if the supplier's price or terms change, the same code has somewhere else to go. That is the argument in <a href="/briefings/own-your-stack" style="color:inherit;text-decoration:underline;">Who Holds the Keys?</a>, arriving for agents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 WHAT IS NOT KNOWN -->
+<section>
+  <div class="wrap">
+    <div class="fade">
+      <div class="s-num">06 &middot; What is not known</div>
+      <h2 class="s-title">It is a direction, not a product</h2>
+      <p class="s-lede">Nobody should plan a go-live around a conference demo. These are the gaps, as of December 2026.</p>
+    </div>
+    <div class="callout warn fade" style="transition-delay:.05s">
+      <h4>Four things the talk did not say</h4>
+      <p><strong>When.</strong> Dahl called <code>celld</code> an experiment. Cloudflare is folding it into <code>workerd</code>, its open-source runtime, and promised more "in the coming months". There is no release date.<br><br>
+      <strong>On what terms.</strong> No licence or support arrangement was stated for the self-hosted version.<br><br>
+      <strong>How safe a crash is.</strong> The demo switched servers off cleanly. It did not say how much recent work could be lost if one fails without warning.<br><br>
+      <strong>Who runs it.</strong> You do. Patching, capacity and monitoring come back in-house. Dahl's own view was that in 99% of cases Cloudflare's hosted service is the right tool.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 2NTH CTA -->
+<section>
+  <div class="wrap">
+    <div class="fade">
+      <div class="s-num">07 &middot; Where this gets done</div>
+      <h2 class="s-title">Design for the move before you need it</h2>
+      <p class="s-lede">The decision that matters now is not which servers. It is whether your agents are built so that where they run can change later without a rewrite.</p>
+    </div>
+    <div class="cta fade" style="transition-delay:.05s">
+      <div class="cta-ey">The engagement</div>
+      <h4>One agent-shaped process, built to be portable</h4>
+      <p>This briefing makes the case. Doing it means picking the process, sorting which records may leave the country under POPIA and your own policy, building the agent on Cloudflare Workers and Durable Objects with a named person approving the steps that matter, and connecting it to the ERP or CRM that holds the real data. That is the work <strong>2nth.ai</strong> does, on systems you own.</p>
+      <a href="https://2nth.ai/contact/" target="_blank" rel="noopener" class="cta-btn">2nth.ai &mdash; AI engineering practice &nearr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 WHAT TO DO -->
+<section>
+  <div class="wrap">
+    <div class="fade">
+      <div class="s-num">08 &middot; What to do</div>
+      <h2 class="s-title">Three moves, in order</h2>
+    </div>
+    <div class="steps fade" style="transition-delay:.05s">
+      <div class="step"><span class="n">1</span><h4>Find the agent-shaped work</h4><p>Look for work that is one case at a time and runs for days: collections, claims, onboarding, job cards. That is where this pattern pays.</p></div>
+      <div class="step"><span class="n">2</span><h4>Sort the data by where it may live</h4><p>Build the first agent where the records are allowed offshore. Keep regulated records in a database you host until the self-hosted version is released.</p></div>
+      <div class="step"><span class="n">3</span><h4>Ask for the exit in writing</h4><p>Have your team show how the agent would move to other machines. Revisit when Cloudflare releases the <code>workerd</code> work.</p></div>
+    </div>
+
+    <div class="aside fade" style="transition-delay:.08s">
+      <h5>If your tech team uses the technical terms &mdash; here's the translation</h5>
+      <div class="row"><span class="plain">A small private office for one agent</span><span class="arr">=</span><span class="tech">Durable Object</span></div>
+      <div class="row"><span class="plain">Its own records</span><span class="arr">=</span><span class="tech">per-object SQLite storage</span></div>
+      <div class="row"><span class="plain">Sleeps when idle, wakes on a message</span><span class="arr">=</span><span class="tech">hibernation / alarms</span></div>
+      <div class="row"><span class="plain">The toolkit for building agents on it</span><span class="arr">=</span><span class="tech">Cloudflare Agents SDK (<code>agents</code>)</span></div>
+      <div class="row"><span class="plain">The run-it-yourself version</span><span class="arr">=</span><span class="tech">celld, merging into workerd</span></div>
+      <div class="row"><span class="plain">Guaranteed region for the data</span><span class="arr">=</span><span class="tech">jurisdiction (EU, US, FedRAMP)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section>
+  <div class="wrap">
+    <div class="finalbox fade">
+      <div class="tag">The decision</div>
+      <p>Build agents one case at a time, each with its own memory, and keep the code free to move. Where they run is becoming your choice; make sure your design lets you use it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">know.2nth.ai</div>
+    <p class="footer-tag">A 2nth.ai CEO briefing &middot; plain-language by design</p>
+    <div class="footer-links">
+      <a href="/briefings/">All briefings</a>
+      <a href="/explainers/tech/cloudflare/durable-objects">Technical: Durable Objects &amp; self-hosting &nearr;</a>
+      <a href="https://www.cloudflare.com/connect/2026/session/self-hosting-durable-objects" target="_blank" rel="noopener">Source: the Connect 2026 talk &nearr;</a>
+      <a href="https://developers.cloudflare.com/agents/" target="_blank" rel="noopener">Source: Cloudflare Agents docs &nearr;</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 2nth.ai &middot; Built in South Africa — Globally relevant</p>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme(){
+    const h=document.documentElement, cur=h.getAttribute('data-theme'), nxt=cur==='dark'?'light':'dark';
+    h.setAttribute('data-theme',nxt);
+    document.querySelector('.toggle').textContent = nxt==='dark' ? '☀️' : '🌙';
+    localStorage.setItem('brief-theme',nxt);
+  }
+  const saved=localStorage.getItem('brief-theme');
+  if(saved){document.documentElement.setAttribute('data-theme',saved);document.querySelector('.toggle').textContent=saved==='dark'?'☀️':'🌙';}
+  const ob=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade').forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>
