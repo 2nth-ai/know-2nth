@@ -137,18 +137,18 @@ next = Buttons([Button("Explain the margin drop", @ToAssistant("Explain why gros
     title: 'Chase overdue invoices',
     request: 'Which invoices are overdue, and who do I chase first?',
     facts:
-      'Today is 14 October. Overdue invoices: INV-2087, Harbour Freight, R86,400, 41 days overdue; INV-2102, Karoo Solar, R23,150, 19 days overdue; INV-2110, Umgeni Print, R12,900, 9 days overdue. Total overdue R122,450 across 3 invoices. Not yet due: 11 invoices worth R310,200. Harbour Freight has not replied to two reminders, so it should be chased first by phone. The screen should offer to draft reminder emails for all three and to draft a call script for Harbour Freight.',
+      'Today is 14 October. Overdue invoices: INV-2087, Saldanha Freight, R86,400, 41 days overdue; INV-2102, Karoo Solar, R23,150, 19 days overdue; INV-2110, Umgeni Print, R12,900, 9 days overdue. Total overdue R122,450 across 3 invoices. Not yet due: 11 invoices worth R310,200. Saldanha Freight has not replied to two reminders, so it should be chased first by phone. The screen should offer to draft reminder emails for all three and to draft a call script for Saldanha Freight.',
     textReply:
-      'You have three overdue invoices totalling R122,450. The oldest is INV-2087 for Harbour Freight at R86,400, which is 41 days overdue and they have not replied to two reminders, so I would phone them first. Then INV-2102 for Karoo Solar at R23,150 (19 days) and INV-2110 for Umgeni Print at R12,900 (9 days). A further 11 invoices worth R310,200 are not yet due. Would you like me to draft reminders?',
+      'You have three overdue invoices totalling R122,450. The oldest is INV-2087 for Saldanha Freight at R86,400, which is 41 days overdue and they have not replied to two reminders, so I would phone them first. Then INV-2102 for Karoo Solar at R23,150 (19 days) and INV-2110 for Umgeni Print at R12,900 (9 days). A further 11 invoices worth R310,200 are not yet due. Would you like me to draft reminders?',
     stored: `root = Stack([head, kpis, first, list, next])
 head = Header("Overdue invoices", "As at 14 October")
 kpis = Stack([overdue, count, notDue], "row")
-first = Callout("danger", "Chase Harbour Freight first", "INV-2087 is 41 days overdue and two reminders have had no reply. Phone them.")
+first = Callout("danger", "Chase Saldanha Freight first", "INV-2087 is 41 days overdue and two reminders have had no reply. Phone them.")
 overdue = Metric("Overdue", "R122,450", "3 invoices", "danger")
 count = Metric("Oldest", "41 days", "INV-2087", "warning")
 notDue = Metric("Not yet due", "R310,200", "11 invoices")
-list = Card([Table(["Invoice", "Customer", "Amount", "Days overdue"], [["INV-2087", "Harbour Freight", "R86,400", 41], ["INV-2102", "Karoo Solar", "R23,150", 19], ["INV-2110", "Umgeni Print", "R12,900", 9]])])
-next = Buttons([Button("Draft a call script for Harbour Freight", @ToAssistant("Draft a call script for Harbour Freight about INV-2087", {invoice: "INV-2087"}), "primary"), Button("Draft reminder emails for all three", @ToAssistant("Draft reminder emails for the three overdue invoices", {invoices: ["INV-2087", "INV-2102", "INV-2110"]}))])
+list = Card([Table(["Invoice", "Customer", "Amount", "Days overdue"], [["INV-2087", "Saldanha Freight", "R86,400", 41], ["INV-2102", "Karoo Solar", "R23,150", 19], ["INV-2110", "Umgeni Print", "R12,900", 9]])])
+next = Buttons([Button("Draft a call script for Saldanha Freight", @ToAssistant("Draft a call script for Saldanha Freight about INV-2087", {invoice: "INV-2087"}), "primary"), Button("Draft reminder emails for all three", @ToAssistant("Draft reminder emails for the three overdue invoices", {invoices: ["INV-2087", "INV-2102", "INV-2110"]}))])
 `,
   },
   stock: {
