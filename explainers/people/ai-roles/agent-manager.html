@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The agent manager &mdash; know.2nth.ai</title>
+<meta name="description" content="The agent manager: the named owner of an organisation's convention files, permission policy and guardrails for coding agents. What the role owns (CLAUDE.md and AGENTS.md scopes, path-scoped rules, allow/ask/deny rules, managed settings), the precedence rules that decide whether a guardrail actually holds, where the role belongs in the org chart, and when you should not create it. With the POPIA and FX read for South African teams.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/explainers/people/ai-roles/agent-manager">
+<meta property="og:title" content="The agent manager — know.2nth.ai">
+<meta property="og:description" content="The named owner of convention files, permission policy and guardrails for coding agents. What it owns, the precedence rules that decide whether a guardrail holds, and when not to create the role.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai — The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The agent manager — know.2nth.ai">
+<meta name="twitter:description" content="The named owner of convention files, permission policy and guardrails for coding agents — and the precedence rules that decide whether a guardrail actually holds.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23F43F5E' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23FB7185' stroke-width='1.3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0B1120; --ink-deep: #060A14; --navy: #121D33;
+    --blue: #2563EB; --blue-glow: #3B82F6;
+    --sky: #38BDF8; --sky-muted: #7DD3FC;
+    --paper: #F8FAFC; --mist: #E2E8F0; --slate: #94A3B8;
+    --warm: #F59E0B; --warm-glow: #FBBF24; --warm-soft: rgba(245, 158, 11, 0.12);
+    --green: #10B981; --green-soft: rgba(16, 185, 129, 0.12);
+    --violet: #8B5CF6; --violet-soft: rgba(139, 92, 246, 0.12);
+    --rose: #F43F5E; --rose-glow: #FB7185; --rose-soft: rgba(244, 63, 94, 0.12);
+    --bg: var(--ink); --bg-raised: var(--navy);
+    --bg-card: rgba(18, 29, 51, 0.7); --bg-card-hover: rgba(244, 63, 94, 0.06);
+    --text-primary: var(--paper); --text-secondary: var(--slate);
+    --text-muted: #64748B;
+    --border: rgba(148, 163, 184, 0.1); --border-hover: rgba(244, 63, 94, 0.3);
+    --max-w: 1200px; --read-w: 760px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 100px;
+    --domain: var(--rose); --domain-glow: var(--rose-glow);
+  }
+  [data-theme="light"] {
+    --bg: #F1F5F9; --bg-raised: #FFFFFF;
+    --bg-card: rgba(255, 255, 255, 0.85); --bg-card-hover: rgba(244, 63, 94, 0.04);
+    --text-primary: var(--ink); --text-secondary: #475569; --text-muted: #94A3B8;
+    --border: rgba(15, 23, 42, 0.08); --border-hover: rgba(244, 63, 94, 0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .glow-orb.rose { width: 600px; height: 600px; background: var(--rose); top: -200px; right: -100px; }
+  .glow-orb.warm { width: 500px; height: 500px; background: var(--warm); bottom: 20%; left: -150px; }
+  [data-theme="light"] .glow-orb { opacity: 0.04; }
+
+  nav { position: sticky; top: 0; z-index: 100; padding: 0 24px; backdrop-filter: blur(20px) saturate(1.4); background: rgba(11, 17, 32, 0.75); border-bottom: 1px solid var(--border); }
+  [data-theme="light"] nav { background: rgba(241, 245, 249, 0.8); }
+  .nav-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+  .nav-brand-mark { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; background: linear-gradient(135deg, var(--rose), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+  .nav-brand-sub { font-size: 12px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; padding-left: 10px; border-left: 1px solid var(--border); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--rose-glow); }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: all 0.2s; }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--rose-glow); }
+
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .read { max-width: var(--read-w); }
+  .crumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; padding: 28px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .crumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .crumb a:hover { color: var(--rose-glow); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-current { color: var(--text-secondary); }
+
+  .hero { padding: 48px 0 64px; }
+  .hero .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px; }
+  .hero .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 12px var(--rose); }
+  .hero h1 { font-size: clamp(40px, 6vw, 66px); font-weight: 800; line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; max-width: 16ch; }
+  .hero h1 .gradient { background: linear-gradient(135deg, var(--rose), var(--rose-glow), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .sub { font-size: 18px; color: var(--text-secondary); max-width: 680px; line-height: 1.65; font-weight: 300; margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border); color: var(--text-secondary); letter-spacing: 0.5px; }
+  .pill.accent { background: var(--rose-soft); color: var(--rose-glow); border-color: rgba(244, 63, 94, 0.25); }
+
+  section { padding: 52px 0; position: relative; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 14px; }
+  .section-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.8px; margin-bottom: 18px; line-height: 1.2; }
+  .section-lede { font-size: 16px; color: var(--text-secondary); max-width: var(--read-w); line-height: 1.75; font-weight: 300; margin-bottom: 32px; }
+  .prose p { font-size: 16px; color: var(--text-secondary); line-height: 1.75; max-width: var(--read-w); margin-bottom: 18px; }
+  .prose p strong { color: var(--text-primary); font-weight: 600; }
+  .prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--bg-card); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: var(--rose-glow); }
+
+  .info-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px 32px; max-width: var(--read-w); margin-bottom: 20px; }
+  .info-card.amber { border-left: 3px solid var(--warm); }
+  .info-card.rose { border-left: 3px solid var(--rose); }
+  .info-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .info-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+
+  .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; max-width: 1100px; }
+  .type-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 22px; transition: all 0.3s; }
+  .type-card:hover { border-color: var(--border-hover); }
+  .type-card .num { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; background: linear-gradient(135deg, var(--rose), var(--rose-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 8px; }
+  .type-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.2px; }
+  .type-card .triad { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; display: block; }
+  .type-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
+  .type-card .arrows { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); display: flex; gap: 14px; }
+  .type-card .arrows .grow { color: var(--green); }
+  .type-card .arrows .stress { color: var(--rose); }
+
+  .triad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: var(--read-w); }
+  .triad { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 24px; }
+  .triad-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 8px; }
+  .triad h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .triad .types-list { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--rose-glow); margin-bottom: 12px; }
+  .triad p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+  .compare-wrap { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; max-width: var(--read-w); margin-bottom: 20px; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare th, .compare td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare thead th { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--rose-glow); background: rgba(244, 63, 94, 0.04); }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td { color: var(--text-secondary); }
+  .compare td code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: var(--rose-glow); }
+
+  .gotcha-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .gotcha { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--rose); border-radius: var(--radius-md); padding: 18px 22px; }
+  .gotcha strong { display: block; color: var(--text-primary); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .gotcha p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .connect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .connect-node { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; transition: all 0.3s; text-decoration: none; color: inherit; display: block; }
+  .connect-node:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+  .connect-node.soon { cursor: default; opacity: 0.72; }
+  .connect-node.soon:hover { border-color: var(--border); background: var(--bg-card); }
+  .connect-node .tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 6px; }
+  .connect-node .skill { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .connect-node .why { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .resource { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; text-decoration: none; transition: all 0.3s; display: flex; flex-direction: column; gap: 4px; }
+  .resource:hover { border-color: var(--border-hover); }
+  .resource .r-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .resource .r-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .resource .r-url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--rose-glow); word-break: break-all; }
+
+  .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: var(--read-w); }
+  @media (max-width: 720px) { .decision-grid { grid-template-columns: 1fr; } }
+  .decision-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 24px; }
+  .decision-card.use { border-left: 3px solid var(--green); }
+  .decision-card.skip { border-left: 3px solid var(--rose); }
+  .decision-card h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .decision-card.use h4 { color: var(--green); }
+  .decision-card.skip h4 { color: var(--rose); }
+  .decision-card ul { list-style: none; padding: 0; }
+  .decision-card li { font-size: 13px; color: var(--text-secondary); line-height: 1.6; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .decision-card li:last-child { border-bottom: none; }
+
+  footer { padding: 60px 0 40px; border-top: 1px solid var(--border); text-align: center; margin-top: 40px; }
+  .footer-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; background: linear-gradient(135deg, var(--rose), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--rose-glow); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) { .nav-brand-sub { display: none; } .nav-link { display: none; } .compare { font-size: 12px; } .compare th, .compare td { padding: 10px 12px; } }
+
+  *, *::before, *::after { transition-property: background-color, border-color, color, box-shadow; transition-duration: 0.3s; transition-timing-function: ease; }
+</style>
+</head>
+<body>
+
+<div class="glow-orb rose"></div>
+<div class="glow-orb warm"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../../index.html" class="nav-brand">
+      <span class="nav-brand-mark">know.2nth.ai</span>
+      <span class="nav-brand-sub">people/ai-roles/agent-manager</span>
+    </a>
+    <div class="nav-right">
+      <a href="../" class="nav-link">&larr; AI roles</a>
+      <a href="../../../index.html#domains" class="nav-link">Tree</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#x2600;&#xFE0F;</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="crumb">
+    <a href="../../../index.html">know.2nth.ai</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="../../../index.html#domains">People</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="../">ai-roles</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <span class="crumb-current">The agent manager</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up"><span class="dot"></span> people/ai-roles &middot; The agent manager &middot; Skill Leaf</div>
+    <h1 class="fade-up" style="transition-delay: 0.05s">
+      Somebody owns the <span class="gradient">guardrails.</span>
+    </h1>
+    <p class="sub fade-up" style="transition-delay: 0.1s">
+      Every team running coding agents accumulates a quiet pile of configuration: instruction files, path-scoped rules, allow and deny lists, hooks, permission modes. It is load-bearing &mdash; it decides what the agents may touch and what they are told about your codebase &mdash; and in most organisations nobody is named as its owner. The agent manager is that name. The job is small, unglamorous, and sits closer to developer experience than to delivery. It is also the difference between a guardrail that holds and one that only looks like it does.
+    </p>
+    <div class="hero-meta fade-up" style="transition-delay: 0.15s">
+      <span class="pill accent">Live</span>
+      <span class="pill">Developer experience</span>
+      <span class="pill">Part-time in most orgs</span>
+      <span class="pill">Config, not ceremony</span>
+      <span class="pill">Deny-first</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="what">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">01 &middot; What it is</div>
+      <h2 class="section-title">The owner of the files that tell agents how to behave.</h2>
+      <p class="section-lede">Not a manager of agents in the headcount sense. A manager of the configuration surface that agents read before they do anything.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>When one developer uses a coding agent, the configuration is personal and invisible. When thirty do, it becomes shared infrastructure: a <code>CLAUDE.md</code> or <code>AGENTS.md</code> at the repository root that every session loads, rules scoped to particular directories, a permission policy that says which shell commands run without asking, and hooks that block edits to protected files. All of it is committed to source control. All of it is read on every run.</p>
+      <p>That surface has the same failure mode as any shared config: it grows by accretion, nobody prunes it, two instructions start contradicting each other, and the agents quietly get worse at following any of it. <strong>The agent manager is the person whose job description includes stopping that.</strong> They own the instruction files, the rule layout, the permission policy, and the question of what gets enforced centrally rather than left to each developer.</p>
+      <p>The role is usually a hat, not a head. In a thirty-person engineering organisation it is perhaps a day a fortnight for a senior engineer who already cares about tooling. The point is not the hours; it is that the hours belong to someone specific. Shared configuration with no owner is how you end up with a 900-line instruction file that nobody dares delete from and no agent fully follows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="artefacts">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">02 &middot; The artefacts</div>
+      <h2 class="section-title">Four scopes, and only one of them is yours to enforce.</h2>
+      <p class="section-lede">Instruction files load from several places with different blast radii. Knowing which scope an instruction belongs in is most of the craft.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead><tr><th>Scope</th><th>Where it lives</th><th>Who it reaches</th><th>What belongs there</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Managed policy</strong></td><td><code>/etc/claude-code/CLAUDE.md</code> on Linux; the platform equivalent elsewhere, deployed by device management</td><td>Every developer in the organisation</td><td>Coding standards, security policy, compliance requirements &mdash; the things that must not be a local decision</td></tr>
+          <tr><td><strong>User</strong></td><td><code>~/.claude/CLAUDE.md</code></td><td>One person, all their projects</td><td>Personal style and tooling shortcuts. Not yours to write</td></tr>
+          <tr><td><strong>Project</strong></td><td><code>./CLAUDE.md</code> or <code>./.claude/CLAUDE.md</code>, committed</td><td>Everyone on the repository</td><td>Architecture, build commands, conventions, &ldquo;always do X here&rdquo; rules</td></tr>
+          <tr><td><strong>Path-scoped rules</strong></td><td><code>.claude/rules/</code>, optionally with a <code>paths</code> field</td><td>Sessions that touch matching files</td><td>Anything that only matters for part of the codebase &mdash; so it costs nothing when it is irrelevant</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.08s">
+      <p>They load from broadest to most specific, so a project instruction lands in context after a user instruction. Files in subdirectories load on demand, when the agent first touches a file under them &mdash; which means a nested instruction file is cheap, and a root one is not.</p>
+    </div>
+    <div class="info-card amber fade-up" style="transition-delay: 0.1s">
+      <h4>The cross-tool file, and who wins</h4>
+      <p><code>AGENTS.md</code> is the convention several coding agents now read, so a repository set up for one tool often works with another without new files. The interaction is worth knowing exactly, because it surprises people: Claude Code reads your <code>AGENTS.md</code> only when there is no <code>CLAUDE.md</code> in the working directory or above it. If both exist, <strong>the <code>CLAUDE.md</code> files win and the <code>AGENTS.md</code> is ignored</strong> &mdash; unless the <code>CLAUDE.md</code> imports it explicitly.</p>
+      <p>That is the trap the agent manager exists to catch. A team adds a <code>CLAUDE.md</code> for one tool-specific note, and silently switches off the <code>AGENTS.md</code> that held all the actual conventions. The fix is a one-line import, not a second copy of the content.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="precedence">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">03 &middot; Precedence</div>
+      <h2 class="section-title">Deny beats allow. Everything else follows from that.</h2>
+      <p class="section-lede">Permission rules are where this role stops being documentation housekeeping and starts being a control. The precedence rules are not intuitive, and getting them wrong produces a guardrail that reads correctly and does nothing.</p>
+    </div>
+    <div class="info-card rose fade-up" style="transition-delay: 0.05s">
+      <h4>An allow rule cannot carve an exception out of a deny rule</h4>
+      <p>A broad deny such as <code>Bash(aws *)</code> blocks every matching call, including one that also matches a narrower allow like <code>Bash(aws s3 ls)</code>. The same holds between ask and allow: a matching ask rule prompts even when a more specific allow rule matches too. If you want one command permitted out of a family, you cannot deny the family and allow the exception &mdash; you have to enumerate, or use a hook.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.07s">
+      <h4>Hooks do not get to overrule the rules</h4>
+      <p>A <code>PreToolUse</code> hook returning <code>allow</code> does not bypass a deny or ask rule &mdash; the rules are evaluated regardless of what the hook said. The reverse is not symmetric: a hook that exits with code 2 blocks the call <em>before</em> permission rules are evaluated, so it overrides an allow rule. The practical pattern for &ldquo;run all shell commands except these few&rdquo; is therefore an allow on <code>Bash</code> plus a hook that rejects the specific commands &mdash; not a thicket of deny rules.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.09s">
+      <h4>Carve-outs do not cross settings files</h4>
+      <p>A negation such as <code>Read(!.env)</code> in project settings does not cancel a <code>Read(./.env)</code> deny that came from managed settings. Exceptions only reach rules from the same source. This is the mechanism that makes a central policy actually central, and it is also why a developer &ldquo;fixing&rdquo; a block locally will fail confusingly rather than cleanly.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.11s">
+      <p>Above the rules sit the permission modes, which decide how much gets asked at all: manual prompts before most edits and commands; <code>acceptEdits</code> takes file edits as given; <code>plan</code> explores without changing anything; <code>auto</code> runs without routine prompts while a background classifier checks actions against the request; <code>dontAsk</code> auto-denies anything that would have prompted; and <code>bypassPermissions</code> skips prompts altogether. An organisation that cares can set <code>disableBypassPermissionsMode</code> or <code>disableAutoMode</code> &mdash; and those belong in managed settings, where a developer cannot override them.</p>
+      <p>For sessions that run unattended, <code>denyInsteadOfPrompting</code> is the setting that keeps a pipeline moving instead of hanging on a prompt nobody is there to answer. Deciding that policy &mdash; what an unattended agent may do when no human is watching &mdash; is the single highest-stakes call on this desk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="work">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">04 &middot; The actual work</div>
+      <h2 class="section-title">Five recurring jobs.</h2>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.05s">
+      <h4>1 &middot; Keep the instruction file short enough to be followed</h4>
+      <p>Target is roughly 200 lines. Longer files consume more context and adherence drops &mdash; the file gets less effective precisely as it gets more comprehensive. Instructions that matter for only part of the codebase move to path-scoped rules; multi-step procedures move to a skill. Note that imports organise a long file but do not reduce its context cost, because imported files load with the file that imports them.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.07s">
+      <h4>2 &middot; Hunt contradictions</h4>
+      <p>When two instructions conflict, the agent may pick one arbitrarily &mdash; it does not flag the clash. Nested files in subdirectories and <code>.claude/rules/</code> entries both add surface for this. Periodic review is the control, and <code>/doctor prompt-audit</code> will walk the instruction files, rules, skills, commands and subagents and do the first pass for you.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.09s">
+      <h4>3 &middot; Write instructions that are testable</h4>
+      <p>&ldquo;Use 2-space indentation&rdquo; beats &ldquo;format code properly&rdquo;. &ldquo;Run <code>npm test</code> before committing&rdquo; beats &ldquo;test your changes&rdquo;. The test for an entry is whether a new teammate could follow it without asking a question. The trigger for adding one is equally concrete: the agent made the same mistake twice, or a review caught something it should have known.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.11s">
+      <h4>4 &middot; Decide what is enforced versus suggested</h4>
+      <p>Managed settings cannot be overridden by user or project settings, apart from a few security-sensitive keys. That makes the enforce-or-suggest call a real one with a real cost: everything you centralise is something a developer cannot adjust when your rule is wrong for their case. Enforce the things that would be a disclosure or an outage. Suggest the rest.</p>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.13s">
+      <h4>5 &middot; Own the review when it breaks</h4>
+      <p>When an agent does something it should not have, the question &ldquo;which rule should have caught this, and why didn't it&rdquo; needs an owner. Usually the answer is one of the precedence surprises in section 03.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="placement">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">05 &middot; Where it sits</div>
+      <h2 class="section-title">Developer experience, not delivery.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>The instinct is to hang this off a delivery lead, because agents do delivery work. That is the wrong home. A delivery lead is measured on this quarter's shipping, and configuration hygiene is never this quarter's shipping &mdash; it is the thing that gets deferred every single time, by a competent person making a locally rational call.</p>
+      <p>It belongs where the build system, the linter config and the CI templates belong: platform or developer experience. Same shape of work, same reason it needs a dedicated owner, same failure mode when it has none. If your organisation is too small to have a developer-experience function, it is also small enough that the role is a named hat on a senior engineer, reviewed quarterly &mdash; which is a perfectly good answer.</p>
+      <p>One organisational caution. This desk accumulates authority quietly: the person who writes the deny rules decides what everyone else's agents may do. That is a real power, and it should sit with someone who will be told when their rule is wrong. A guardrail owner who is hard to appeal to produces a team that routes around the guardrails.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="decision">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">06 &middot; Decision guide</div>
+      <h2 class="section-title">When to name one. When not to.</h2>
+      <p class="section-lede">The honest answer for a lot of teams is &ldquo;not yet&rdquo;. Creating the role before there is a configuration surface to manage produces a person looking for work to justify a title.</p>
+    </div>
+    <div class="decision-grid fade-up" style="transition-delay: 0.05s">
+      <div class="decision-card use">
+        <h4>Name one when</h4>
+        <ul>
+          <li>More than a handful of developers run agents against the same repositories.</li>
+          <li>The instruction file is past about 200 lines, or nobody can say what is in it.</li>
+          <li>Agents run unattended &mdash; in CI, on a schedule, or against production.</li>
+          <li>You need a policy enforced centrally rather than hoped for, because of a regulator or a customer contract.</li>
+          <li>You have already had the incident where an agent touched something it should not have.</li>
+        </ul>
+      </div>
+      <div class="decision-card skip">
+        <h4>Skip it when</h4>
+        <ul>
+          <li><strong>Two or three developers, one repository.</strong> The configuration is small enough to manage in review. Adding a role adds a meeting.</li>
+          <li><strong>Agents only ever run with a human watching each step.</strong> The human is the guardrail. Build the policy when you start running unattended, not before.</li>
+          <li><strong>You would be creating it to look like you have AI governance.</strong> A named owner with no mandate to say no is decoration, and everyone can tell.</li>
+          <li><strong>It is really a security role.</strong> If the actual need is secrets handling and access review, staff that &mdash; agent configuration is a surface it covers, not a job of its own.</li>
+          <li><strong>You would hand it to the delivery lead as a sixth priority.</strong> Better to leave it unowned and honest than owned and permanently deferred.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="gotchas">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">07 &middot; Gotchas</div>
+      <h2 class="section-title">Where this bites.</h2>
+    </div>
+    <div class="gotcha-list fade-up" style="transition-delay: 0.05s">
+      <div class="gotcha">
+        <strong>The comprehensive instruction file</strong>
+        <p>The most common failure is a well-meant 900-line file that documents everything and is followed less reliably than the 150-line version it replaced. Length trades directly against adherence. Pruning is the work, not writing.</p>
+      </div>
+      <div class="gotcha">
+        <strong>The silently disabled AGENTS.md</strong>
+        <p>Adding a <code>CLAUDE.md</code> alongside an existing <code>AGENTS.md</code> switches the latter off entirely rather than merging it. Nothing errors. The conventions just stop being read.</p>
+      </div>
+      <div class="gotcha">
+        <strong>The deny rule that reads like protection</strong>
+        <p>A deny list written without understanding that allow rules cannot carve exceptions out of it tends to get loosened until it permits more than anyone intended &mdash; because the narrow allow rule &ldquo;didn't work&rdquo;.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Config as a substitute for review</strong>
+        <p>No permission policy makes agent output correct. It constrains blast radius, which is worth a great deal and is not the same thing. Teams that over-invest here sometimes under-invest in reading the diff.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Instructions that are really a skill</strong>
+        <p>Multi-step procedures in an instruction file load into every session whether or not they are relevant. They belong in a skill or a path-scoped rule, which load when they apply.</p>
+      </div>
+      <div class="gotcha">
+        <strong>The unappealable rule</strong>
+        <p>Centrally enforced settings cannot be overridden locally. That is the feature &mdash; and it means a wrong rule blocks real work until the owner is available. Response time is part of the role.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="sa">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">08 &middot; South African context</div>
+      <h2 class="section-title">A POPIA control that happens to be a config file.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>For a South African organisation, the most useful way to think about a centrally enforced deny rule is as a technical measure under POPIA section 19 &mdash; a documented, auditable control over which data a processing tool may read. &ldquo;Agents cannot read the customer database export directory&rdquo; is a sentence you can put in front of an information officer, and the managed settings file is the evidence. That reframing matters locally, because it moves agent configuration from a developer-convenience line item to something with an owner the Act already expects you to have.</p>
+      <p>The residency question sits one level up and is not solved here: a deny rule governs what the agent reads from your machines, not where inference happens. That is the same cross-border enquiry the rest of this tree keeps running, and it belongs with the information officer rather than on this desk.</p>
+    </div>
+    <div class="info-card rose fade-up" style="transition-delay: 0.08s">
+      <h4>The small-team reality, and the rand</h4>
+      <p>Most SA engineering organisations are well under the size where a developer-experience function exists. The honest shape here is a named hat with a standing quarterly review, not a req. Resist the pull to formalise it further than the team can carry.</p>
+      <p>The commercial note is the familiar one: agent tooling is licensed in dollars and the configuration work that makes it safe is paid in rand. That asymmetry argues for doing this well rather than buying a governance product &mdash; the files are free, the discipline is local, and the seat count is the part that moves with the exchange rate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="perspective">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">09 &middot; 2&#x207F; Perspective</div>
+      <h2 class="section-title">How this node connects in the tree.</h2>
+      <p class="section-lede">This leaf names the owner that the practice leaves assume exists. It is deliberately the narrowest role on this branch.</p>
+    </div>
+    <div class="connect-grid fade-up" style="transition-delay: 0.05s">
+      <a href="../" class="connect-node">
+        <span class="tag">people/ai-roles</span>
+        <div class="skill">AI roles hub</div>
+        <div class="why">The parent branch &mdash; the map of which AI job titles describe real work and which describe a hope.</div>
+      </a>
+      <a href="../../software/orchestrating-agents.html" class="connect-node">
+        <span class="tag">software/orchestrating-agents</span>
+        <div class="skill">Orchestrating agents</div>
+        <div class="why">The practice that says you need an owner for convention files and guardrails without naming the role. This leaf is that name.</div>
+      </a>
+      <a href="./forward-deployed-engineer.html" class="connect-node">
+        <span class="tag">people/ai-roles/forward-deployed-engineer</span>
+        <div class="skill">Forward Deployed Engineer</div>
+        <div class="why">The other live role on this branch. The FDE ships into the customer's environment; the agent manager governs your own.</div>
+      </a>
+      <a href="../../agents/claude-code.html" class="connect-node">
+        <span class="tag">agents/claude-code</span>
+        <div class="skill">Claude Code</div>
+        <div class="why">The tool whose configuration surface this role owns &mdash; instruction files, rules, permission modes and hooks.</div>
+      </a>
+      <a href="../../agents/mcp.html" class="connect-node">
+        <span class="tag">agents/mcp</span>
+        <div class="skill">Model Context Protocol</div>
+        <div class="why">The other half of the permission question: which servers and tools an agent may reach, not just which files.</div>
+      </a>
+      <a href="../../leg/data-privacy.html" class="connect-node">
+        <span class="tag">leg/data-privacy</span>
+        <div class="skill">Data privacy &amp; POPIA</div>
+        <div class="why">Where section 08's claim is grounded &mdash; technical measures, the information officer, and the cross-border test.</div>
+      </a>
+      <div class="connect-node soon">
+        <span class="tag">people/ai-roles/context-engineer</span>
+        <div class="skill">Context / eval engineer</div>
+        <div class="why">The adjacent discipline. The context engineer decides what goes into the window; the agent manager decides what the session is allowed to do once it is there.</div>
+      </div>
+      <a href="../../software/spec-driven-development.html" class="connect-node">
+        <span class="tag">software/spec-driven-development</span>
+        <div class="skill">Spec-driven development</div>
+        <div class="why">Why instruction files are load-bearing in the first place &mdash; the written convention is the input the agent actually works from.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="resources">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">10 &middot; Resources</div>
+      <h2 class="section-title">Primary only.</h2>
+      <p class="section-lede">Vendor documentation is the primary source for how these mechanisms behave, and the behaviour changes between releases &mdash; check the version note before relying on a precedence claim. Last reviewed 2026-12-14.</p>
+    </div>
+    <div class="resource-grid fade-up" style="transition-delay: 0.05s">
+      <a href="https://code.claude.com/docs/en/memory" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary &middot; documentation</span>
+        <span class="r-title">Claude Code &mdash; project instructions, scopes and load order</span>
+        <span class="r-url">code.claude.com/docs/en/memory</span>
+      </a>
+      <a href="https://code.claude.com/docs/en/permissions" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary &middot; documentation</span>
+        <span class="r-title">Claude Code &mdash; configure permissions, modes and rule precedence</span>
+        <span class="r-url">code.claude.com/docs/en/permissions</span>
+      </a>
+      <a href="https://code.claude.com/docs/en/managed-settings" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary &middot; documentation</span>
+        <span class="r-title">Claude Code &mdash; deploy managed settings</span>
+        <span class="r-url">code.claude.com/docs/en/managed-settings</span>
+      </a>
+      <a href="https://code.claude.com/docs/en/hooks" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary &middot; documentation</span>
+        <span class="r-title">Claude Code &mdash; hooks</span>
+        <span class="r-url">code.claude.com/docs/en/hooks</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">know.2nth.ai</div>
+    <p class="footer-tagline">The operational intelligence layer for the modern stack.</p>
+    <div class="footer-links">
+      <a href="../../../index.html">Skills tree</a>
+      <a href="../">AI roles</a>
+      <a href="../../software/orchestrating-agents.html">Orchestrating agents</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 2nth.ai &middot; Built in South Africa — Globally relevant</p>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  }
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script src="/gate.js" defer></script>
+</body>
+</html>
