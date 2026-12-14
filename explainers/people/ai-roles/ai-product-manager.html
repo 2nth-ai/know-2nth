@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI product manager &mdash; know.2nth.ai</title>
+<meta name="description" content="The AI product manager: four distinct jobs sharing one title — the assistant/copilot PM, the AI platform PM, the ML feature PM, and the AI-strategy seat. What actually changed about the craft: acceptance criteria became eval thresholds, and a PM who cannot read an eval cannot sign off a release. The grading methods worth knowing, what did not change, and when not to create the role. With the South African delivery read.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/explainers/people/ai-roles/ai-product-manager">
+<meta property="og:title" content="The AI product manager — know.2nth.ai">
+<meta property="og:description" content="Four jobs sharing one title. What actually changed: acceptance criteria became eval thresholds, and a PM who can't read an eval can't sign off a release.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai — The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AI product manager — know.2nth.ai">
+<meta name="twitter:description" content="Four jobs sharing one title — and the one real change: acceptance criteria became eval thresholds.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23F43F5E' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23FB7185' stroke-width='1.3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0B1120; --ink-deep: #060A14; --navy: #121D33;
+    --blue: #2563EB; --blue-glow: #3B82F6;
+    --sky: #38BDF8; --sky-muted: #7DD3FC;
+    --paper: #F8FAFC; --mist: #E2E8F0; --slate: #94A3B8;
+    --warm: #F59E0B; --warm-glow: #FBBF24; --warm-soft: rgba(245, 158, 11, 0.12);
+    --green: #10B981; --green-soft: rgba(16, 185, 129, 0.12);
+    --violet: #8B5CF6; --violet-soft: rgba(139, 92, 246, 0.12);
+    --rose: #F43F5E; --rose-glow: #FB7185; --rose-soft: rgba(244, 63, 94, 0.12);
+    --bg: var(--ink); --bg-raised: var(--navy);
+    --bg-card: rgba(18, 29, 51, 0.7); --bg-card-hover: rgba(244, 63, 94, 0.06);
+    --text-primary: var(--paper); --text-secondary: var(--slate);
+    --text-muted: #64748B;
+    --border: rgba(148, 163, 184, 0.1); --border-hover: rgba(244, 63, 94, 0.3);
+    --max-w: 1200px; --read-w: 760px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 100px;
+    --domain: var(--rose); --domain-glow: var(--rose-glow);
+  }
+  [data-theme="light"] {
+    --bg: #F1F5F9; --bg-raised: #FFFFFF;
+    --bg-card: rgba(255, 255, 255, 0.85); --bg-card-hover: rgba(244, 63, 94, 0.04);
+    --text-primary: var(--ink); --text-secondary: #475569; --text-muted: #94A3B8;
+    --border: rgba(15, 23, 42, 0.08); --border-hover: rgba(244, 63, 94, 0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .glow-orb.rose { width: 600px; height: 600px; background: var(--rose); top: -200px; right: -100px; }
+  .glow-orb.warm { width: 500px; height: 500px; background: var(--warm); bottom: 20%; left: -150px; }
+  [data-theme="light"] .glow-orb { opacity: 0.04; }
+
+  nav { position: sticky; top: 0; z-index: 100; padding: 0 24px; backdrop-filter: blur(20px) saturate(1.4); background: rgba(11, 17, 32, 0.75); border-bottom: 1px solid var(--border); }
+  [data-theme="light"] nav { background: rgba(241, 245, 249, 0.8); }
+  .nav-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+  .nav-brand-mark { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; background: linear-gradient(135deg, var(--rose), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+  .nav-brand-sub { font-size: 12px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; padding-left: 10px; border-left: 1px solid var(--border); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--rose-glow); }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: all 0.2s; }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--rose-glow); }
+
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .read { max-width: var(--read-w); }
+  .crumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; padding: 28px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .crumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .crumb a:hover { color: var(--rose-glow); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-current { color: var(--text-secondary); }
+
+  .hero { padding: 48px 0 64px; }
+  .hero .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px; }
+  .hero .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 12px var(--rose); }
+  .hero h1 { font-size: clamp(40px, 6vw, 66px); font-weight: 800; line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; max-width: 16ch; }
+  .hero h1 .gradient { background: linear-gradient(135deg, var(--rose), var(--rose-glow), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .sub { font-size: 18px; color: var(--text-secondary); max-width: 680px; line-height: 1.65; font-weight: 300; margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border); color: var(--text-secondary); letter-spacing: 0.5px; }
+  .pill.accent { background: var(--rose-soft); color: var(--rose-glow); border-color: rgba(244, 63, 94, 0.25); }
+
+  section { padding: 52px 0; position: relative; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 14px; }
+  .section-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.8px; margin-bottom: 18px; line-height: 1.2; }
+  .section-lede { font-size: 16px; color: var(--text-secondary); max-width: var(--read-w); line-height: 1.75; font-weight: 300; margin-bottom: 32px; }
+  .prose p { font-size: 16px; color: var(--text-secondary); line-height: 1.75; max-width: var(--read-w); margin-bottom: 18px; }
+  .prose p strong { color: var(--text-primary); font-weight: 600; }
+  .prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--bg-card); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: var(--rose-glow); }
+
+  .info-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px 32px; max-width: var(--read-w); margin-bottom: 20px; }
+  .info-card.amber { border-left: 3px solid var(--warm); }
+  .info-card.rose { border-left: 3px solid var(--rose); }
+  .info-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .info-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+
+  .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; max-width: 1100px; }
+  .type-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 22px; transition: all 0.3s; }
+  .type-card:hover { border-color: var(--border-hover); }
+  .type-card .num { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; background: linear-gradient(135deg, var(--rose), var(--rose-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 8px; }
+  .type-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.2px; }
+  .type-card .triad { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; display: block; }
+  .type-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
+  .type-card .arrows { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); display: flex; gap: 14px; }
+  .type-card .arrows .grow { color: var(--green); }
+  .type-card .arrows .stress { color: var(--rose); }
+
+  .triad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: var(--read-w); }
+  .triad { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 24px; }
+  .triad-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rose-glow); margin-bottom: 8px; }
+  .triad h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .triad .types-list { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--rose-glow); margin-bottom: 12px; }
+  .triad p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+  .compare-wrap { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; max-width: var(--read-w); margin-bottom: 20px; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare th, .compare td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare thead th { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--rose-glow); background: rgba(244, 63, 94, 0.04); }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td { color: var(--text-secondary); }
+  .compare td code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: var(--rose-glow); }
+
+  .gotcha-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .gotcha { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--rose); border-radius: var(--radius-md); padding: 18px 22px; }
+  .gotcha strong { display: block; color: var(--text-primary); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .gotcha p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .connect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .connect-node { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; transition: all 0.3s; text-decoration: none; color: inherit; display: block; }
+  .connect-node:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+  .connect-node.soon { cursor: default; opacity: 0.72; }
+  .connect-node.soon:hover { border-color: var(--border); background: var(--bg-card); }
+  .connect-node .tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 6px; }
+  .connect-node .skill { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .connect-node .why { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .resource { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; text-decoration: none; transition: all 0.3s; display: flex; flex-direction: column; gap: 4px; }
+  .resource:hover { border-color: var(--border-hover); }
+  .resource .r-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .resource .r-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .resource .r-url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--rose-glow); word-break: break-all; }
+
+  .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: var(--read-w); }
+  @media (max-width: 720px) { .decision-grid { grid-template-columns: 1fr; } }
+  .decision-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 24px; }
+  .decision-card.use { border-left: 3px solid var(--green); }
+  .decision-card.skip { border-left: 3px solid var(--rose); }
+  .decision-card h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .decision-card.use h4 { color: var(--green); }
+  .decision-card.skip h4 { color: var(--rose); }
+  .decision-card ul { list-style: none; padding: 0; }
+  .decision-card li { font-size: 13px; color: var(--text-secondary); line-height: 1.6; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .decision-card li:last-child { border-bottom: none; }
+
+  footer { padding: 60px 0 40px; border-top: 1px solid var(--border); text-align: center; margin-top: 40px; }
+  .footer-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; background: linear-gradient(135deg, var(--rose), var(--warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--rose-glow); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) { .nav-brand-sub { display: none; } .nav-link { display: none; } .compare { font-size: 12px; } .compare th, .compare td { padding: 10px 12px; } }
+
+  *, *::before, *::after { transition-property: background-color, border-color, color, box-shadow; transition-duration: 0.3s; transition-timing-function: ease; }
+</style>
+</head>
+<body>
+
+<div class="glow-orb rose"></div>
+<div class="glow-orb warm"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../../index.html" class="nav-brand">
+      <span class="nav-brand-mark">know.2nth.ai</span>
+      <span class="nav-brand-sub">people/ai-roles/ai-product-manager</span>
+    </a>
+    <div class="nav-right">
+      <a href="../" class="nav-link">&larr; AI roles</a>
+      <a href="../../../index.html#domains" class="nav-link">Tree</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#x2600;&#xFE0F;</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="crumb">
+    <a href="../../../index.html">know.2nth.ai</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="../../../index.html#domains">People</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="../">ai-roles</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <span class="crumb-current">The AI product manager</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up"><span class="dot"></span> people/ai-roles &middot; The AI product manager &middot; Skill Leaf</div>
+    <h1 class="fade-up" style="transition-delay: 0.05s">
+      One title. <span class="gradient">Four different jobs.</span>
+    </h1>
+    <p class="sub fade-up" style="transition-delay: 0.1s">
+      &ldquo;AI product manager&rdquo; is a label attached to at least four jobs that share almost no daily work: the assistant or copilot PM, the AI platform PM, the ML feature PM, and the AI-strategy seat. Hiring for one and getting another is the most common mis-hire on this branch. Underneath the confusion there is exactly one durable change to the craft, and it is not prompt writing: <strong>acceptance criteria became eval thresholds</strong>. A product manager who cannot read an eval cannot sign off a release.
+    </p>
+    <div class="hero-meta fade-up" style="transition-delay: 0.15s">
+      <span class="pill accent">Live</span>
+      <span class="pill">Four jobs, one label</span>
+      <span class="pill">Evals, not prompts</span>
+      <span class="pill">Probabilistic acceptance</span>
+      <span class="pill">Read the responsibilities</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="what">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">01 &middot; What it is</div>
+      <h2 class="section-title">A label that has outrun its definition.</h2>
+      <p class="section-lede">The title spread faster than any shared understanding of the work, which is why two people holding it can have nothing to say to each other.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Product management did not stop being product management. Discovery, prioritisation, stakeholder management, saying no &mdash; all intact. What changed is narrower than the discourse suggests and more consequential than it sounds: <strong>the acceptance criterion for a feature stopped being a boolean and became a distribution.</strong></p>
+      <p>A conventional feature either handles the case or it does not, and a tester can tell you which. A model-backed feature handles the case at some rate, on some input distribution, with failure modes that are not evenly spread. &ldquo;Done&rdquo; is no longer something you can observe by using the thing once. It is a measurement against a set you defined in advance &mdash; and defining that set, and the threshold it has to clear, is product work. Nobody else in the team is positioned to say what accuracy is good enough for this feature at this price.</p>
+      <p>That is the real job change. The prompt writing that dominated 2024's job descriptions has mostly been absorbed into engineering, as the context / eval engineer stub on this branch records. What stayed with the PM is the definition of success.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="four">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">02 &middot; The four jobs</div>
+      <h2 class="section-title">Read the responsibilities, not the title.</h2>
+      <p class="section-lede">These are a reading frame, not an industry taxonomy &mdash; but every posting on this branch resolves to roughly one of them, and the interview goes badly when the two sides have picked different ones.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead><tr><th>The job</th><th>What you ship</th><th>Who you argue with</th><th>The skill that decides it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Assistant / copilot PM</strong></td><td>A conversational or in-product assistant surface &mdash; scope, refusal behaviour, tone, escalation to a human</td><td>Design and support</td><td>Interaction judgement. Knowing what the assistant should decline to do is most of the design</td></tr>
+          <tr><td><strong>AI platform PM</strong></td><td>Internal capability other teams build on: model access, eval harnesses, guardrails, cost controls, tool catalogues</td><td>Engineering and finance</td><td>Platform thinking. Your users are developers and your roadmap is mostly enablement</td></tr>
+          <tr><td><strong>ML feature PM</strong></td><td>One model-backed feature inside a larger product &mdash; ranking, extraction, classification, forecasting</td><td>Data science</td><td>Statistical literacy. You must argue about precision and recall without getting rolled</td></tr>
+          <tr><td><strong>AI-strategy seat</strong></td><td>Memos, business cases, buy-versus-build calls, portfolio decisions &mdash; frequently no software at all</td><td>The executive team</td><td>Commercial framing. The failure mode is a year of decks and no shipped product</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card amber fade-up" style="transition-delay: 0.08s">
+      <h4>How to tell which one you are being offered</h4>
+      <p>Ask what the role ships in its first quarter and who signs off on it. An assistant PM has a surface; a platform PM has internal customers; an ML feature PM has a metric; the strategy seat has a document. If the answer to &ldquo;what ships&rdquo; is unclear, the fourth is being described whether or not the posting says so &mdash; and that is fine if you want it, and a trap if you wanted to build.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="criteria">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">03 &middot; The real change</div>
+      <h2 class="section-title">&ldquo;Classify sentiment well&rdquo; is not an acceptance criterion.</h2>
+      <p class="section-lede">The discipline that replaces it is unglamorous and specific, and it is the clearest marker of whether someone has actually done this job.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Anthropic's own guidance on building with models puts the standard plainly: good success criteria are specific, measurable, achievable and relevant. The worked contrast is the one to internalise. &ldquo;Classify sentiment well&rdquo; is a bad criterion. <strong>&ldquo;An F1 score of at least 0.85 on a held-out test set of 10,000 diverse posts&rdquo; is a good one.</strong> Safety gets the same treatment rather than a paragraph of intent: fewer than 0.1% of 10,000 outputs flagged for toxicity.</p>
+      <p>Two things follow for the PM, and both are often missed. The first is that <strong>most real features need several criteria at once</strong> &mdash; task fidelity, consistency, relevance, tone, privacy, correct use of context, latency and price are all separately specifiable, and they trade against each other. A single accuracy number is almost never a sufficient definition of done. The second is that the criteria have to exist <em>before</em> the prompt iteration starts, or the team will tune against whatever it happened to measure and call that success.</p>
+      <p>This is where the role earns its place. Deciding that 0.85 is the number, that latency over two seconds is a failure regardless of accuracy, and that a privacy breach is disqualifying at any rate &mdash; those are product calls with commercial consequences. Delegating them to the engineers is how a team ends up shipping something that scores well and sells badly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="evals">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">04 &middot; The eval</div>
+      <h2 class="section-title">Five grading methods, and what each one hides.</h2>
+      <p class="section-lede">You do not have to build the harness. You do have to understand what the number in the release note was produced by, because the grading method determines what the number can and cannot tell you.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead><tr><th>Method</th><th>How it grades</th><th>What it is blind to</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Exact match</strong></td><td>Normalised output equals the correct label</td><td>Everything about how the answer was phrased, and all partial credit</td></tr>
+          <tr><td><strong>Cosine similarity</strong></td><td>Embeddings of answers to paraphrased questions are compared &mdash; the consistency check</td><td>Whether the consistent answer is actually right</td></tr>
+          <tr><td><strong>ROUGE-L</strong></td><td>Longest common subsequence overlap against a reference summary</td><td>A correct summary written differently from the reference; it will be marked down</td></tr>
+          <tr><td><strong>LLM Likert scale</strong></td><td>A grader model rates something subjective, such as tone, from 1 to 5</td><td>Its own systematic bias &mdash; and it is not a measurement in the way the first three are</td></tr>
+          <tr><td><strong>LLM binary classification</strong></td><td>A grader model answers yes or no &mdash; did this output disclose personal information</td><td>The cases where the grader shares the generator's blind spot</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card fade-up" style="transition-delay: 0.08s">
+      <h4>Three practitioner rules worth carrying into the room</h4>
+      <p><strong>Use a different model to grade than the one that generated the output.</strong> A model grading itself is a conflict of interest with a number attached.</p>
+      <p><strong>Prefer volume over polish.</strong> Many automatically graded cases generally beat a handful of carefully hand-graded ones &mdash; the hand-graded set is too small to detect the regression you actually care about.</p>
+      <p><strong>Make the set look like the real distribution</strong>, including the edges: malformed input, very long input, ambiguous cases, and deliberately harmful input. An eval built only from happy-path examples will pass right up until launch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="unchanged">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">05 &middot; What did not change</div>
+      <h2 class="section-title">Most of the job, in fact.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>It is worth saying clearly, because the volume of commentary suggests otherwise. Users still have to want the thing. Pricing still has to work. The hard conversations are still about scope and sequencing, and the main source of failure is still building something nobody asked for &mdash; now at higher speed and with a more interesting demo.</p>
+      <p>A competent product manager with no model experience, given six months and a team that will teach them to read an eval, will outperform someone who knows the tooling and cannot run a discovery conversation. The scarce skill is the old one. Treat the eval literacy as a trainable addition, not as the qualification.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="decision">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">06 &middot; Decision guide</div>
+      <h2 class="section-title">When to create the role. When not to.</h2>
+    </div>
+    <div class="decision-grid fade-up" style="transition-delay: 0.05s">
+      <div class="decision-card use">
+        <h4>Create it when</h4>
+        <ul>
+          <li>There is a model-backed surface with real users and a real quality bar to defend.</li>
+          <li>Someone must own the trade-off between accuracy, latency and cost, and today nobody does.</li>
+          <li>Several teams are building on shared model infrastructure and need a roadmap for it.</li>
+          <li>Your engineers are making product calls by default because no one else will.</li>
+          <li>You can name what the role ships in its first quarter.</li>
+        </ul>
+      </div>
+      <div class="decision-card skip">
+        <h4>Skip it when</h4>
+        <ul>
+          <li><strong>You have one AI feature and a working PM.</strong> Teach them evals. You do not need a second product manager, you need a day of training and a good engineer to sit with.</li>
+          <li><strong>You are actually hiring a data scientist.</strong> If the responsibilities are model selection and error analysis, say so &mdash; the title will attract the wrong shortlist.</li>
+          <li><strong>The job is a strategy seat and you want shipped software.</strong> Memos and products are different outputs; staffing one and expecting the other is the most expensive version of this mistake.</li>
+          <li><strong>You are re-titling an existing PM to signal momentum.</strong> It changes nothing except their next job search, which it helps.</li>
+          <li><strong>There is no eval and no appetite to build one.</strong> Without a definition of done, the role has no instrument and becomes an opinion with a title.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="gotchas">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">07 &middot; Gotchas</div>
+      <h2 class="section-title">Where this goes wrong.</h2>
+    </div>
+    <div class="gotcha-list fade-up" style="transition-delay: 0.05s">
+      <div class="gotcha">
+        <strong>The demo that cannot be measured</strong>
+        <p>A compelling demo and no eval is the standard failure. It survives every internal review, because reviewers are shown the happy path, and dies on contact with the input distribution.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Grading with the generator</strong>
+        <p>Using the same model to produce and to judge inflates the number in a way that is hard to notice and embarrassing to discover after launch.</p>
+      </div>
+      <div class="gotcha">
+        <strong>One number as the definition of done</strong>
+        <p>Accuracy alone will let latency, cost and tone drift until the feature is technically correct and commercially unusable.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Criteria written after the prompt</strong>
+        <p>Thresholds set once results are visible are negotiated down to whatever was achieved. Setting them first is the entire control.</p>
+      </div>
+      <div class="gotcha">
+        <strong>The title that hides a strategy seat</strong>
+        <p>Candidates who wanted to build and arrived to write memos leave within the year, and the organisation concludes that AI PMs are hard to retain.</p>
+      </div>
+      <div class="gotcha">
+        <strong>Eval theatre</strong>
+        <p>A harness that runs in CI, is never read, and whose thresholds have not moved in eight months is a cost centre wearing the clothes of a control.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="sa">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">08 &middot; South African context</div>
+      <h2 class="section-title">The cost criterion is not optional here.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Price belongs in the success criteria everywhere. In a South African organisation it belongs near the top, because inference is billed in dollars and revenue arrives in rand. A feature whose unit economics work at one exchange rate can stop working at another without a line of code changing, and the rand moved across a range of roughly R15.85 to R17.70 to the dollar during 2026 alone. A PM here should be able to state the cost per successful task, not per thousand tokens, and should know what the feature does to margin if the rate moves 10%.</p>
+      <p>Two further local specifics. <strong>POPIA makes the privacy criterion concrete</strong> rather than aspirational: if the feature touches personal information, &ldquo;fewer than X outputs disclose personal information&rdquo; is a measurable threshold you can take to an information officer, and the LLM binary classification method in section 04 is how it gets measured. And <strong>the evaluation set should be built from local data</strong> &mdash; South African names, languages, addresses, identity-number formats and code-switching are exactly the distribution a set assembled from US sources will not contain, and models degrade quietly on all of it.</p>
+    </div>
+    <div class="info-card rose fade-up" style="transition-delay: 0.08s">
+      <h4>The small-market shape of the role</h4>
+      <p>Most SA product teams are not big enough for a dedicated AI product manager, and the honest advice is the one in the decision guide: train the PM you have. Where the role does earn a seat locally, it is usually the platform variant &mdash; one person owning model access, cost controls and the eval harness across several product teams, because the alternative is each team building its own and paying for it three times.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="perspective">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">09 &middot; 2&#x207F; Perspective</div>
+      <h2 class="section-title">How this node connects in the tree.</h2>
+    </div>
+    <div class="connect-grid fade-up" style="transition-delay: 0.05s">
+      <a href="../" class="connect-node">
+        <span class="tag">people/ai-roles</span>
+        <div class="skill">AI roles hub</div>
+        <div class="why">The parent branch &mdash; which AI titles describe real work, and which describe a hope with a salary band.</div>
+      </a>
+      <a href="./agent-manager.html" class="connect-node">
+        <span class="tag">people/ai-roles/agent-manager</span>
+        <div class="skill">The agent manager</div>
+        <div class="why">The other role shipped alongside this one. Where this leaf owns the definition of done, that one owns what the agents are permitted to do.</div>
+      </a>
+      <a href="./forward-deployed-engineer.html" class="connect-node">
+        <span class="tag">people/ai-roles/forward-deployed-engineer</span>
+        <div class="skill">Forward Deployed Engineer</div>
+        <div class="why">The counterpart in the field. The FDE discovers what the acceptance criteria should have been, inside the customer's data.</div>
+      </a>
+      <div class="connect-node soon">
+        <span class="tag">people/ai-roles/context-engineer</span>
+        <div class="skill">Context / eval engineer</div>
+        <div class="why">Who builds the harness this role reads. The discipline that absorbed prompt engineering.</div>
+      </div>
+      <a href="../../agents/effective-agents.html" class="connect-node">
+        <span class="tag">agents/effective-agents</span>
+        <div class="skill">Building effective agents</div>
+        <div class="why">The engineering side of the same argument &mdash; start simple, measure, and add complexity only when the measurement asks for it.</div>
+      </a>
+      <a href="../../software/spec-driven-development.html" class="connect-node">
+        <span class="tag">software/spec-driven-development</span>
+        <div class="skill">Spec-driven development</div>
+        <div class="why">Where &ldquo;the spec became the product&rdquo; is worked out in practice, on the engineering side of the desk.</div>
+      </a>
+      <a href="../../leg/data-privacy.html" class="connect-node">
+        <span class="tag">leg/data-privacy</span>
+        <div class="skill">Data privacy &amp; POPIA</div>
+        <div class="why">What makes the privacy criterion in section 08 a legal obligation rather than a preference.</div>
+      </a>
+      <a href="../../biz/hr/" class="connect-node">
+        <span class="tag">biz/hr</span>
+        <div class="skill">HR value chain</div>
+        <div class="why">The hiring side &mdash; turning one of the four jobs into a req that attracts the right shortlist.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="resources">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">10 &middot; Resources</div>
+      <h2 class="section-title">Primary only.</h2>
+      <p class="section-lede">The success-criteria and grading material in sections 03 and 04 comes from vendor engineering documentation, which is the primary source for it. The four-job frame in section 02 is this tree's reading of the posting landscape and is offered as that, not as a sourced taxonomy. Last reviewed 2026-12-14.</p>
+    </div>
+    <div class="resource-grid fade-up" style="transition-delay: 0.05s">
+      <a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary &middot; documentation</span>
+        <span class="r-title">Anthropic &mdash; defining success criteria for an LLM feature</span>
+        <span class="r-url">platform.claude.com/docs</span>
+      </a>
+      <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary &middot; documentation</span>
+        <span class="r-title">Anthropic &mdash; developing test cases and grading methods</span>
+        <span class="r-url">platform.claude.com/docs</span>
+      </a>
+      <a href="https://www.anthropic.com/engineering/building-effective-agents" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary &middot; engineering</span>
+        <span class="r-title">Anthropic &mdash; Building effective agents</span>
+        <span class="r-url">anthropic.com/engineering</span>
+      </a>
+      <a href="https://www.inforegulator.org.za/" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Primary &middot; regulator</span>
+        <span class="r-title">Information Regulator (South Africa) &mdash; POPIA</span>
+        <span class="r-url">inforegulator.org.za</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">know.2nth.ai</div>
+    <p class="footer-tagline">The operational intelligence layer for the modern stack.</p>
+    <div class="footer-links">
+      <a href="../../../index.html">Skills tree</a>
+      <a href="../">AI roles</a>
+      <a href="./agent-manager.html">The agent manager</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 2nth.ai &middot; Built in South Africa — Globally relevant</p>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  }
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script src="/gate.js" defer></script>
+</body>
+</html>

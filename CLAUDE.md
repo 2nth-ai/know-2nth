@@ -8,6 +8,7 @@ Sibling sites in the ecosystem:
 - **2nth.ai** — framework / GTM site (Human + AI = 2ⁿ)
 - **dev.2nth.ai** — partner / Gridline / openBUILD AI source content (Construction domain pulls from here)
 - **2nth.io** — compute infrastructure layer
+- **2nth.me**, **2nth.org**, **pay.2nth.ai** — further ecosystem properties that draw on this tree as source material. Leaves here are upstream of all of them, which is why accuracy and voice matter beyond this site.
 - **imbila.ai** — retired Dec 2026 (domain lapsed). 2nth.ai is the only brand; do not link to imbila.ai
 
 ### Related repos that are NOT this one
@@ -43,7 +44,7 @@ Sibling sites in the ecosystem:
 ```
 know-2nth/
 ├── CLAUDE.md
-├── index.html                # root: 12 top-level domain cards
+├── index.html                # root: 14 top-level domain cards
 ├── about.html                # access model + how the site works
 ├── join.html                 # "Stay in touch" lead capture → 2nth CRM (crm-form.js)
 ├── gate.js                   # tier-gate hook, loaded on every leaf, currently inert
@@ -51,18 +52,35 @@ know-2nth/
 ├── og-image.svg              # source for the OG image
 ├── _redirects                # Cloudflare Pages redirects
 ├── google-adk-explainer.md   # canonical source markdown for ADK leaf (PR #17)
+├── briefings/                # CEO/CTO briefings (own index, indexed alongside leaves)
+├── lab/                      # interactive demos
+├── diagrams/ · claude/       # supporting assets
+├── functions/                # Cloudflare Pages Functions (agent-fetch API, MCP server)
+├── scripts/gen-agent-index.mjs
+├── agent-index.json · llms.txt   # GENERATED — see "Pre-PR" below
 └── explainers/
     ├── agents/        # Frameworks, Protocols, Models, Inference (the strategic priority)
-    ├── biz/           # ERP, CRM, HR — has erp/ and crm/ sub-hubs
+    ├── biz/           # sub-hubs: erp/, crm/, hr/, bpm/, ecm/
     ├── construction/  # openBIM + Gridline / openBUILD AI partner-anchored
-    ├── data/          # analytics/, warehousing/, engineering/ sub-hubs
+    ├── data/          # sub-hubs: analytics/, warehousing/, engineering/
     ├── design/        # tokens, components, motion, AI-assisted design
+    ├── fin/           # compliance, consolidation, planning, reporting
+    ├── health/        # practice management, ambient scribes
+    ├── leg/           # commercial, corporate, employment, IP, disputes, data privacy, legal AI
+    ├── media/         # voice band — TTS, voice agents, ElevenLabs, landscape
     ├── partners/      # co-branded leaves (no hub yet, not on root grid)
-    ├── people/        # coaching, leadership, typologies/
-    └── tech/          # cloudflare/, google/, microsoft/, frappe/, runtime/, android-hce/, embedded/, frameworks/
+    ├── people/        # sub-hubs: ai-roles/, typologies/
+    ├── software/      # the software-practice band (20 leaves)
+    ├── tech/          # sub-hubs: cloudflare/, google/, microsoft/, frappe/, runtime/,
+    │                  #   android-hce/, embedded/, frameworks/, game-engines/, hardware/, oracle/
+    └── tools/         # runtime, architecture, artifacts-or-migrate
 ```
 
-Five additional domains exist on the root grid as cards but have **no folder yet**: `edu`, `fin`, `health`, `iot`, `leg`. Building any of them out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful.
+Counts drift as leaves ship. `node scripts/gen-agent-index.mjs` prints the authoritative totals (hubs / leaves / briefings) — use that rather than a number written in this file.
+
+Two domains exist on the root grid as cards but have **no folder yet**: `edu` and `iot`. Building either out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful.
+
+`fin`, `health`, `leg`, `media` and `software` *do* have folders with Live leaves — this doc previously claimed otherwise. **Trust the repo over this file, and correct the file.**
 
 ## How leaves are built
 
