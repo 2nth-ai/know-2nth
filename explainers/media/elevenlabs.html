@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ElevenLabs &mdash; the voice AI platform &mdash; know.2nth.ai</title>
-<meta name="description" content="ElevenLabs is the deepest voice AI platform as of mid-2026 — ElevenCreative (text-to-speech across 70+ languages, voice cloning, music, sound effects), ElevenAgents (conversational voice agents, omnichannel), and ElevenAPI for developers. Flagship models: Eleven v4 and v4 Turbo (announced September 2026), Eleven Flash (75ms latency), Multilingual v2, Eleven v3 (most expressive), Scribe v2 (speech-to-text). Credit-based per-character pricing. The default pick for creators and developers; what to know before committing.">
+<meta name="description" content="ElevenLabs is the deepest voice AI platform as of December 2026 — ElevenCreative (text-to-speech across 70+ languages, voice cloning, music, sound effects), ElevenAgents (conversational voice agents, omnichannel), and ElevenAPI for developers. Flagship models: Eleven v4 and v4 Turbo (announced September 2026), Eleven Flash v2.5 (~100ms median per the current product guide), Multilingual v2, Eleven v3 (most expressive), Scribe v3 / v3 Live (speech-to-text). Credit-based per-character pricing, with pay-as-you-go added in late 2026. The default pick for creators and developers; what to know before committing.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="know.2nth.ai">
 <meta property="og:url" content="https://know.2nth.ai/explainers/media/elevenlabs">
@@ -179,13 +179,13 @@
     <div class="fade-up">
       <div class="section-label">01 &middot; What it is</div>
       <h2 class="section-title">The voice AI &ldquo;kitchen sink.&rdquo;</h2>
-      <p class="section-lede">Where most voice vendors specialise &mdash; Cartesia on latency, Hume on emotion, Deepgram on transcription &mdash; ElevenLabs does the whole arena competently. That breadth is the product.</p>
+      <p class="section-lede">Where most voice vendors specialise &mdash; Cartesia on latency, Deepgram on transcription &mdash; ElevenLabs does the whole arena competently. That breadth is the product, and in a year when a specialist vendor shut its API down it is also a risk argument.</p>
     </div>
 
     <div class="prose fade-up" style="transition-delay: 0.04s">
       <p>ElevenLabs built its reputation on text-to-speech that crossed the uncanny-valley line earlier than the field, then expanded outward: voice cloning, dubbing, conversational agents, sound effects, and (more recently) music and image/video creation. By mid-2026 it positions itself as &ldquo;the most realistic voice AI platform,&rdquo; with research-backed foundational models and a safety story &mdash; moderation, accountability, audio provenance disclosure &mdash; built in rather than bolted on.</p>
       <p>The enterprise client list is real: Disney, Cisco, Meta, Nvidia, and government entities. But the centre of gravity remains creators and developers &mdash; people generating audiobooks, podcast voices, game dialogue, video narration, and increasingly the voice layer of conversational products.</p>
-      <p>The honest framing: ElevenLabs is the <strong>default</strong>, not the <strong>optimum</strong>. If you need the absolute lowest latency, Cartesia beats it. If you need emotion as a first-class signal, Hume beats it. If you need voice inside your LLM reasoning loop, OpenAI's <code>gpt-realtime</code> beats it. ElevenLabs wins when you want one platform that does everything well and a developer experience that does not fight you.</p>
+      <p>The honest framing: ElevenLabs is the <strong>default</strong>, not the <strong>optimum</strong>. If you need the absolute lowest latency, Cartesia beats it. If you need voice inside your LLM reasoning loop, OpenAI's <code>gpt-realtime</code> beats it. ElevenLabs wins when you want one platform that does everything well and a developer experience that does not fight you &mdash; and, increasingly, when you want a vendor large enough that the API will still answer next year. Hume AI, which owned the emotion axis, retired its hosted APIs in November 2026; breadth has a survivability argument that specialisation does not.</p>
     </div>
   </div>
 </section>
@@ -229,13 +229,13 @@
       <table class="compare">
         <thead><tr><th>Model</th><th>Category</th><th>Best for</th></tr></thead>
         <tbody>
-          <tr><td><strong>Eleven Flash</strong> (v2.5)</td><td>TTS</td><td>Real-time agents. ~75ms latency, the fast tier. The pick when conversation pacing matters.</td></tr>
+          <tr><td><strong>Eleven Flash</strong> (v2.5)</td><td>TTS</td><td>Real-time agents, 32 languages. ElevenLabs long quoted ~75ms; its current product guide states <strong>~100ms median</strong>. The fast tier either way &mdash; the pick when conversation pacing matters.</td></tr>
           <tr><td><strong>Eleven Turbo</strong> (v2.5)</td><td>TTS</td><td>Balanced &mdash; ~250&ndash;300ms, lower cost than the expressive models, good quality. The middle option.</td></tr>
           <tr><td><strong>Eleven Multilingual v2</strong></td><td>TTS</td><td>Long-form &mdash; audiobooks, narration. Consistency and lifelike quality over raw speed.</td></tr>
           <tr><td><strong>Eleven v4</strong> (<code>eleven_v4</code>)</td><td>TTS</td><td>Announced 28 September 2026. Higher-quality, more expressive speech and improved cloning across 90+ languages (vendor-stated). Used via Text to Dialogue for long-form and content work.</td></tr>
           <tr><td><strong>Eleven v4 Turbo</strong> (<code>eleven_v4_turbo</code>)</td><td>TTS</td><td>Same family, built for real-time. ~100ms median inference latency (vendor-stated). Used via the Text to Dialogue WebSocket for agents.</td></tr>
           <tr><td><strong>Eleven v3</strong></td><td>TTS</td><td>Maximum expressiveness &mdash; the most emotionally nuanced model. Use when delivery matters more than latency. Predates v4; check whether it is still the recommended expressive tier before you standardise on it.</td></tr>
-          <tr><td><strong>Scribe v2</strong></td><td>STT</td><td>Speech-to-text. ElevenLabs' transcription model &mdash; the speech-in side of the platform.</td></tr>
+          <tr><td><strong>Scribe v3</strong> / <strong>Scribe v3 Live</strong> (<code>scribe_v3_live</code>)</td><td>STT</td><td>Speech-to-text. Scribe v3 and v3 Live shipped in 2026 and, per the changelog, <strong>ElevenAgents moved to <code>scribe_v3_live</code> by default on 30 November 2026</strong>; requests naming Scribe v1 models are routed to Scribe v3 at v3 pricing. Scribe v2 remains available. Priced per hour of audio, not per character &mdash; $0.20/hr batch, $0.22/hr realtime on self-serve and Business plans.</td></tr>
           <tr><td><strong>Eleven Music</strong></td><td>Music gen</td><td>Studio-grade music from natural-language prompts. Trained on licensed data, so commercial use is clean.</td></tr>
         </tbody>
       </table>
@@ -294,7 +294,7 @@
 
     <div class="info-card media fade-up" style="transition-delay: 0.06s">
       <h4>The latency reality for agents</h4>
-      <p>The text-to-speech leg is fast &mdash; Flash at ~75ms. The bottleneck is the full round trip: speech-in (STT) plus LLM reasoning plus speech-out. Sub-500ms end-to-end is the bar for natural conversation, and the LLM step usually eats most of the budget. Most ElevenAgents deployments are turn-based (listen, then think, then speak) rather than true streaming. Pick the reasoning LLM with latency in mind, not just quality.</p>
+      <p>The text-to-speech leg is fast &mdash; Flash at ~100ms median on the current product guide. The bottleneck is the full round trip: speech-in (STT) plus LLM reasoning plus speech-out. Sub-500ms end-to-end is the bar for natural conversation, and the LLM step usually eats most of the budget. Most ElevenAgents deployments are turn-based (listen, then think, then speak) rather than true streaming. Pick the reasoning LLM with latency in mind, not just quality.</p>
     </div>
   </div>
 </section>
@@ -347,7 +347,9 @@
       <p><strong>Consumer / creator plans</strong> run from a free tier (a small monthly credit allotment, non-commercial) up through Starter, Creator, Pro, Scale, and Business &mdash; each step buying a larger monthly credit pool and unlocking features (commercial licensing, professional voice cloning, higher concurrency).</p>
       <p><strong>API plans</strong> are tiered separately from the consumer plans, priced for production volume.</p>
       <p><strong>Credit cost varies by model</strong> &mdash; the fast Flash / Turbo models consume roughly half the credits per character of the expressive long-form models. Budgeting means estimating characters-per-month and the model mix, not just picking a plan tier.</p>
-      <p><em>Exact figures move &mdash; check <code>elevenlabs.io/pricing</code> against the date on this leaf. The structure (credit-based, per-character, model-dependent rates, separate API tiers) is stable; the numbers are not.</em></p>
+      <p><strong>Prices came down in late 2026.</strong> ElevenLabs cut self-serve API and Agents rates &mdash; it advertises up to 55% off text-to-speech and up to 20% off Agents &mdash; and introduced <strong>pay-as-you-go</strong> credits for self-serve plans. The current API rate card lists <code>$0.08 per 1K characters</code> for Eleven v4, v3 and Multilingual v2, and <code>$0.04 per 1K</code> for v4 Turbo, v3 Conversational, Flash and Turbo. Scribe is billed by audio hour instead: $0.20/hr batch, $0.22/hr realtime.</p>
+      <p><strong>Pay-as-you-go, read carefully.</strong> PAYG credits convert at your plan's rate and <strong>expire 12 months after purchase</strong>. That is better than a monthly pool you forfeit, but it is still a use-it-or-lose-it instrument &mdash; model the usage curve before buying a block. Enterprise is billed on overages instead.</p>
+      <p><em>Exact figures move &mdash; check <code>elevenlabs.io/pricing/api</code> against the date on this leaf. The structure (credit-based, per-character, model-dependent rates, separate API tiers, PAYG on top) is stable; the numbers are not.</em></p>
     </div>
 
     <div class="info-card amber fade-up" style="transition-delay: 0.05s">
@@ -383,8 +385,8 @@
         <span class="label">Look elsewhere if&hellip;</span>
         <h4>A specialist wins</h4>
         <ul>
-          <li>You need the <strong>absolute lowest latency</strong> &mdash; Cartesia Sonic 3.5 (sub-90ms, vendor docs) is in the same range as Flash, and Eleven v4 Turbo (~100ms median, vendor) sits alongside it</li>
-          <li>You need <strong>emotion as a first-class signal</strong> &mdash; Hume EVI reads and responds to it</li>
+          <li>You need the <strong>absolute lowest latency</strong> &mdash; <a href="cartesia.html" style="color:var(--media-glow);">Cartesia Sonic 3.6</a> (sub-90ms vendor model latency) is in the same range as Flash, and Eleven v4 Turbo (~100ms median, vendor) sits alongside it. Measure the round trip; the vendor figure excludes network time</li>
+          <li>You need <strong>emotion as a first-class signal</strong> &mdash; there is no longer a dedicated vendor for this. Hume's hosted EVI API was retired on 13 November 2026 (<a href="hume.html" style="color:var(--media-glow);">the Hume leaf</a> covers the options left)</li>
           <li>You want <strong>voice inside the LLM reasoning loop</strong> &mdash; OpenAI <code>gpt-realtime</code></li>
           <li>You need <strong>best-in-class transcription</strong> &mdash; Deepgram Nova or AssemblyAI</li>
           <li>You need <strong>fully local / on-device</strong> inference &mdash; self-host Kokoro or Whisper</li>
@@ -464,7 +466,7 @@
       <a href="https://2nth.ai">2nth.ai</a>
     </div>
     <div class="footer-copy">&copy; 2026 2nth.ai &middot; All knowledge open</div>
-    <div class="footer-review">Last reviewed: 2026-11-21 &middot; Cadence: hot (quarterly)</div>
+    <div class="footer-review">Last reviewed: 2026-12-21 &middot; Cadence: hot (quarterly) &mdash; API rates cut and pay-as-you-go added in late 2026; Scribe moved to v3 / v3 Live; Hume references removed (its API retired)</div>
   </div>
 </footer>
 

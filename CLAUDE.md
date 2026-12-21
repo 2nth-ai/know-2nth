@@ -8,6 +8,7 @@ Sibling sites in the ecosystem:
 - **2nth.ai** — framework / GTM site (Human + AI = 2ⁿ)
 - **dev.2nth.ai** — partner / Gridline / openBUILD AI source content (Construction domain pulls from here)
 - **2nth.io** — compute infrastructure layer
+- **2nth.me**, **2nth.org**, **pay.2nth.ai** — further properties in the ecosystem. Leaves here are source material these draw on, so accuracy and voice matter beyond this site.
 - **imbila.ai** — retired Dec 2026 (domain lapsed). 2nth.ai is the only brand; do not link to imbila.ai
 
 ### Related repos that are NOT this one
@@ -53,16 +54,24 @@ know-2nth/
 ├── google-adk-explainer.md   # canonical source markdown for ADK leaf (PR #17)
 └── explainers/
     ├── agents/        # Frameworks, Protocols, Models, Inference (the strategic priority)
-    ├── biz/           # ERP, CRM, HR — has erp/ and crm/ sub-hubs
+    ├── biz/           # ERP, CRM, HR — has erp/, crm/, hr/, bpm/, ecm/ sub-hubs
     ├── construction/  # openBIM + Gridline / openBUILD AI partner-anchored
     ├── data/          # analytics/, warehousing/, engineering/ sub-hubs
     ├── design/        # tokens, components, motion, AI-assisted design
+    ├── fin/           # financial services
+    ├── health/        # private practice management + ambient AI scribes
+    ├── leg/           # data privacy & POPIA, commercial, corporate, IP, disputes, legal AI
+    ├── media/         # generative media, voice-first (TTS, STT, vendors, voice agents)
     ├── partners/      # co-branded leaves (no hub yet, not on root grid)
-    ├── people/        # coaching, leadership, typologies/
-    └── tech/          # cloudflare/, google/, microsoft/, frappe/, runtime/, android-hce/, embedded/, frameworks/
+    ├── people/        # coaching, leadership, typologies/, ai-roles/
+    ├── software/      # software engineering practice
+    ├── tech/          # cloudflare/, google/, microsoft/, oracle/, frappe/, runtime/, android-hce/, embedded/, frameworks/
+    └── tools/         # tooling decision leaves (not on root grid)
 ```
 
-Five additional domains exist on the root grid as cards but have **no folder yet**: `edu`, `fin`, `health`, `iot`, `leg`. Building any of them out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful.
+Other top-level files and folders not shown above: `ask.html` (retrieval-backed search over the tree), `briefings/` (CEO / CTO briefings), `lab/` (interactive concept demos), `diagrams/`, `claude/`, `scripts/`, `functions/`, `wrangler.toml`.
+
+**Root grid vs folders — they do not match, by design and by drift.** The root grid carries 14 domain cards. Two of them (`edu`, `iot`) have **no folder yet**; building one out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful. Two folders (`partners`, `tools`) exist but are deliberately **not** on the root grid. `fin`, `health` and `leg` all have folders and Live leaves — earlier revisions of this file said they did not.
 
 ## How leaves are built
 
@@ -138,7 +147,9 @@ Both work; pick whichever the surrounding hub uses. **Stubs use the `soon` modif
 
 **Everything on know.2nth.ai is public. Do not gate new content.** No `data-tier="member"` markers exist anywhere in `explainers/`, and new leaves must not add them — reference *and* opinionated decision content both ship open. We'd rather show the work than half-gate it behind a soft localStorage overlay that creates friction without delivering on the promise.
 
-`gate.js` stays loaded on every leaf and is **inert**: it applies an overlay to any element carrying `data-tier="member"` for visitors without the `2nth-know-member` localStorage flag. Since nothing carries the marker, it does nothing, and nothing sets the flag any more. The hook is kept so gating can return without re-plumbing.
+`gate.js` is loaded on **most** leaves and is **inert**: it applies an overlay to any element carrying `data-tier="member"` for visitors without the `2nth-know-member` localStorage flag. Since nothing carries the marker, it does nothing, and nothing sets the flag any more. The hook is kept so gating can return without re-plumbing.
+
+Not quite every leaf loads it, despite what this file used to claim: as of 2026-12-21 the `explainers/media/` leaves authored before this date (`index`, `landscape`, `elevenlabs`, `text-to-speech`, `voice-agents`) carry no `gate.js` tag. Harmless while the hook is inert, and worth fixing before gating ever returns. New leaves should include `<script src="../../gate.js"></script>` before `</body>`.
 
 History: gating was switched on for decision leaves on 2026-05-17 (`/explainers/tools/runtime.html` was the only one using it, plus `tech/workstation.html` briefly) and removed again on 2026-08-30 — content reach beats the soft conversion signal while real auth doesn't exist. Magic-link auth remains parked. `/join` is a "Stay in touch" lead-capture form (2026-10-17): it posts to the 2nth CRM at `crm.2nth.app/v1/leads/forms/know-interest` via `/crm-form.js`, with an email-updates opt-in. No HubSpot. There is no membership.
 

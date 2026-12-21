@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The voice AI landscape &mdash; know.2nth.ai</title>
-<meta name="description" content="The AI speech and voice generation landscape as of mid-2026 — the seven categories (text-to-speech, speech-to-text, voice cloning, conversational voice agents, dubbing, speech-to-speech, music generation), who leads where (ElevenLabs, Cartesia, Hume, OpenAI, Google, Deepgram, plus open-weights Whisper and Kokoro), the latency reality, the voice-rights regulation that arrived in 2026, and the South African languages gap.">
+<meta name="description" content="The AI speech and voice generation landscape as of December 2026 — the seven categories (text-to-speech, speech-to-text, voice cloning, conversational voice agents, dubbing, speech-to-speech, music generation), who leads where (ElevenLabs, Cartesia, OpenAI, Google, Deepgram, AssemblyAI, plus open-weights Whisper and Kokoro), why vendor latency figures and measured latency differ by roughly 3x, the voice-rights regulation that arrived in 2026, the South African languages gap, and the specialist vendor that retired its APIs and left the table.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="know.2nth.ai">
 <meta property="og:url" content="https://know.2nth.ai/explainers/media/landscape">
@@ -182,7 +182,7 @@
         <span class="num">02</span>
         <h4>Speech-to-text (STT)</h4>
         <p>Transcription and translation of spoken audio. Measured on word error rate (WER), latency, accent robustness, and noise tolerance. Streaming vs batch are distinct use cases.</p>
-        <span class="leader">Deepgram, AssemblyAI, Whisper</span>
+        <span class="leader">Deepgram, AssemblyAI, Cartesia Ink-2, Whisper</span>
       </div>
       <div class="cat-cell">
         <span class="num">03</span>
@@ -194,7 +194,7 @@
         <span class="num">04</span>
         <h4>Conversational voice agents</h4>
         <p>End-to-end real-time systems &mdash; speech in, reasoning, speech out. Stack STT + LLM + TTS. The category replacing chatbots. Sub-500ms response is the bar.</p>
-        <span class="leader">ElevenLabs Agents, OpenAI, Hume</span>
+        <span class="leader">ElevenLabs Agents, OpenAI, Cartesia</span>
       </div>
       <div class="cat-cell">
         <span class="num">05</span>
@@ -223,29 +223,30 @@
   <div class="container">
     <div class="fade-up">
       <div class="section-label">02 &middot; Who leads where</div>
-      <h2 class="section-title">The vendors that matter, mid-2026.</h2>
-      <p class="section-lede">Not exhaustive &mdash; the vendors that show up in production voice stacks. Model names and latency figures are vendor-stated; treat latency as best-case, not guaranteed.</p>
+      <h2 class="section-title">The vendors that matter, December 2026.</h2>
+      <p class="section-lede">Not exhaustive &mdash; the vendors that show up in production voice stacks. Model names and latency figures are vendor-stated; treat latency as best-case, not guaranteed. One name has left this table since the last review: see the note below it.</p>
     </div>
 
     <div class="compare-wrap fade-up" style="transition-delay: 0.04s">
       <table class="compare">
         <thead><tr><th>Vendor</th><th>Flagship</th><th>Strength</th><th>Open / closed</th></tr></thead>
         <tbody>
-          <tr><td><strong>ElevenLabs</strong></td><td>v4 / v4 Turbo (Sep 2026), Flash (75ms), Multilingual v2, v3, Scribe v2</td><td>Deepest platform &mdash; TTS, cloning, dubbing, agents, music. The default for creators and developers.</td><td>Closed; open API</td></tr>
-          <tr><td><strong>Cartesia</strong></td><td>Sonic 3.5 (sub-90ms per vendor docs)</td><td>The latency king. Purpose-built for real-time voice agents; 40+ languages.</td><td>Closed</td></tr>
-          <tr><td><strong>Hume AI</strong></td><td>EVI (empathic voice interface)</td><td>Emotion as a first-class feature &mdash; reads tone and responds with matching prosody.</td><td>Closed; open API</td></tr>
+          <tr><td><strong>ElevenLabs</strong></td><td>v4 / v4 Turbo (Sep 2026), Flash v2.5, Multilingual v2, v3, <strong>Scribe v3 / v3 Live</strong></td><td>Deepest platform &mdash; TTS, cloning, dubbing, agents, music. The default for creators and developers.</td><td>Closed; open API</td></tr>
+          <tr><td><strong>Cartesia</strong></td><td><strong>Sonic 3.6</strong> (Aug 2026, sub-90ms vendor model latency), <strong>Ink-2</strong> (STT)</td><td>The latency specialist. Purpose-built for real-time voice agents; 44 languages. See <a href="cartesia.html" style="color:var(--media-glow);">the Cartesia leaf</a>.</td><td>Closed</td></tr>
+          <tr><td><strong>Hume AI</strong></td><td><strong>Retired</strong> &mdash; hosted EVI and Octave APIs, access ended 13 Nov 2026</td><td>Was the emotion specialist. The category it defined is now unserved by a dedicated vendor &mdash; see <a href="hume.html" style="color:var(--media-glow);">the Hume leaf</a>.</td><td>N/A</td></tr>
           <tr><td><strong>OpenAI</strong></td><td><code>gpt-realtime</code>, Realtime-Translate, Realtime-Whisper</td><td>Voice-in-LLM &mdash; integrated listening, reasoning, speaking. Live translation across 70+ languages.</td><td>Closed; API</td></tr>
           <tr><td><strong>Google</strong></td><td>Gemini TTS, Chirp 3 HD</td><td>Native audio inside Gemini; production TTS on Vertex AI. 100+ languages.</td><td>Closed; API</td></tr>
-          <tr><td><strong>Deepgram</strong></td><td>Nova (STT), Aura-2 (TTS)</td><td>STT accuracy leader; Aura-2 closes the TTS gap with enterprise pronunciation handling.</td><td>Closed; some on-prem</td></tr>
-          <tr><td><strong>AssemblyAI</strong></td><td>Universal-3 (streaming STT)</td><td>Audio analysis &mdash; transcription plus summarisation, entity detection, topic classification.</td><td>Closed; API</td></tr>
-          <tr><td><strong>Whisper</strong> (OpenAI)</td><td>large-v3</td><td>The open-weights STT standard. 99 languages, MIT-licensed, self-hostable or $0.006/min API.</td><td><strong>Open (MIT)</strong></td></tr>
+          <tr><td><strong>Deepgram</strong></td><td><strong>Nova-3</strong> (STT, plus Medical variants), Aura-2 (TTS)</td><td>STT accuracy leader on its own benchmarks; Aura-2 closes the TTS gap with enterprise pronunciation handling.</td><td>Closed; some on-prem</td></tr>
+          <tr><td><strong>AssemblyAI</strong></td><td>Universal-Streaming, <strong>Universal-3.6 Pro Realtime</strong> (naming moves fast &mdash; check the rate card)</td><td>Audio analysis &mdash; transcription plus summarisation, entity detection, topic classification.</td><td>Closed; API</td></tr>
+          <tr><td><strong>Whisper</strong> (OpenAI)</td><td>large-v3 (weights); <code>whisper-1</code> API marked deprecated</td><td>The open-weights STT standard. 99 languages, MIT-licensed. Self-hosting is the durable path &mdash; OpenAI's hosted <code>whisper-1</code> and <code>gpt-4o-transcribe</code> model pages now carry deprecation labels that contradict the live pricing page.</td><td><strong>Open (MIT)</strong></td></tr>
           <tr><td><strong>Kokoro</strong></td><td>Kokoro-82M</td><td>Lightweight open TTS &mdash; runs on consumer hardware, quality near larger models. No voice cloning.</td><td><strong>Open (Apache-2)</strong></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="prose fade-up" style="transition-delay: 0.06s">
-      <p><strong>The shape of it.</strong> ElevenLabs is the breadth leader &mdash; it does every category competently and owns creator and developer mind-share. Cartesia owns latency, Hume owns emotion. The big labs (OpenAI, Google, Anthropic) are pulling voice <em>inside</em> the LLM, which over time favours them for conversational agents. Deepgram and AssemblyAI own the STT side. Whisper and Kokoro prove open-weights models are competitive on accuracy and cost &mdash; the commodity floor keeps rising.</p>
+      <p><strong>The shape of it.</strong> ElevenLabs is the breadth leader &mdash; it does every category competently and owns creator and developer mind-share. Cartesia owns latency and has now extended into STT with Ink-2. The big labs (OpenAI, Google, Anthropic) are pulling voice <em>inside</em> the LLM, which over time favours them for conversational agents. Deepgram and AssemblyAI own the STT side, with ElevenLabs and Cartesia both pushing into it. Whisper and Kokoro prove open-weights models are competitive on accuracy and cost &mdash; the commodity floor keeps rising.</p>
+      <p><strong>And one vendor left the table.</strong> Hume AI retired its hosted EVI speech-to-speech and Octave TTS APIs, with access ending 13 November 2026 per Hume's own sunset notice. "Hume owns emotion" was true in the last review of this leaf and is not true now. If you have a voice product that routed emotion through Hume, it has already stopped working &mdash; the <a href="hume.html" style="color:var(--media-glow);">Hume leaf</a> covers what the category looks like without a dedicated vendor in it.</p>
     </div>
   </div>
 </section>
@@ -261,7 +262,8 @@
     <div class="info-card media fade-up" style="transition-delay: 0.04s">
       <h4>What &ldquo;fast&rdquo; means in 2026</h4>
       <p><strong>Human conversational baseline:</strong> ~200ms average response time. That is the target a voice agent is measured against.</p>
-      <p><strong>TTS alone:</strong> the fast tier is now roughly 75&ndash;100ms on vendor-stated figures (ElevenLabs Flash, Eleven v4 Turbo, Cartesia Sonic 3.5). This is close to a solved problem.</p>
+      <p><strong>TTS alone:</strong> the fast tier is roughly 40&ndash;100ms on <em>vendor-stated</em> figures (Fish S3 Pro ~40ms, ElevenLabs Flash v2.5 ~100ms median, Cartesia Sonic 3.6 sub-90ms model latency). On the model alone, this is close to a solved problem.</p>
+      <p><strong>But vendor latency is not measured latency.</strong> Cartesia's own page says its sub-90ms figure excludes network time. When Coval measured first-audio time by calling providers' public APIs in September 2026, Sonic 3.6 came in at a <strong>307ms median and 398ms at P95</strong> &mdash; roughly 3x the vendor number. That is not a Cartesia problem; it is what every vendor's headline figure omits. Measure from your own infrastructure, on your own network path, before you promise a client a response time.</p>
       <p><strong>End-to-end (STT + LLM reasoning + TTS):</strong> this is the real bottleneck. Sub-500ms is the bar for natural conversation; ~800ms is the practical ceiling before dialogue feels laggy. The LLM reasoning step, not the speech synthesis, is what eats the budget.</p>
       <p><strong>Architecture matters.</strong> Most production voice agents in 2026 are still <em>turn-based</em> (STT then LLM then TTS, in sequence), not true streaming. Streaming architectures shave latency but are harder to build. When a vendor quotes a latency number, ask whether it is the model alone or the full round trip.</p>
     </div>
@@ -340,9 +342,10 @@
     <div class="resource-grid fade-up" style="transition-delay: 0.03s">
       <a class="resource" href="https://elevenlabs.io/" target="_blank" rel="noopener"><span class="r-kind">Vendor</span><span class="r-title">ElevenLabs</span><span class="r-url">elevenlabs.io</span></a>
       <a class="resource" href="https://cartesia.ai/sonic" target="_blank" rel="noopener"><span class="r-kind">Vendor</span><span class="r-title">Cartesia Sonic</span><span class="r-url">cartesia.ai/sonic</span></a>
-      <a class="resource" href="https://www.hume.ai/empathic-voice-interface" target="_blank" rel="noopener"><span class="r-kind">Vendor</span><span class="r-title">Hume EVI</span><span class="r-url">hume.ai/empathic-voice-interface</span></a>
+      <a class="resource" href="https://dev.hume.ai/voice/changelog" target="_blank" rel="noopener"><span class="r-kind">Vendor &middot; sunset notice</span><span class="r-title">Hume voice changelog (EVI / Octave retirement)</span><span class="r-url">dev.hume.ai/voice/changelog</span></a>
       <a class="resource" href="https://openai.com/index/introducing-gpt-realtime/" target="_blank" rel="noopener"><span class="r-kind">Vendor</span><span class="r-title">OpenAI gpt-realtime</span><span class="r-url">openai.com/index/introducing-gpt-realtime</span></a>
-      <a class="resource" href="https://deepgram.com/" target="_blank" rel="noopener"><span class="r-kind">Vendor</span><span class="r-title">Deepgram</span><span class="r-url">deepgram.com</span></a>
+      <a class="resource" href="https://deepgram.com/blog/introducing-nova-3-speech-to-text-api" target="_blank" rel="noopener"><span class="r-kind">Vendor &middot; Nova-3</span><span class="r-title">Deepgram &mdash; introducing Nova-3</span><span class="r-url">deepgram.com/blog/introducing-nova-3-speech-to-text-api</span></a>
+      <a class="resource" href="https://www.cartesia.ai/ink" target="_blank" rel="noopener"><span class="r-kind">Vendor &middot; STT</span><span class="r-title">Cartesia Ink-2 (streaming STT)</span><span class="r-url">cartesia.ai/ink</span></a>
       <a class="resource" href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener"><span class="r-kind">Open model</span><span class="r-title">Kokoro-82M TTS</span><span class="r-url">huggingface.co/hexgrad/Kokoro-82M</span></a>
       <a class="resource" href="https://www.openslr.org/32/" target="_blank" rel="noopener"><span class="r-kind">SA dataset</span><span class="r-title">OpenSLR #32 (SA languages)</span><span class="r-url">openslr.org/32</span></a>
       <a class="resource" href="https://inworld.ai/resources/best-voice-ai-tts-apis-for-real-time-voice-agents-2026-benchmarks" target="_blank" rel="noopener"><span class="r-kind">Benchmark</span><span class="r-title">Voice AI TTS latency benchmarks 2026</span><span class="r-url">inworld.ai/resources/...2026-benchmarks</span></a>
@@ -363,7 +366,7 @@
       <a href="https://2nth.ai">2nth.ai</a>
     </div>
     <div class="footer-copy">&copy; 2026 2nth.ai &middot; All knowledge open</div>
-    <div class="footer-review">Last reviewed: 2026-11-21 &middot; Cadence: hot (quarterly)</div>
+    <div class="footer-review">Last reviewed: 2026-12-21 &middot; Cadence: hot (quarterly) &mdash; Hume AI retired its hosted APIs and left this table; Cartesia, Deepgram, AssemblyAI and ElevenLabs model names all moved</div>
   </div>
 </footer>
 

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartesia: the latency specialist &mdash; know.2nth.ai</title>
+<meta name="description" content="Cartesia, honestly — Sonic 3.6 (44 languages) and Ink-2 (five languages in production), the state-space-model architecture behind the speed, and the gap between the sub-90ms vendor figure and the 307ms median independent measurement found. Credit pricing resolved to per-character rates, the South African distance problem that can erase the entire latency advantage, and a decision guide that says plainly when Cartesia is the wrong pick.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/explainers/media/cartesia">
+<meta property="og:title" content="Cartesia: the latency specialist — know.2nth.ai">
+<meta property="og:description" content="The latency specialist, measured rather than quoted: Sonic 3.6, Ink-2, what independent testing found, and why the network path from South Africa can erase the whole advantage.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai &mdash; The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cartesia: the latency specialist — know.2nth.ai">
+<meta name="twitter:description" content="The latency specialist, measured rather than quoted: Sonic 3.6, Ink-2, what independent testing found, and why the network path from South Africa can erase the whole advantage.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%233B82F6' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%2338BDF8' stroke-width='1.3'/%3E%3C/svg%3E">
+<style>
+  :root { --ink: #0B1120; --ink-deep: #060A14; --navy: #121D33; --blue: #2563EB; --blue-glow: #3B82F6; --sky: #38BDF8; --sky-muted: #7DD3FC; --paper: #F8FAFC; --mist: #E2E8F0; --slate: #94A3B8; --warm: #F59E0B; --warm-soft: rgba(245, 158, 11, 0.12); --green: #10B981; --green-soft: rgba(16, 185, 129, 0.12); --violet: #8B5CF6; --violet-soft: rgba(139, 92, 246, 0.12); --rose: #F43F5E; --rose-soft: rgba(244, 63, 94, 0.12); --indigo: #6366F1; --indigo-soft: rgba(99, 102, 241, 0.12); --media: #DB2777; --media-glow: #EC4899; --media-soft: rgba(219, 39, 119, 0.12); --bg: var(--ink); --bg-raised: var(--navy); --bg-card: rgba(18, 29, 51, 0.7); --bg-card-hover: rgba(219, 39, 119, 0.06); --text-primary: var(--paper); --text-secondary: var(--slate); --text-muted: #64748B; --border: rgba(148, 163, 184, 0.1); --border-hover: rgba(236, 72, 153, 0.3); --max-w: 1200px; --read-w: 760px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 100px; }
+  [data-theme="light"] { --bg: #F1F5F9; --bg-raised: #FFFFFF; --bg-card: rgba(255, 255, 255, 0.85); --bg-card-hover: rgba(219, 39, 119, 0.04); --text-primary: var(--ink); --text-secondary: #475569; --text-muted: #94A3B8; --border: rgba(15, 23, 42, 0.08); --border-hover: rgba(219, 39, 119, 0.25); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.1; pointer-events: none; z-index: 0; }
+  .glow-orb.media { width: 600px; height: 600px; background: var(--media); top: -200px; right: -100px; }
+  .glow-orb.violet { width: 500px; height: 500px; background: var(--violet); bottom: 20%; left: -150px; }
+  [data-theme="light"] .glow-orb { opacity: 0.05; }
+  nav { position: sticky; top: 0; z-index: 100; padding: 0 24px; backdrop-filter: blur(20px) saturate(1.4); background: rgba(11, 17, 32, 0.75); border-bottom: 1px solid var(--border); }
+  [data-theme="light"] nav { background: rgba(241, 245, 249, 0.8); }
+  .nav-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+  .nav-brand-mark { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; background: linear-gradient(135deg, var(--blue), var(--sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+  .nav-brand-sub { font-size: 12px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; padding-left: 10px; border-left: 1px solid var(--border); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--media-glow); }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: all 0.2s; }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--media-glow); }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .crumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; padding: 28px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .crumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .crumb a:hover { color: var(--media-glow); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-current { color: var(--text-secondary); }
+  .hero { padding: 48px 0 64px; }
+  .hero .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--media); margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px; }
+  .hero .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--media); box-shadow: 0 0 12px var(--media); }
+  .hero h1 { font-size: clamp(40px, 6vw, 66px); font-weight: 800; line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; max-width: 16ch; }
+  .hero h1 .gradient { background: linear-gradient(135deg, var(--media), var(--media-glow), #F9A8D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .sub { font-size: 18px; color: var(--text-secondary); max-width: 720px; line-height: 1.7; font-weight: 300; margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border); color: var(--text-secondary); letter-spacing: 0.5px; }
+  .pill.media { background: var(--media-soft); color: var(--media-glow); border-color: rgba(219, 39, 119, 0.3); }
+  .pill.warm { background: var(--warm-soft); color: var(--warm); border-color: rgba(245, 158, 11, 0.25); }
+  section { padding: 52px 0; position: relative; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--media); margin-bottom: 14px; }
+  .section-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.8px; margin-bottom: 18px; line-height: 1.2; }
+  .section-lede { font-size: 16px; color: var(--text-secondary); max-width: var(--read-w); line-height: 1.75; font-weight: 300; margin-bottom: 32px; }
+  .section-lede strong { color: var(--text-primary); font-weight: 600; }
+  .prose p { font-size: 16px; color: var(--text-secondary); line-height: 1.75; max-width: var(--read-w); margin-bottom: 18px; }
+  .prose p strong { color: var(--text-primary); font-weight: 600; }
+  .prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--bg-card); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: var(--media-glow); }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; max-width: 1040px; margin-bottom: 20px; }
+  .feature-cell { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--media); border-radius: var(--radius-md); padding: 20px 24px; }
+  .feature-cell h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.2px; }
+  .feature-cell p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+  .feature-cell code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; color: var(--media-glow); background: var(--media-soft); padding: 1px 5px; border-radius: 3px; }
+  .compare-wrap { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow-x: auto; max-width: 1040px; margin-bottom: 24px; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+  .compare th, .compare td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare thead th { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--media-glow); background: rgba(219, 39, 119, 0.04); }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td { color: var(--text-secondary); }
+  .compare td code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: var(--media-glow); }
+  .compare td strong { color: var(--text-primary); }
+  .info-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px 30px; max-width: var(--read-w); margin-bottom: 18px; }
+  .info-card.amber { border-left: 3px solid var(--warm); }
+  .info-card.green { border-left: 3px solid var(--green); }
+  .info-card.rose { border-left: 3px solid var(--rose); }
+  .info-card.media { border-left: 3px solid var(--media); }
+  .info-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .info-card p { font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+  .info-card code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; color: var(--media-glow); background: var(--media-soft); padding: 1px 5px; border-radius: 4px; }
+  .info-card strong { color: var(--text-primary); font-weight: 600; }
+  .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1040px; }
+  @media (max-width: 720px) { .pair-grid { grid-template-columns: 1fr; } }
+  .when-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px 28px; }
+  .when-card.use { border-top: 3px solid var(--green); }
+  .when-card.skip { border-top: 3px solid var(--rose); }
+  .when-card .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; display: block; margin-bottom: 8px; font-weight: 600; }
+  .when-card.use .label { color: var(--green); }
+  .when-card.skip .label { color: var(--rose); }
+  .when-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.3px; }
+  .when-card ul { list-style: none; padding: 0; }
+  .when-card li { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; padding-left: 16px; position: relative; margin-bottom: 8px; }
+  .when-card li::before { content: '\2192'; position: absolute; left: 0; color: var(--text-muted); }
+  .when-card li strong { color: var(--text-primary); font-weight: 600; }
+  .cross-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cross-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 10px 20px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg-card); text-decoration: none; color: var(--text-secondary); transition: all 0.3s; letter-spacing: 0.5px; }
+  .cross-link:hover { border-color: var(--border-hover); color: var(--media-glow); transform: translateY(-1px); }
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .resource { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; text-decoration: none; transition: all 0.3s; display: flex; flex-direction: column; gap: 4px; }
+  .resource:hover { border-color: var(--border-hover); }
+  .resource .r-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .resource .r-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .resource .r-url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--media-glow); word-break: break-all; }
+  footer { padding: 60px 0 40px; border-top: 1px solid var(--border); text-align: center; margin-top: 40px; }
+  .footer-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; background: linear-gradient(135deg, var(--blue), var(--sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--media-glow); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+  .footer-review { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); margin-top: 14px; letter-spacing: 0.4px; }
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) { .nav-brand-sub { display: none; } .nav-link { display: none; } }
+  *, *::before, *::after { transition-property: background-color, border-color, color, box-shadow; transition-duration: 0.3s; transition-timing-function: ease; }
+</style>
+</head>
+<body>
+
+<div class="glow-orb media"></div>
+<div class="glow-orb violet"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-brand">
+      <span class="nav-brand-mark">know.2nth.ai</span>
+      <span class="nav-brand-sub">media &middot; cartesia</span>
+    </a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-link">&larr; Media</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#x1F319;</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="crumb">
+    <a href="../../index.html">know.2nth.ai</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="index.html">Media</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <span class="crumb-current">Cartesia</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up"><span class="dot"></span> media &middot; voice &amp; speech &middot; vendor</div>
+    <h1 class="fade-up" style="transition-delay: 0.05s">
+      Cartesia. <span class="gradient">Fast, with an asterisk.</span>
+    </h1>
+    <p class="sub fade-up" style="transition-delay: 0.1s">
+      Cartesia is the latency specialist of the TTS arena &mdash; a Stanford spin-out built on state-space models rather than transformers, now shipping <strong>Sonic 3.6</strong> for speech out and <strong>Ink-2</strong> for speech in. The marketing number is sub-90ms. The number your caller experiences is not that, and the gap is the most useful thing on this page. This leaf covers the models, what independent measurement actually found, how the credit pricing resolves to a per-character rate, and why the distance between Johannesburg and us-east matters more here than for any other vendor on the tree.
+    </p>
+    <div class="hero-meta fade-up" style="transition-delay: 0.15s">
+      <span class="pill media">Voice AI vendor</span>
+      <span class="pill">Sonic 3.6 &middot; Ink-2</span>
+      <span class="pill warm">Checked 21 Dec 2026 &middot; re-verify</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 WHAT IT IS -->
+<section id="what">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">01 &middot; What it is</div>
+      <h2 class="section-title">One axis, taken seriously.</h2>
+      <p class="section-lede">Where ElevenLabs sells breadth, Cartesia sells one property: the time between sending text and hearing the first audio frame. Everything about the company follows from that choice &mdash; including its limits.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Cartesia came out of Stanford research on <strong>state-space models</strong> (SSMs) &mdash; an architecture that processes sequences in a fundamentally different way from the transformers behind most generative models. For speech, the practical consequence is that an SSM can begin emitting audio with less of the input processed, which is why Cartesia can quote a first-audio figure that transformer-based competitors struggle to match on the model alone.</p>
+      <p>That architectural bet shows up as a narrow, deep product. Cartesia does not offer a 10,000-voice marketplace, a music generator, or a dubbing studio. It offers a fast TTS model, a fast STT model, instant voice cloning, and a managed agent runtime &mdash; the components you need to hold a real-time conversation, and not much else. For a team building a voice agent, that focus is the attraction. For a team building a content pipeline, it is a reason to look at <a href="elevenlabs.html" style="color:var(--media-glow);">ElevenLabs</a> instead.</p>
+      <p><strong>The honest framing:</strong> Cartesia is the right answer when turn-taking latency is the binding constraint on your product, and the wrong answer when it isn't. Most voice projects discover their binding constraint is the LLM reasoning step or the telephony path, not the synthesiser &mdash; and in those projects, choosing Cartesia for speed buys nothing you can hear.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE MODELS -->
+<section id="models">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">02 &middot; The models</div>
+      <h2 class="section-title">Sonic for speech out, Ink for speech in.</h2>
+      <p class="section-lede">Sonic 3.6 and Ink-2 shipped together in August 2026, replacing Sonic 3.5. Figures below are from Cartesia's own pages unless marked otherwise &mdash; and the language counts in particular come with a production caveat.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead><tr><th>Model</th><th>Job</th><th>Coverage</th><th>What to know</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sonic 3.6</strong></td><td>Streaming TTS</td><td>44 languages</td><td>The flagship. Sub-90ms <em>model</em> latency per Cartesia's page, which states the figure excludes network time. Cartesia claimed it led both Artificial Analysis speech arenas on release &mdash; a position that has since changed hands (&sect;03).</td></tr>
+          <tr><td><strong>Ink-2</strong> (<code>ink-2</code>)</td><td>Streaming STT</td><td><strong>5 languages</strong> &mdash; English, Spanish, French, Hindi, Japanese</td><td>Launched English-only; the other four were added by 17 September 2026 per Cartesia's changelog. Cartesia claims first place on Artificial Analysis's streaming word-error-rate board. Vendor claim, not independently checked here.</td></tr>
+          <tr><td><code>ink-preview</code></td><td>Streaming STT (preview)</td><td>44 languages</td><td><strong>Do not ship on this.</strong> Cartesia's own docs recommend <code>ink-2</code> for production traffic because preview models can change without notice. The 44-language figure belongs to the preview, not to the production model.</td></tr>
+          <tr><td><strong>Managed Agents</strong></td><td>Hosted agent runtime</td><td>&mdash;</td><td>Listed at $0.03 per minute plus your LLM usage. Competes with the orchestration layer covered in <a href="voice-agents.html" style="color:var(--media-glow);">voice agents &amp; telephony</a>, not with Sonic.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card amber fade-up" style="transition-delay: 0.08s">
+      <h4>The language-count trap, stated plainly</h4>
+      <p>If you read "Cartesia: 44 languages" and assumed that covered transcription, re-read the table. <strong>Sonic speaks 44 languages; Ink-2 transcribes five.</strong> A voice agent needs both legs, so your agent's real language coverage is the intersection &mdash; five &mdash; unless you pair Sonic with someone else's STT. That is a perfectly reasonable architecture, and it is also a line item nobody scopes until integration week.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LATENCY MEASURED -->
+<section id="latency">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">03 &middot; Latency, measured</div>
+      <h2 class="section-title">Sub-90ms is true and nearly useless.</h2>
+      <p class="section-lede">This is the section that matters. Cartesia's headline figure is accurate about the thing it measures and silent about the thing you ship.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Cartesia states <strong>sub-90ms model latency</strong> for Sonic 3.6, and its own page is upfront that this <em>excludes network time</em>. It is a measurement of the model's time-to-first-token-of-audio inside Cartesia's infrastructure. It is not a measurement of how long your application waits.</p>
+    </div>
+    <div class="info-card rose fade-up" style="transition-delay: 0.07s">
+      <h4>What independent measurement found</h4>
+      <p>Coval measured first-audio time by calling each provider's public API in <strong>September 2026</strong>. Sonic 3.6 returned a <strong>median of 307ms</strong>, a middle 50% of 277&ndash;352ms, and <strong>398ms at P95</strong>. Separately, the Humanness Index reports a 101ms median for Sonic 3.6 against 128ms for Sonic 3.5 &mdash; a different methodology producing a different answer again.</p>
+      <p>Three numbers, three methodologies, one model: 90ms, 101ms, 307ms. None of them is a lie. They measure the model, the model-plus-some-overhead, and the model-plus-the-internet respectively. <strong>The one your user experiences is the third kind</strong>, and it is roughly 3x the figure on the marketing page.</p>
+    </div>
+    <div class="info-card media fade-up" style="transition-delay: 0.09s">
+      <h4>Where the budget actually goes</h4>
+      <p>Human conversation sits at roughly a 200ms turn gap. Sub-500ms end-to-end is the bar for a voice agent that feels natural. Against a 500ms budget, a 307ms first-audio figure for the synthesis leg alone leaves you under 200ms for transcription <em>and</em> LLM reasoning &mdash; which is not achievable with a general reasoning model.</p>
+      <p>Which is the real lesson: once you are measuring honestly, <strong>the synthesiser is not your latency problem</strong>. Swapping a 100ms TTS for a 90ms TTS recovers 10ms from a budget the LLM is blowing by 400. Cartesia is genuinely the fastest option in the arena. That is worth having, and it will not on its own make a slow agent feel fast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">04 &middot; Pricing reality</div>
+      <h2 class="section-title">Credits, and what they resolve to.</h2>
+      <p class="section-lede">Cartesia bills in credits, roughly one credit per character of speech. The effective per-character rate therefore depends on which plan you are on, which is why published comparisons disagree with each other.</p>
+    </div>
+    <div class="feature-grid fade-up" style="transition-delay: 0.05s">
+      <div class="feature-cell">
+        <h4>TTS &mdash; the rate spread</h4>
+        <p>Artificial Analysis normalises Sonic 3.6 to about <code>$49 per 1M characters</code>. Cartesia's own comparison pages cite <code>$37.40 per 1M</code> on the Scale plan. Both figures are current; they describe different plans. Price your own volume against the plan you will actually be on, not against either headline.</p>
+      </div>
+      <div class="feature-cell">
+        <h4>STT &mdash; priced by time, not text</h4>
+        <p>Ink-2 bills at <strong>3 credits per second of audio</strong> &mdash; 10,800 credits an hour. On the Scale plan (listed at $299/month for 8M credits) that works out to roughly <code>$0.40 per hour</code> of transcription. Free accounts get about 111 minutes a month.</p>
+      </div>
+      <div class="feature-cell">
+        <h4>The free tier</h4>
+        <p>20,000 credits, with API access, the voice catalogue and Instant Voice Cloning included. Enough to run a real evaluation, not enough to run a pilot. Commercial rights sit on the paid self-serve plans.</p>
+      </div>
+    </div>
+    <div class="info-card amber fade-up" style="transition-delay: 0.08s">
+      <h4>A credit is a unit of account, not a unit of cost</h4>
+      <p>Because credits convert at your plan's rate, the same workload costs materially different amounts on different tiers &mdash; and the overage rate differs again. Two things follow. First, <strong>any per-character figure quoted without a plan name is meaningless</strong>, including the ones on this page. Second, model your usage curve before committing to a tier: a credit pool rewards steady volume and punishes spiky, seasonal workloads. If your voice feature is secondary and bursty, do the arithmetic on pay-as-you-go alternatives before you buy a pool.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SA CONTEXT -->
+<section id="sa">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">05 &middot; South African context</div>
+      <h2 class="section-title">The distance problem is the whole problem.</h2>
+      <p class="section-lede">Latency vendors are the vendors most affected by where your users are. For a South African deployment, that is not a footnote.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p><strong>Geography eats the advantage.</strong> Cartesia's case rests on tens of milliseconds. A round trip from South Africa to a North American or European endpoint costs you considerably more than that before any model has run. If your callers are in Johannesburg and your synthesis is in us-east, the 90ms you are paying a premium for is a rounding error against the network path &mdash; and the measured 307ms median is on top of it. We have not found a Cartesia point of presence in Africa; verify current region coverage with Cartesia before pricing a latency-critical SA deployment, because this single fact can invalidate the reason you chose them.</p>
+      <p><strong>No South African languages.</strong> Sonic's 44 languages do not include isiZulu or isiXhosa, and Ink-2's five do not include Afrikaans. For SA English, run the <a href="text-to-speech.html#sa-protocol" style="color:var(--media-glow);">accent test protocol</a> from the TTS arena leaf rather than trusting a demo &mdash; proper nouns and code-switching are where these models fail locally, and no vendor's language count tells you anything about that.</p>
+      <p><strong>POPIA and the audio path.</strong> Voice recordings of identifiable people are personal information, and a voiceprint sits close enough to biometric data that you should treat it as special personal information until your advisers say otherwise. Sending call audio to a US-hosted API is a cross-border transfer under s.72 &mdash; see the <a href="../leg/data-privacy" style="color:var(--media-glow);">Data privacy &amp; POPIA</a> leaf. Cartesia is not the vendor to pick if in-country processing is a hard requirement; there is no self-host path, and enterprise terms are the only lever.</p>
+      <p><strong>Dollar pricing, rand revenue.</strong> Credit pools are priced in US dollars and bought in advance. A client billing in rands carries the FX exposure on a committed spend, and a 10% currency move turns a comfortable unit economic into an uncomfortable one. Price voice minutes with headroom, or price them in dollars.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 DECISION -->
+<section id="decision">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">06 &middot; Decision guide</div>
+      <h2 class="section-title">When Cartesia is right &mdash; and when it isn't.</h2>
+    </div>
+    <div class="pair-grid fade-up" style="transition-delay: 0.05s">
+      <div class="when-card use">
+        <span class="label">Reach for Cartesia</span>
+        <h4>It fits</h4>
+        <ul>
+          <li><strong>Turn-taking latency is your binding constraint</strong> and you have already measured that the synthesiser, not the LLM, is where the budget goes.</li>
+          <li><strong>Telephony-grade voice agents</strong> where interruption handling and barge-in have to feel instant.</li>
+          <li><strong>You want one vendor for both legs</strong> and your languages are inside Ink-2's five.</li>
+          <li><strong>Your users are close to a Cartesia region</strong> &mdash; the advantage is real when the network path is short.</li>
+          <li><strong>Steady, predictable volume</strong> that suits a credit pool.</li>
+        </ul>
+      </div>
+      <div class="when-card skip">
+        <span class="label">Skip Cartesia</span>
+        <h4>Look elsewhere</h4>
+        <ul>
+          <li><strong>You need breadth</strong> &mdash; voice library, dubbing, music, long-form narration. That is <a href="elevenlabs.html" style="color:var(--media-glow);">ElevenLabs</a>, and it isn't close.</li>
+          <li><strong>You need transcription beyond five languages</strong> in production. <code>ink-preview</code> is not a production answer; pair with a <a href="speech-to-text.html" style="color:var(--media-glow);">dedicated STT vendor</a>.</li>
+          <li><strong>Your users are far from the nearest region</strong> &mdash; in South Africa the network path can erase the entire reason for choosing Cartesia.</li>
+          <li><strong>In-country processing is a hard requirement</strong> &mdash; there is no self-host path. Use an open model you can run yourself.</li>
+          <li><strong>Cost per character is the deciding factor</strong> &mdash; Fish Audio undercuts Cartesia materially (<a href="text-to-speech.html" style="color:var(--media-glow);">the arena leaf</a> has the comparison).</li>
+          <li><strong>You have not measured your own round trip.</strong> Buying a latency specialist before you know where your latency goes is buying a number, not a product.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CROSS-LINKS -->
+<section id="connect">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">07 &middot; Related</div>
+      <h2 class="section-title">Where this sits in the tree.</h2>
+    </div>
+    <div class="cross-links fade-up" style="transition-delay: 0.05s">
+      <a href="index.html" class="cross-link">&larr; Media hub</a>
+      <a href="text-to-speech.html" class="cross-link">TTS: the engine arena &rarr;</a>
+      <a href="speech-to-text.html" class="cross-link">STT: the transcription arena &rarr;</a>
+      <a href="elevenlabs.html" class="cross-link">ElevenLabs &rarr;</a>
+      <a href="voice-agents.html" class="cross-link">Voice agents &amp; telephony &rarr;</a>
+      <a href="landscape.html" class="cross-link">The voice AI landscape &rarr;</a>
+      <a href="../leg/data-privacy" class="cross-link">Data privacy &amp; POPIA &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">08 &middot; Resources</div>
+      <h2 class="section-title">Primary sources.</h2>
+      <p class="section-lede">Model names and credit rates move. Check these against the review date at the foot of this page.</p>
+    </div>
+    <div class="resource-grid fade-up" style="transition-delay: 0.05s">
+      <a href="https://www.cartesia.ai/sonic" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; TTS</span>
+        <span class="r-title">Cartesia Sonic-3.6 (44 languages, model latency)</span>
+        <span class="r-url">cartesia.ai/sonic</span>
+      </a>
+      <a href="https://www.cartesia.ai/ink" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; STT</span>
+        <span class="r-title">Cartesia Ink-2 (streaming speech-to-text)</span>
+        <span class="r-url">cartesia.ai/ink</span>
+      </a>
+      <a href="https://www.cartesia.ai/launch" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; Aug 2026</span>
+        <span class="r-title">Introducing Sonic-3.6 and Ink-2</span>
+        <span class="r-url">cartesia.ai/launch</span>
+      </a>
+      <a href="https://docs.cartesia.ai/changelog/2026" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; changelog</span>
+        <span class="r-title">Cartesia changelog 2026 (Ink-2 language additions)</span>
+        <span class="r-url">docs.cartesia.ai/changelog/2026</span>
+      </a>
+      <a href="https://artificialanalysis.ai/text-to-speech" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Leaderboard &middot; live</span>
+        <span class="r-title">Artificial Analysis &mdash; TTS arenas</span>
+        <span class="r-url">artificialanalysis.ai/text-to-speech</span>
+      </a>
+      <a href="https://humannessindex.vapi.ai/models/cartesia-sonic-3-6" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Third party &middot; latency</span>
+        <span class="r-title">Humanness Index &mdash; Sonic 3.6 median latency</span>
+        <span class="r-url">humannessindex.vapi.ai/models/cartesia-sonic-3-6</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">know.2nth.ai</div>
+    <div class="footer-tagline">The Knowledge Tree</div>
+    <div class="footer-links">
+      <a href="../../index.html">Tree</a>
+      <a href="index.html">Media</a>
+      <a href="landscape.html">Landscape</a>
+      <a href="text-to-speech.html">TTS arena</a>
+      <a href="../../about.html">About</a>
+      <a href="../../join.html">Stay in touch</a>
+      <a href="https://2nth.ai">2nth.ai</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 2nth.ai &middot; All knowledge open</div>
+    <div class="footer-review">Last reviewed: 2026-12-21 &middot; Cadence: hot (quarterly) &mdash; Sonic and Ink version numbers, Ink-2 language coverage and credit rates all move; re-verify before quoting</div>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('2nth-theme', next);
+  }
+  const stored = localStorage.getItem('2nth-theme');
+  if (stored) document.documentElement.setAttribute('data-theme', stored);
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.05 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script src="../../gate.js"></script>
+
+</body>
+</html>
