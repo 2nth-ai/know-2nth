@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speech-to-text: the transcription arena &mdash; know.2nth.ai</title>
+<meta name="description" content="The STT arena, December 2026 — Deepgram Nova-3, AssemblyAI Universal-Streaming, ElevenLabs Scribe v3, Cartesia Ink-2 and self-hosted Whisper, with every rate normalised to dollars per hour of audio. The session-duration billing trap that makes the cheapest headline the most expensive bill for voice agents, why published word error rates differ by 2x for the same model, the 20-call test that replaces them, and the POPIA weight that transcription carries and synthesis does not.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="know.2nth.ai">
+<meta property="og:url" content="https://know.2nth.ai/explainers/media/speech-to-text">
+<meta property="og:title" content="Speech-to-text: the transcription arena — know.2nth.ai">
+<meta property="og:description" content="Five STT vendors, every rate normalised to dollars per audio hour — plus the session-duration billing trap, the word-error-rate problem, and why POPIA sits heavier on transcription than on synthesis.">
+<meta property="og:image" content="https://know.2nth.ai/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="know.2nth.ai &mdash; The Knowledge Tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Speech-to-text: the transcription arena — know.2nth.ai">
+<meta name="twitter:description" content="Five STT vendors, every rate normalised to dollars per audio hour — plus the session-duration billing trap, the word-error-rate problem, and why POPIA sits heavier on transcription than on synthesis.">
+<meta name="twitter:image" content="https://know.2nth.ai/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%233B82F6' stroke-width='1.6'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%2338BDF8' stroke-width='1.3'/%3E%3C/svg%3E">
+<style>
+  :root { --ink: #0B1120; --ink-deep: #060A14; --navy: #121D33; --blue: #2563EB; --blue-glow: #3B82F6; --sky: #38BDF8; --sky-muted: #7DD3FC; --paper: #F8FAFC; --mist: #E2E8F0; --slate: #94A3B8; --warm: #F59E0B; --warm-soft: rgba(245, 158, 11, 0.12); --green: #10B981; --green-soft: rgba(16, 185, 129, 0.12); --violet: #8B5CF6; --violet-soft: rgba(139, 92, 246, 0.12); --rose: #F43F5E; --rose-soft: rgba(244, 63, 94, 0.12); --indigo: #6366F1; --indigo-soft: rgba(99, 102, 241, 0.12); --media: #DB2777; --media-glow: #EC4899; --media-soft: rgba(219, 39, 119, 0.12); --bg: var(--ink); --bg-raised: var(--navy); --bg-card: rgba(18, 29, 51, 0.7); --bg-card-hover: rgba(219, 39, 119, 0.06); --text-primary: var(--paper); --text-secondary: var(--slate); --text-muted: #64748B; --border: rgba(148, 163, 184, 0.1); --border-hover: rgba(236, 72, 153, 0.3); --max-w: 1200px; --read-w: 760px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 100px; }
+  [data-theme="light"] { --bg: #F1F5F9; --bg-raised: #FFFFFF; --bg-card: rgba(255, 255, 255, 0.85); --bg-card-hover: rgba(219, 39, 119, 0.04); --text-primary: var(--ink); --text-secondary: #475569; --text-muted: #94A3B8; --border: rgba(15, 23, 42, 0.08); --border-hover: rgba(219, 39, 119, 0.25); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.1; pointer-events: none; z-index: 0; }
+  .glow-orb.media { width: 600px; height: 600px; background: var(--media); top: -200px; right: -100px; }
+  .glow-orb.violet { width: 500px; height: 500px; background: var(--violet); bottom: 20%; left: -150px; }
+  [data-theme="light"] .glow-orb { opacity: 0.05; }
+  nav { position: sticky; top: 0; z-index: 100; padding: 0 24px; backdrop-filter: blur(20px) saturate(1.4); background: rgba(11, 17, 32, 0.75); border-bottom: 1px solid var(--border); }
+  [data-theme="light"] nav { background: rgba(241, 245, 249, 0.8); }
+  .nav-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+  .nav-brand-mark { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; background: linear-gradient(135deg, var(--blue), var(--sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+  .nav-brand-sub { font-size: 12px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; padding-left: 10px; border-left: 1px solid var(--border); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--media-glow); }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: all 0.2s; }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--media-glow); }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .crumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; padding: 28px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .crumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .crumb a:hover { color: var(--media-glow); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-current { color: var(--text-secondary); }
+  .hero { padding: 48px 0 64px; }
+  .hero .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--media); margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px; }
+  .hero .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--media); box-shadow: 0 0 12px var(--media); }
+  .hero h1 { font-size: clamp(40px, 6vw, 66px); font-weight: 800; line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; max-width: 16ch; }
+  .hero h1 .gradient { background: linear-gradient(135deg, var(--media), var(--media-glow), #F9A8D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .sub { font-size: 18px; color: var(--text-secondary); max-width: 720px; line-height: 1.7; font-weight: 300; margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border); color: var(--text-secondary); letter-spacing: 0.5px; }
+  .pill.media { background: var(--media-soft); color: var(--media-glow); border-color: rgba(219, 39, 119, 0.3); }
+  .pill.warm { background: var(--warm-soft); color: var(--warm); border-color: rgba(245, 158, 11, 0.25); }
+  section { padding: 52px 0; position: relative; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--media); margin-bottom: 14px; }
+  .section-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.8px; margin-bottom: 18px; line-height: 1.2; }
+  .section-lede { font-size: 16px; color: var(--text-secondary); max-width: var(--read-w); line-height: 1.75; font-weight: 300; margin-bottom: 32px; }
+  .section-lede strong { color: var(--text-primary); font-weight: 600; }
+  .prose p { font-size: 16px; color: var(--text-secondary); line-height: 1.75; max-width: var(--read-w); margin-bottom: 18px; }
+  .prose p strong { color: var(--text-primary); font-weight: 600; }
+  .prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--bg-card); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: var(--media-glow); }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; max-width: 1040px; margin-bottom: 20px; }
+  .feature-cell { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--media); border-radius: var(--radius-md); padding: 20px 24px; }
+  .feature-cell h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.2px; }
+  .feature-cell p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+  .feature-cell code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; color: var(--media-glow); background: var(--media-soft); padding: 1px 5px; border-radius: 3px; }
+  .compare-wrap { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow-x: auto; max-width: 1040px; margin-bottom: 24px; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+  .compare th, .compare td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare thead th { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--media-glow); background: rgba(219, 39, 119, 0.04); }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td { color: var(--text-secondary); }
+  .compare td code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: var(--media-glow); }
+  .compare td strong { color: var(--text-primary); }
+  .info-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px 30px; max-width: var(--read-w); margin-bottom: 18px; }
+  .info-card.amber { border-left: 3px solid var(--warm); }
+  .info-card.green { border-left: 3px solid var(--green); }
+  .info-card.rose { border-left: 3px solid var(--rose); }
+  .info-card.media { border-left: 3px solid var(--media); }
+  .info-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .info-card p { font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+  .info-card code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; color: var(--media-glow); background: var(--media-soft); padding: 1px 5px; border-radius: 4px; }
+  .info-card strong { color: var(--text-primary); font-weight: 600; }
+  .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1040px; }
+  @media (max-width: 720px) { .pair-grid { grid-template-columns: 1fr; } }
+  .when-card { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px 28px; }
+  .when-card.use { border-top: 3px solid var(--green); }
+  .when-card.skip { border-top: 3px solid var(--rose); }
+  .when-card .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; display: block; margin-bottom: 8px; font-weight: 600; }
+  .when-card.use .label { color: var(--green); }
+  .when-card.skip .label { color: var(--rose); }
+  .when-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.3px; }
+  .when-card ul { list-style: none; padding: 0; }
+  .when-card li { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; padding-left: 16px; position: relative; margin-bottom: 8px; }
+  .when-card li::before { content: '\2192'; position: absolute; left: 0; color: var(--text-muted); }
+  .when-card li strong { color: var(--text-primary); font-weight: 600; }
+  .cross-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cross-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 10px 20px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg-card); text-decoration: none; color: var(--text-secondary); transition: all 0.3s; letter-spacing: 0.5px; }
+  .cross-link:hover { border-color: var(--border-hover); color: var(--media-glow); transform: translateY(-1px); }
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .resource { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; text-decoration: none; transition: all 0.3s; display: flex; flex-direction: column; gap: 4px; }
+  .resource:hover { border-color: var(--border-hover); }
+  .resource .r-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .resource .r-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .resource .r-url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--media-glow); word-break: break-all; }
+  footer { padding: 60px 0 40px; border-top: 1px solid var(--border); text-align: center; margin-top: 40px; }
+  .footer-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; background: linear-gradient(135deg, var(--blue), var(--sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--media-glow); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+  .footer-review { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); margin-top: 14px; letter-spacing: 0.4px; }
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) { .nav-brand-sub { display: none; } .nav-link { display: none; } }
+  *, *::before, *::after { transition-property: background-color, border-color, color, box-shadow; transition-duration: 0.3s; transition-timing-function: ease; }
+</style>
+</head>
+<body>
+
+<div class="glow-orb media"></div>
+<div class="glow-orb violet"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-brand">
+      <span class="nav-brand-mark">know.2nth.ai</span>
+      <span class="nav-brand-sub">media &middot; speech-to-text</span>
+    </a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-link">&larr; Media</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#x1F319;</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="crumb">
+    <a href="../../index.html">know.2nth.ai</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="index.html">Media</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <span class="crumb-current">Speech-to-text</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up"><span class="dot"></span> media &middot; voice &amp; speech &middot; engine arena</div>
+    <h1 class="fade-up" style="transition-delay: 0.05s">
+      Speech-to-text. <span class="gradient">Priced in four different units.</span>
+    </h1>
+    <p class="sub fade-up" style="transition-delay: 0.1s">
+      The transcription side of the voice arena is less glamorous than synthesis and more likely to blow your budget. Five credible vendors &mdash; <strong>Deepgram</strong>, <strong>AssemblyAI</strong>, <strong>ElevenLabs Scribe</strong>, <strong>Cartesia Ink</strong> and self-hosted <strong>Whisper</strong> &mdash; each quote in a different unit, and one of them bills you for silence. This leaf normalises every rate to dollars per hour of audio, reads the word-error-rate claims with the scepticism they deserve, and works the South African accent and POPIA problems that no vendor's language count addresses.
+    </p>
+    <div class="hero-meta fade-up" style="transition-delay: 0.15s">
+      <span class="pill media">Engine arena</span>
+      <span class="pill">Deepgram &middot; AssemblyAI &middot; Scribe &middot; Ink &middot; Whisper</span>
+      <span class="pill warm">Checked 21 Dec 2026 &middot; re-verify</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 WHAT IT IS -->
+<section id="what">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">01 &middot; What it is</div>
+      <h2 class="section-title">A different purchase from text-to-speech.</h2>
+      <p class="section-lede">Teams tend to buy STT as an afterthought to TTS, from the same vendor, on the same contract. That is usually a mistake, because the two have almost nothing in common as purchases.</p>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Text-to-speech is judged by ear: does it sound human, and does the first syllable arrive fast enough. Speech-to-text is judged by <strong>word error rate</strong> on audio you do not control &mdash; a caller on a bad line, in an accent the model has barely heard, saying a surname that appears in no training corpus. The failure modes are not aesthetic. They are a wrong order number, a mis-transcribed medicine, a name your agent then mispronounces back.</p>
+      <p>There are two distinct products inside the category, and buying the wrong one is expensive. <strong>Batch transcription</strong> processes a finished recording: call archives, interviews, meetings. Accuracy is the only axis that matters, latency is irrelevant, and the cheapest accurate model wins. <strong>Streaming transcription</strong> feeds a live conversation token by token: a voice agent cannot wait for the caller to finish. It costs more per hour everywhere, is less accurate everywhere, and is the leg that determines whether your agent can interrupt naturally.</p>
+      <p><strong>The honest framing:</strong> for most teams the right answer is two vendors or two models &mdash; a cheap accurate batch path for the archive and a fast streaming path for the live agent &mdash; not one contract that does both badly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE FIELD -->
+<section id="field">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">02 &middot; The field</div>
+      <h2 class="section-title">Five vendors, December 2026.</h2>
+      <p class="section-lede">Model names in this category churn faster than in TTS &mdash; AssemblyAI's lineup was renamed between sources published weeks apart. Treat every name here as a pointer to a rate card, not as a stable identifier.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead><tr><th>Vendor</th><th>Current models</th><th>Languages</th><th>Distinct strength</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Deepgram</strong></td><td>Nova-3, Nova-3 Medical, Nova-3 Medical Multilingual</td><td>Multilingual; Medical Multilingual covers 10</td><td>The accuracy incumbent, and the only one here with a real on-premises story. Domain-specific medical models are a genuine differentiator.</td></tr>
+          <tr><td><strong>AssemblyAI</strong></td><td>Universal-Streaming, Universal-Streaming Multilingual, Universal-3.6 Pro Realtime</td><td>English; multilingual variant covers 6; Pro Realtime covers 32</td><td>Cheapest headline rate, unlimited concurrency, and audio-intelligence extras (summarisation, entity detection, topic classification) on top of the transcript. <strong>Read &sect;03 before believing the headline.</strong></td></tr>
+          <tr><td><strong>ElevenLabs Scribe</strong></td><td>Scribe v3, Scribe v3 Live (<code>scribe_v3_live</code>); v2 still available</td><td>Broad</td><td>The pick if you are already on ElevenLabs. Became the default recogniser inside ElevenAgents on 30 November 2026; Scribe v1 requests now route to v3 at v3 pricing.</td></tr>
+          <tr><td><strong>Cartesia Ink-2</strong></td><td><code>ink-2</code> production; <code>ink-preview</code> not for production</td><td><strong>5</strong> &mdash; English, Spanish, French, Hindi, Japanese</td><td>Built for the agent loop, paired with Sonic on the other leg. Narrow coverage &mdash; see <a href="cartesia.html" style="color:var(--media-glow);">the Cartesia leaf</a>.</td></tr>
+          <tr><td><strong>Whisper</strong> (self-hosted)</td><td>large-v3 weights, MIT licensed</td><td>99</td><td><strong>The only in-country option.</strong> Runs on your own hardware, no per-minute bill, no cross-border transfer. Slower and more operationally demanding than any hosted API.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card amber fade-up" style="transition-delay: 0.08s">
+      <h4>OpenAI's hosted transcription is in an unclear state</h4>
+      <p>On the 21 December 2026 check, OpenAI's model pages for <code>whisper-1</code> and <code>gpt-4o-transcribe</code> both carried <strong>deprecation labels</strong>, while the live pricing page continued to list <code>gpt-4o-transcribe</code> at an estimated <code>$0.006 per minute</code>. Those two statements contradict each other and we could not resolve which is current.</p>
+      <p>The practical reading: <strong>do not start a new production dependency on OpenAI's hosted transcription without confirming its status directly</strong>, and if you are already on it, check your migration path now rather than at deprecation. Whisper's <em>open weights</em> are unaffected either way &mdash; they are MIT-licensed and nobody can withdraw them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 THE BILLING TRAP -->
+<section id="pricing">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">03 &middot; The billing-unit trap</div>
+      <h2 class="section-title">Normalise to dollars per hour, then read the fine print.</h2>
+      <p class="section-lede">Deepgram quotes per minute. AssemblyAI quotes per hour. Cartesia quotes in credits per second. ElevenLabs quotes per hour of audio. Below they are all converted to dollars per hour of audio, as of 21 December 2026 &mdash; which exposes a spread of roughly 3x and one genuine trap.</p>
+    </div>
+    <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
+      <table class="compare">
+        <thead><tr><th>Vendor / model</th><th>As quoted</th><th>Per hour of audio</th><th>Billing basis</th></tr></thead>
+        <tbody>
+          <tr><td>AssemblyAI Universal-Streaming</td><td>$0.15 / hr</td><td><strong>$0.15</strong></td><td><strong>Session duration</strong> &mdash; not audio. See below.</td></tr>
+          <tr><td>ElevenLabs Scribe (batch)</td><td>$0.20 / hr</td><td><strong>$0.20</strong></td><td>Audio duration</td></tr>
+          <tr><td>ElevenLabs Scribe (realtime)</td><td>$0.22 / hr</td><td><strong>$0.22</strong></td><td>Audio duration</td></tr>
+          <tr><td>Deepgram Nova-3 (batch)</td><td>~$0.0043 / min</td><td><strong>~$0.26</strong></td><td>Audio duration. Sources disagree &mdash; one Deepgram page cites $0.0066/min, which is ~$0.40/hr.</td></tr>
+          <tr><td>OpenAI <code>gpt-4o-transcribe</code></td><td>$0.006 / min (est.)</td><td><strong>~$0.36</strong></td><td>Audio duration, rounded up per request. Deprecation status unclear (&sect;02).</td></tr>
+          <tr><td>Cartesia Ink-2</td><td>3 credits / sec</td><td><strong>~$0.40</strong></td><td>Audio duration, at Scale-plan credit rates</td></tr>
+          <tr><td>AssemblyAI Universal-3.6 Pro Realtime</td><td>$0.45 / hr</td><td><strong>$0.45</strong></td><td>Session duration, 32 languages</td></tr>
+          <tr><td>Deepgram Nova-3 (streaming)</td><td>~$0.0077 / min</td><td><strong>~$0.46</strong></td><td>Audio duration</td></tr>
+          <tr><td>Whisper large-v3 self-hosted</td><td>&mdash;</td><td><strong>Your compute</strong></td><td>Fixed infrastructure cost, not per-hour. Cheaper above a volume threshold you should calculate.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card rose fade-up" style="transition-delay: 0.08s">
+      <h4>The trap: AssemblyAI bills session duration, not audio duration</h4>
+      <p>AssemblyAI's pricing page states that streaming billing is based on <strong>total session duration &mdash; the time your connection stays open</strong>. For batch transcription of a one-hour recording, that is the same thing. For a <em>voice agent</em>, it is emphatically not.</p>
+      <p>A voice agent holds its websocket open for the whole call: while the agent is speaking, while the LLM is thinking, while the caller pauses to find their account number. On a typical support call the caller is speaking for perhaps a third of the elapsed time. <strong>You are billed for all of it.</strong> That turns a $0.15/hr headline into an effective $0.15 per connected hour regardless of how little audio you sent &mdash; which can land above the per-audio-hour vendors it appears to undercut.</p>
+      <p>This is not a hidden fee; it is on the pricing page. But it is the single most expensive assumption in this category, and it only bites in the one use case &mdash; live agents &mdash; where the cheap headline attracted you in the first place. <strong>Price streaming STT on connected minutes, not on spoken minutes.</strong></p>
+    </div>
+    <div class="info-card amber fade-up" style="transition-delay: 0.1s">
+      <h4>Add-ons move the number again</h4>
+      <p>The headline rate is rarely what you pay. On AssemblyAI, keyterm prompting adds <code>$0.04/hr</code> and speaker diarization adds <code>$0.12/hr</code> &mdash; that second one is 80% on top of a $0.15 base, and diarization is not optional if you are transcribing a two-person call and need to know who said what. Promotional rates muddy it further: ElevenLabs' realtime Scribe page advertised a first-month discount ending 29 December 2026, which is not list pricing. <strong>Build the quote from base plus the add-ons you will actually enable</strong>, then compare.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ACCURACY -->
+<section id="accuracy">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">04 &middot; Accuracy, honestly</div>
+      <h2 class="section-title">Nobody's word error rate means what you think.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p>Word error rate is the category's headline metric and it is close to useless as a vendor comparison, because every vendor computes it on a different test set. Deepgram's own published figures for Nova-3 are a <strong>median 5.26% WER on batch and 6.84% on streaming</strong>. Artificial Analysis, testing independently, put Nova-3 at <strong>12.8% WER</strong> &mdash; roughly double, on different audio, with different normalisation rules about punctuation, casing and numerals.</p>
+      <p>Neither figure is dishonest. They answer different questions, and neither answers yours, which is: <em>what is the error rate on my callers, on my line quality, saying my product names?</em> That question has one reliable answer, and it is an afternoon of work rather than a leaderboard.</p>
+    </div>
+    <div class="info-card media fade-up" style="transition-delay: 0.07s">
+      <h4>The test every STT purchase should start with</h4>
+      <p><strong>1 &middot; Pull 20 real calls</strong> from your own archive &mdash; not clean studio audio. Include the bad ones: traffic noise, a mobile on one bar, two people talking over each other.</p>
+      <p><strong>2 &middot; Transcribe them by hand once.</strong> This is the only expensive step and it is reusable across every vendor and every future re-evaluation. Twenty calls is enough to rank vendors; it is not enough to publish a benchmark, and you are not publishing one.</p>
+      <p><strong>3 &middot; Run every candidate against that reference</strong> and score two things separately: overall WER, and error rate on the words that cost money &mdash; names, account numbers, product codes, medicines, amounts. A model can win on overall WER and still be unusable because it fails on exactly the tokens your workflow depends on.</p>
+      <p><strong>4 &middot; Re-run at renewal.</strong> Model names in this category changed twice in 2026. Your reference transcripts do not expire.</p>
+    </div>
+    <div class="info-card green fade-up" style="transition-delay: 0.09s">
+      <h4>Where keyterm prompting earns its fee</h4>
+      <p>If your domain has a fixed vocabulary the model has never seen &mdash; a medical-aid scheme list, a product catalogue, SA place names &mdash; keyterm prompting is the highest-leverage spend in this category. It biases the recogniser towards terms you supply and typically fixes the exact failures that matter most, at a fraction of what switching vendors would cost. Try it before concluding a model cannot handle your domain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SA CONTEXT -->
+<section id="sa">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">05 &middot; South African context</div>
+      <h2 class="section-title">The accents, the audio, and the audit.</h2>
+    </div>
+    <div class="prose fade-up" style="transition-delay: 0.05s">
+      <p><strong>SA English is "supported" and under-tested.</strong> Every vendor here handles South African English in the sense that it is inside their English model. None has tuned for it the way they have for US English, and the gap shows on exactly the tokens that matter: Afrikaans-origin surnames, isiZulu and isiXhosa personal names, place names, and the code-switching that is normal in a Gauteng call centre. Run the 20-call test in &sect;04 on your own audio before you believe any language list.</p>
+      <p><strong>Indigenous languages are not covered.</strong> isiZulu and isiXhosa do not appear in the production language lists of any hosted vendor in this leaf. Whisper's large-v3 reaches them through multilingual training with no region-specific optimisation, which in practice means usable-for-gisting and not usable-for-record. If your transcript is a record of what a person said &mdash; a clinical note, a complaint, anything that may be relied on later &mdash; a human stays in the loop for these languages. Treat that as a permanent line item, not a stopgap.</p>
+      <p><strong>POPIA sits heavier on STT than on TTS.</strong> Synthesis sends text out; transcription sends a <em>recording of an identifiable person</em> out. Call audio is personal information, a voiceprint is close enough to biometric data to be treated as special personal information until your advisers say otherwise, and sending it to a US-hosted API is a cross-border transfer under s.72 &mdash; see the <a href="../leg/data-privacy" style="color:var(--media-glow);">Data privacy &amp; POPIA</a> leaf. Three obligations follow and they are frequently missed: tell the caller that the call is being transcribed by an automated system, not merely recorded; check the vendor's retention and training-use terms rather than assuming zero-data-retention; and keep the lawful basis documented where the audit will look for it.</p>
+      <p><strong>This is the category where self-hosting pays.</strong> Whisper is the honest answer to "the audio cannot leave the country," and STT is unusually suited to it: batch transcription is not latency-sensitive, so you can run it on modest hardware overnight without anyone noticing. For a medical practice, a legal firm, or a public-sector client, a self-hosted Whisper batch pipeline plus a hosted streaming path for live calls is often the architecture that satisfies both the compliance team and the budget &mdash; see <a href="../tech/runtime/index.html" style="color:var(--media-glow);">the runtime leaves</a> for the self-hosting side.</p>
+      <p><strong>Dollar rates, rand revenue.</strong> Every hosted rate on this page is in US dollars. Transcription volume scales with call volume, so FX exposure here grows exactly when the business is doing well. Quote voice minutes with currency headroom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 DECISION -->
+<section id="decision">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">06 &middot; Decision guide</div>
+      <h2 class="section-title">Match the model to the job.</h2>
+    </div>
+    <div class="pair-grid fade-up" style="transition-delay: 0.05s">
+      <div class="when-card use">
+        <span class="label">Reach for</span>
+        <h4>The honest defaults</h4>
+        <ul>
+          <li><strong>Batch archive transcription</strong> &rarr; ElevenLabs Scribe or Deepgram Nova-3 batch. Both land around $0.20&ndash;$0.26 per audio hour and accuracy is the only axis that matters.</li>
+          <li><strong>Live voice agents</strong> &rarr; Deepgram Nova-3 streaming or Cartesia Ink-2 if your languages fit, priced on <em>connected</em> minutes.</li>
+          <li><strong>Already on ElevenLabs</strong> &rarr; Scribe v3 Live, which is now the ElevenAgents default anyway. One vendor, one bill, no integration work.</li>
+          <li><strong>Specialist medical vocabulary</strong> &rarr; Deepgram Nova-3 Medical. A domain-tuned model beats keyterm prompting on a general one.</li>
+          <li><strong>Data must stay in South Africa</strong> &rarr; self-hosted Whisper large-v3. It is the only real answer, and batch workloads make it practical.</li>
+          <li><strong>Transcript plus analysis</strong> (summaries, entities, topics) &rarr; AssemblyAI, on batch where its session-duration billing is harmless.</li>
+        </ul>
+      </div>
+      <div class="when-card skip">
+        <span class="label">Don't</span>
+        <h4>The traps, restated as rules</h4>
+        <ul>
+          <li>Don't price streaming STT on spoken minutes &mdash; AssemblyAI bills the whole open connection, and a support call is mostly silence.</li>
+          <li>Don't compare per-minute and per-hour quotes without converting, and don't compare base rates when you will enable diarization.</li>
+          <li>Don't trust a published word error rate as a comparison &mdash; vendor and independent figures for the same model differed by 2x. Run your own 20 calls.</li>
+          <li>Don't start a new dependency on OpenAI's hosted transcription until the deprecation labels and the pricing page agree.</li>
+          <li>Don't ship <code>ink-preview</code> to production for its 44 languages &mdash; Cartesia's own docs say not to.</li>
+          <li>Don't treat an isiZulu or isiXhosa transcript as a record. Keep a human in the loop where the transcript carries consequences.</li>
+          <li>Don't send call audio across the border without the s.72 analysis and the automated-transcription disclosure. This is the leg that carries the POPIA weight.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CROSS-LINKS -->
+<section id="connect">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">07 &middot; Related</div>
+      <h2 class="section-title">Where this sits in the tree.</h2>
+    </div>
+    <div class="cross-links fade-up" style="transition-delay: 0.05s">
+      <a href="index.html" class="cross-link">&larr; Media hub</a>
+      <a href="text-to-speech.html" class="cross-link">TTS: the engine arena &rarr;</a>
+      <a href="cartesia.html" class="cross-link">Cartesia &rarr;</a>
+      <a href="elevenlabs.html" class="cross-link">ElevenLabs &rarr;</a>
+      <a href="voice-agents.html" class="cross-link">Voice agents &amp; telephony &rarr;</a>
+      <a href="landscape.html" class="cross-link">The voice AI landscape &rarr;</a>
+      <a href="../leg/data-privacy" class="cross-link">Data privacy &amp; POPIA &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">08 &middot; Resources</div>
+      <h2 class="section-title">Primary sources &mdash; check the live rates here.</h2>
+      <p class="section-lede">Rate cards in this category changed more than once in 2026. Every figure on this page should be re-checked against the vendor's own pricing page before a procurement decision.</p>
+    </div>
+    <div class="resource-grid fade-up" style="transition-delay: 0.05s">
+      <a href="https://deepgram.com/blog/introducing-nova-3-speech-to-text-api" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; Nova-3</span>
+        <span class="r-title">Deepgram &mdash; introducing Nova-3 (WER figures)</span>
+        <span class="r-url">deepgram.com/blog/introducing-nova-3-speech-to-text-api</span>
+      </a>
+      <a href="https://www.assemblyai.com/pricing" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; rate card</span>
+        <span class="r-title">AssemblyAI pricing (read the billing basis)</span>
+        <span class="r-url">assemblyai.com/pricing</span>
+      </a>
+      <a href="https://www.assemblyai.com/blog/introducing-universal-streaming" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; streaming</span>
+        <span class="r-title">AssemblyAI &mdash; introducing Universal-Streaming</span>
+        <span class="r-url">assemblyai.com/blog/introducing-universal-streaming</span>
+      </a>
+      <a href="https://elevenlabs.io/docs/changelog" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; changelog</span>
+        <span class="r-title">ElevenLabs changelog (Scribe v3 Live default, Nov 2026)</span>
+        <span class="r-url">elevenlabs.io/docs/changelog</span>
+      </a>
+      <a href="https://www.cartesia.ai/ink" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; STT</span>
+        <span class="r-title">Cartesia Ink-2 (production language list)</span>
+        <span class="r-url">cartesia.ai/ink</span>
+      </a>
+      <a href="https://huggingface.co/openai/whisper-large-v3" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Open weights &middot; MIT</span>
+        <span class="r-title">openai/whisper-large-v3</span>
+        <span class="r-url">huggingface.co/openai/whisper-large-v3</span>
+      </a>
+      <a href="https://www.openslr.org/32/" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">SA dataset</span>
+        <span class="r-title">OpenSLR #32 &mdash; SA language corpora</span>
+        <span class="r-url">openslr.org/32</span>
+      </a>
+      <a href="https://artificialanalysis.ai/speech-to-text" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Third party &middot; WER</span>
+        <span class="r-title">Artificial Analysis &mdash; speech-to-text comparison</span>
+        <span class="r-url">artificialanalysis.ai/speech-to-text</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">know.2nth.ai</div>
+    <div class="footer-tagline">The Knowledge Tree</div>
+    <div class="footer-links">
+      <a href="../../index.html">Tree</a>
+      <a href="index.html">Media</a>
+      <a href="landscape.html">Landscape</a>
+      <a href="text-to-speech.html">TTS arena</a>
+      <a href="../../about.html">About</a>
+      <a href="../../join.html">Stay in touch</a>
+      <a href="https://2nth.ai">2nth.ai</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 2nth.ai &middot; All knowledge open</div>
+    <div class="footer-review">Last reviewed: 2026-12-21 &middot; Cadence: hot (quarterly) &mdash; model names and rate cards in this category changed twice in 2026; OpenAI hosted-transcription status is unresolved. Re-verify before quoting</div>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('2nth-theme', next);
+  }
+  const stored = localStorage.getItem('2nth-theme');
+  if (stored) document.documentElement.setAttribute('data-theme', stored);
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.05 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script src="../../gate.js"></script>
+
+</body>
+</html>

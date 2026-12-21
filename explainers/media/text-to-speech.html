@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Text-to-speech: the engine arena &mdash; know.2nth.ai</title>
-<meta name="description" content="The TTS engine arena, mid-2026 — Fish Audio S2.1 Pro vs ElevenLabs vs Cartesia Sonic 3.5, with every number dated and arena-named. The pricing reality (Fish bills per UTF-8 byte, not character), the licence trap (Fish's open weights are research-licensed — commercial self-host needs a separate agreement), the quality-leaderboard fragmentation read honestly, and an SA-accent test protocol clients can run themselves.">
+<meta name="description" content="The TTS engine arena, December 2026 — Fish Audio S3 Pro vs ElevenLabs vs Cartesia Sonic 3.6, with every number dated and arena-named. The pricing reality (Fish bills per UTF-8 byte, not character), the licence trap (Fish's flagship is now closed-weights; the open models are S2 Pro and Drama 3 under a restricted licence), the quality-leaderboard fragmentation read honestly, and an SA-accent test protocol clients can run themselves.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="know.2nth.ai">
 <meta property="og:url" content="https://know.2nth.ai/explainers/media/text-to-speech">
@@ -163,12 +163,12 @@
       Three TTS engines. <span class="gradient">One honest scorecard.</span>
     </h1>
     <p class="sub fade-up" style="transition-delay: 0.1s">
-      The mid-2026 text-to-speech decision usually comes down to three engines optimising three different things: <strong>Fish Audio</strong> (the value play), <strong>ElevenLabs</strong> (the quality-and-ecosystem leader), and <strong>Cartesia</strong> (the latency specialist). This leaf is the head-to-head with the discipline the vendor pages skip: every number dated and arena-named, the pricing gotcha nobody mentions (Fish bills per <em>byte</em>, not per character), the licence trap on "open" weights &mdash; and a South African accent test protocol you can run yourself instead of trusting anyone's demo reel.
+      The text-to-speech decision usually comes down to three engines optimising three different things: <strong>Fish Audio</strong> (the value play), <strong>ElevenLabs</strong> (the quality-and-ecosystem leader), and <strong>Cartesia</strong> (the latency specialist). This leaf is the head-to-head with the discipline the vendor pages skip: every number dated and arena-named, the pricing gotcha nobody mentions (Fish bills per <em>byte</em>, not per character), the licence trap on "open" weights &mdash; and a South African accent test protocol you can run yourself instead of trusting anyone's demo reel. <strong>All three shipped new flagships since the last review</strong>, and one of them quietly stopped publishing weights.
     </p>
     <div class="hero-meta fade-up" style="transition-delay: 0.15s">
       <span class="pill media">Engine arena</span>
       <span class="pill">Fish &middot; ElevenLabs &middot; Cartesia</span>
-      <span class="pill warm">Numbers dated &middot; re-verify</span>
+      <span class="pill warm">Checked 21 Dec 2026 &middot; re-verify</span>
     </div>
   </div>
 </section>
@@ -183,15 +183,15 @@
     <div class="feature-grid fade-up" style="transition-delay: 0.05s">
       <div class="feature-cell">
         <h4>Fish Audio &mdash; the value play</h4>
-        <p>S2.1 Pro: 83 languages (vendor-stated), ~90ms time-to-first-audio, and a paid API at <code>$15 per million UTF-8 bytes</code>. Fish's pricing page lists an <code>s2.1-pro-free</code> model at $0.00 with <strong>no end date stated</strong> (checked 21 November 2026); the earlier 31 August 2026 window is no longer confirmed. The SLA and training-use terms are not stated on that page. Backed by a $52M seed; the S2 family ships open weights (see &sect;04 before you plan around that).</p>
+        <p><strong>S3 Pro</strong> is the current flagship (blog post dated 2 December 2026): 68 languages, fluent in 40 on Fish's own tiering, ~40ms median time-to-first-audio on Fish's inference service, still <code>$15 per million UTF-8 bytes</code> paid, with an <code>s3-pro-free</code> tier. Unversioned API requests are now served by <code>s3-pro</code>, so pin the model string if you need the older behaviour. The material change since the last review: <strong>S3 Pro's weights are not public</strong> &mdash; the open models are S2 Pro and Drama 3, under a restricted licence (&sect;04).</p>
       </div>
       <div class="feature-cell">
         <h4>ElevenLabs &mdash; the ecosystem leader</h4>
-        <p>Flash (~75ms) at roughly <code>$0.05/1K chars</code>, Multilingual v2 / v3 around <code>$0.10/1K</code> &mdash; call it 3&ndash;7x Fish's paid rate, mediated by a credits system (the <a href="elevenlabs.html" style="color:var(--media-glow);">ElevenLabs leaf</a> covers the pricing mechanics). Deepest voice library, most mature agent tooling, best docs. $11B Series D (Feb 2026), IPO trajectory &mdash; and a provenance flag (&sect;04).</p>
+        <p><strong>Prices came down in late 2026.</strong> The API rate card now lists <code>$0.08/1K chars</code> for Eleven v4, v3 and Multilingual v2, and <code>$0.04/1K</code> for v4 Turbo, v3 Conversational, Flash and Turbo &mdash; a cut ElevenLabs advertises as up to 55% on TTS, alongside a new pay-as-you-go option (the <a href="elevenlabs.html" style="color:var(--media-glow);">ElevenLabs leaf</a> covers the credit mechanics). Still 2&ndash;5x Fish's paid rate, but the gap narrowed. Deepest voice library, most mature agent tooling, best docs &mdash; and a provenance flag (&sect;04).</p>
       </div>
       <div class="feature-cell">
         <h4>Cartesia &mdash; the latency specialist</h4>
-        <p>Sonic 3.5 (May 2026 flagship; docs state sub-90 ms latency, the earlier ~40 ms TTFA figure was the Sonic 3 Turbo claim): ~<code>$39 per million</code> on the Artificial Analysis listing, which Cartesia's own pricing page did not confirm; 42 languages. SSM-based architecture (a Stanford spin-out). And a quality story that changed recently &mdash; see &sect;03 before repeating the old "fast but lower quality" line.</p>
+        <p><strong>Sonic 3.6</strong> replaced Sonic 3.5 in August 2026, shipped alongside <strong>Ink-2</strong> on the speech-to-text side: 44 languages, sub-90 ms <em>model</em> latency per Cartesia's own page &mdash; a figure that explicitly excludes network time. Pricing is plan-mediated and the sources disagree: ~<code>$49 per million chars</code> on the Artificial Analysis listing against ~<code>$37/M</code> on Cartesia's Scale plan. SSM-based architecture (a Stanford spin-out). See <a href="cartesia.html" style="color:var(--media-glow);">the Cartesia leaf</a> for the measured-latency reality, and &sect;03 before repeating the old "fast but lower quality" line.</p>
       </div>
     </div>
     <div class="prose fade-up" style="transition-delay: 0.08s">
@@ -206,19 +206,20 @@
     <div class="fade-up">
       <div class="section-label">02 &middot; The scorecard</div>
       <h2 class="section-title">The numbers, dated and sourced.</h2>
-      <p class="section-lede">As of <strong>1 August 2026</strong>. Latency figures are vendor-stated; quality positions are arena-cited in &sect;03; pricing is from vendor pages and the Artificial Analysis listing. All of it moves &mdash; treat this as the shape, and re-verify the figures before a procurement decision.</p>
+      <p class="section-lede">As of <strong>21 December 2026</strong>. Latency figures are vendor-stated unless marked otherwise; quality positions are arena-cited in &sect;03; pricing is from vendor rate cards and the Artificial Analysis listing. All of it moves &mdash; treat this as the shape, and re-verify the figures before a procurement decision.</p>
     </div>
     <div class="compare-wrap fade-up" style="transition-delay: 0.05s">
       <table class="compare">
-        <thead><tr><th>Dimension</th><th>Fish Audio S2.1 Pro</th><th>ElevenLabs (Flash / v2&ndash;v4)</th><th>Cartesia Sonic 3.5</th></tr></thead>
+        <thead><tr><th>Dimension</th><th>Fish Audio S3 Pro</th><th>ElevenLabs (Flash / v3 / v4)</th><th>Cartesia Sonic 3.6</th></tr></thead>
         <tbody>
-          <tr><td><strong>Paid price</strong></td><td>$15 / M <strong>UTF-8 bytes</strong></td><td>~$50&ndash;$100 / M chars (credit-mediated)</td><td>~$39 / M (AA listing; plans vary)</td></tr>
-          <tr><td><strong>Latency (TTFA, vendor)</strong></td><td>~90ms</td><td>~75ms (Flash)</td><td><strong>sub-90ms</strong> (docs, 3.5)</td></tr>
-          <tr><td><strong>Languages (vendor)</strong></td><td>83</td><td>70+</td><td>42</td></tr>
-          <tr><td><strong>Weights</strong></td><td>Open &mdash; <strong>research licence</strong> (&sect;04)</td><td>Closed</td><td>Closed</td></tr>
-          <tr><td><strong>Free tier</strong></td><td>S2.1 Pro free model ($0.00); no end date stated; SLA and training terms not stated</td><td>Limited free credits</td><td>Trial credits</td></tr>
+          <tr><td><strong>Paid price</strong></td><td>$15 / M <strong>UTF-8 bytes</strong></td><td>$40 / M chars (Flash, Turbo, v3 Conversational)<br>$80 / M chars (v4, v3, Multilingual v2)</td><td>~$37&ndash;$49 / M chars (plan-dependent; sources disagree)</td></tr>
+          <tr><td><strong>Latency (TTFA, vendor)</strong></td><td>~40ms (Fish's own inference service)</td><td>~100ms median (Flash v2.5, product guide)</td><td><strong>sub-90ms</strong> <em>model</em> latency, network excluded</td></tr>
+          <tr><td><strong>Latency (third-party)</strong></td><td>Not measured here</td><td>Not measured here</td><td>307ms median / 398ms P95 first audio (Coval, Sept 2026)</td></tr>
+          <tr><td><strong>Languages (vendor)</strong></td><td>68 (fluent in 40)</td><td>70+ (32 on Flash v2.5)</td><td>44</td></tr>
+          <tr><td><strong>Weights</strong></td><td><strong>Closed</strong> on S3 Pro; S2 Pro and Drama 3 open under a restricted licence (&sect;04)</td><td>Closed</td><td>Closed</td></tr>
+          <tr><td><strong>Free tier</strong></td><td><code>s3-pro-free</code>; no SLA, fair-use policy, commercial use unclear (&sect;04)</td><td>Limited free credits; PAYG credits added late 2026</td><td>20K credits, Instant Voice Cloning included</td></tr>
           <tr><td><strong>Data policy note</strong></td><td>ZDR on enterprise tier</td><td>BIPA class actions pending (&sect;04)</td><td>Standard commercial terms</td></tr>
-          <tr><td><strong>Distinct strength</strong></td><td>Cost per unit of quality</td><td>Voice library, agent tooling, docs</td><td>Raw speed for turn-taking</td></tr>
+          <tr><td><strong>Distinct strength</strong></td><td>Cost per unit of quality; pronunciation robustness</td><td>Voice library, agent tooling, docs</td><td>Raw speed for turn-taking</td></tr>
         </tbody>
       </table>
     </div>
@@ -238,7 +239,7 @@
     </div>
     <div class="prose fade-up" style="transition-delay: 0.05s">
       <p>TTS quality rankings are fragmented in a way most write-ups hide. Artificial Analysis alone runs more than one board: a <strong>Provider Voice Arena</strong> (each vendor's chosen voices) and a newer <strong>Controlled Voice Arena</strong> that clones the <em>same eight voices</em> across every model &mdash; the cleaner methodology, because it separates voice preference from model quality. The two boards crown different leaders, and positions move weekly.</p>
-      <p>On the <strong>Controlled Voice Arena</strong> (snapshot, late July 2026; a secondary source reports Cartesia replaced Sonic 3.5 with Sonic 3.6 in August 2026, and these figures have not been re-checked): <strong>Cartesia Sonic 3.5 led at Elo ~1,122</strong>, ahead of ElevenLabs Eleven v3 (~1,088) &mdash; while <strong>Fish S2 Pro (~1,128 in the same period's tracking) was the top open-weights entry</strong>, and the older Sonic 3 sat well down the table (~1,070). Three practical conclusions. First, the lazy line "Cartesia is fast but lower quality" is <strong>stale</strong> &mdash; its newest model currently tops the cleanest board. Second, Fish's quality-per-dollar claim is genuinely supported. Third, and most important: <strong>never quote a TTS rank without the arena name and a date</strong> &mdash; the boards disagree, the models version monthly, and any specific Elo in this paragraph may be wrong by the time you read it. Check the live board.</p>
+      <p><strong>This leaf no longer quotes a specific Elo, and that is deliberate.</strong> On the 21 December 2026 re-check, the two boards disagreed with each other and with every secondary tracker: the main Text to Speech Arena put Gemini 3.1 Flash TTS on top, the Provider Voice board put Qwen-Audio-3.1-TTS-Plus on top with Eleven v4 Turbo second, and September 2026 snapshots had Cartesia Sonic 3.6 leading. None of those pages carried a capture date, so no figure here can be dated honestly. What survives the churn is the <em>shape</em>: Cartesia, ElevenLabs and Fish all hold or have recently held a top-three position on at least one board, the big labs now place models at the top of boards they were absent from a year ago, and the gap between the leaders is smaller than the gap between the boards. Two practical conclusions. The lazy line "Cartesia is fast but lower quality" is <strong>stale</strong>. And <strong>never quote a TTS rank without the arena name and a capture date</strong> &mdash; if you cannot supply both, you do not have a number, you have a vibe. Check the live board.</p>
     </div>
   </div>
 </section>
@@ -251,12 +252,14 @@
       <h2 class="section-title">The licence, the training clause, and the lawsuits.</h2>
     </div>
     <div class="info-card rose fade-up" style="transition-delay: 0.05s">
-      <h4>"Open weights" &ne; free commercial self-host &mdash; the Fish licence, actually read</h4>
-      <p>The S2 family's weights are published, with fine-tuning code and an inference engine &mdash; but under the <strong>Fish Audio Research License</strong>: free for research and non-commercial use, while <strong>commercial use requires a separate licence from Fish Audio</strong>. So the data-residency story &mdash; run the model in-country, POPIA-clean, no vendor dependency &mdash; is architecturally real but <em>commercially priced</em>: budget the licence conversation before promising a client "we'll just self-host Fish." It remains the only self-host path among the three; it just isn't a free one.</p>
+      <h4>The self-host path narrowed &mdash; the Fish flagship is now closed</h4>
+      <p>This is the biggest change in the arena since the last review, and it cuts against the reason most teams picked Fish. <strong>S3 Pro's weights are not published.</strong> Fish's own pages say S3 Pro is available through the API, with self-hosting offered only under an enterprise agreement that runs the same service Fish runs. The published weights are <strong>S2 Pro and Drama 3</strong>, under a restricted licence: free for research and non-commercial use, commercial use by separate agreement.</p>
+      <p>So if you planned around "run Fish in-country, POPIA-clean, no vendor dependency," check which model that plan assumed. It still works &mdash; on S2 Pro, a model generation behind the flagship, with the licence conversation budgeted. It does not work on S3 Pro without an enterprise deal. Either way, do not promise a client a free self-host.</p>
     </div>
     <div class="info-card amber fade-up" style="transition-delay: 0.07s">
-      <h4>The free tier trains on your data &mdash; and it's dated</h4>
-      <p>Fish's free S2.1 Pro API has no end date stated on its pricing page, and the terms this leaf originally recorded (no SLA, training on requests) were not re-confirmed on 21 November 2026. Treat it as having no SLA until the terms are checked. That's fine for prototyping with non-sensitive text; it is not acceptable for client production or anything containing personal information &mdash; zero-data-retention sits on the enterprise tier. For POPIA-scoped work, the s.72 lens from the <a href="../leg/data-privacy" style="color:var(--media-glow);">Data privacy &amp; POPIA</a> leaf applies to prompts sent to any of these hosted APIs.</p>
+      <h4>The free tier: the window moved again, and commercial use is unclear</h4>
+      <p>The free tier has been extended repeatedly and the dates have never agreed across Fish's own pages. On the 21 December 2026 check, Fish's changelog stated <code>s2.1-pro-free</code> was free <strong>through 30 November 2026</strong> &mdash; a date that has now passed &mdash; while a separate <code>s3-pro-free</code> tier is advertised on the S3 Pro pages. The free tier carries <strong>no SLA and no latency guarantee</strong>, sits under a fair-use policy rather than a character cap, and its commercial terms are stated inconsistently: one Fish page flags restrictions on certain commercial scenarios, another says the free plan is for personal use only.</p>
+      <p>The rule that survives all of that: free tiers here are for prototyping with non-sensitive text. They are not acceptable for client production or anything containing personal information &mdash; zero-data-retention sits on the enterprise tier. For POPIA-scoped work, the s.72 lens from the <a href="../leg/data-privacy" style="color:var(--media-glow);">Data privacy &amp; POPIA</a> leaf applies to prompts sent to any of these hosted APIs. If a client's commercial use is riding on a free tier, get it in writing from the vendor.</p>
     </div>
     <div class="info-card fade-up" style="transition-delay: 0.09s">
       <h4>ElevenLabs' provenance flag, stated precisely</h4>
@@ -294,18 +297,19 @@
         <span class="label">Reach for</span>
         <h4>The honest defaults</h4>
         <ul>
-          <li><strong>Conversational agents</strong> &rarr; Fish (cost per unit of quality) or Cartesia (raw turn-taking speed &mdash; telephony where every millisecond counts).</li>
-          <li><strong>Premium content, audiobooks, brand voice</strong> &rarr; ElevenLabs v3 &mdash; the expressiveness and library are real, and you're paying for the ecosystem too.</li>
-          <li><strong>Data-residency / edge clients</strong> &rarr; Fish's weights are the only self-host path &mdash; <em>with the commercial licence budgeted</em> (&sect;04).</li>
-          <li><strong>Prototyping</strong> &rarr; Fish's free S2.1 Pro tier, non-sensitive text only.</li>
+          <li><strong>Conversational agents</strong> &rarr; Fish S3 Pro (cost per unit of quality) or Cartesia Sonic 3.6 (turn-taking speed &mdash; telephony where every millisecond counts). Measure the round trip yourself; vendor model latency is not what your caller hears.</li>
+          <li><strong>Premium content, audiobooks, brand voice</strong> &rarr; ElevenLabs v4 or v3 &mdash; the expressiveness and library are real, and the late-2026 price cut narrowed the premium you pay for the ecosystem.</li>
+          <li><strong>Data-residency / edge clients</strong> &rarr; Fish <strong>S2 Pro</strong>, not S3 Pro &mdash; it is the published-weights generation, <em>with the commercial licence budgeted</em> (&sect;04).</li>
+          <li><strong>Prototyping</strong> &rarr; any of the free tiers, non-sensitive text only, with no production plan resting on the window staying open.</li>
         </ul>
       </div>
       <div class="when-card skip">
         <span class="label">Don't</span>
         <h4>The traps, restated as rules</h4>
         <ul>
-          <li>Don't put client or personal data through Fish's free tier &mdash; its SLA and training terms are unconfirmed, so it is not suitable for client data.</li>
-          <li>Don't promise "free self-host" on Fish's open weights &mdash; commercial use needs a paid licence.</li>
+          <li>Don't put client or personal data through any free tier here &mdash; no SLA, and the commercial terms are stated inconsistently on the vendor's own pages.</li>
+          <li>Don't promise "free self-host" on Fish &mdash; the flagship is closed-weights, and commercial use of the open models needs a paid licence.</li>
+          <li>Don't quote a vendor's model latency to a client as the response time they will experience &mdash; third-party measurement of Sonic 3.6 came in at roughly 3x the vendor figure.</li>
           <li>Don't compare Fish's per-byte price to per-character prices without converting on your actual corpus.</li>
           <li>Don't quote a quality rank without the arena name and date &mdash; and don't repeat "Cartesia = lower quality" without checking the current board.</li>
           <li>Don't skip the accent protocol &mdash; it's an afternoon, and it's the only test that speaks your users' English.</li>
@@ -350,20 +354,30 @@
         <span class="r-title">fishaudio/s2-pro (read the LICENSE)</span>
         <span class="r-url">huggingface.co/fishaudio/s2-pro</span>
       </a>
-      <a href="https://fish.audio/blog/s2-1-pro-free-api/" class="resource" target="_blank" rel="noopener">
-        <span class="r-kind">Vendor &middot; dated</span>
-        <span class="r-title">Fish Audio &mdash; S2.1 Pro free API (terms &amp; window)</span>
-        <span class="r-url">fish.audio/blog/s2-1-pro-free-api</span>
+      <a href="https://fish.audio/s3-pro/" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; Dec 2026</span>
+        <span class="r-title">Fish Audio &mdash; S3 Pro (languages, latency, weights)</span>
+        <span class="r-url">fish.audio/s3-pro</span>
+      </a>
+      <a href="https://docs.fish.audio/developer-guide/getting-started/changelog" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; free-tier dates</span>
+        <span class="r-title">Fish Audio changelog (free-tier window, default model)</span>
+        <span class="r-url">docs.fish.audio/&hellip;/changelog</span>
       </a>
       <a href="https://elevenlabs.io/pricing" class="resource" target="_blank" rel="noopener">
         <span class="r-kind">Vendor &middot; pricing</span>
         <span class="r-title">ElevenLabs pricing (credit mechanics)</span>
         <span class="r-url">elevenlabs.io/pricing</span>
       </a>
-      <a href="https://cartesia.ai" class="resource" target="_blank" rel="noopener">
-        <span class="r-kind">Vendor</span>
-        <span class="r-title">Cartesia &mdash; Sonic</span>
-        <span class="r-url">cartesia.ai</span>
+      <a href="https://www.cartesia.ai/sonic" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; Sonic 3.6</span>
+        <span class="r-title">Cartesia &mdash; Sonic (44 languages, model latency)</span>
+        <span class="r-url">cartesia.ai/sonic</span>
+      </a>
+      <a href="https://elevenlabs.io/pricing/api" class="resource" target="_blank" rel="noopener">
+        <span class="r-kind">Vendor &middot; rate card</span>
+        <span class="r-title">ElevenAPI pricing (per-1K-char rates by model)</span>
+        <span class="r-url">elevenlabs.io/pricing/api</span>
       </a>
       <a href="https://elevenlabs.io/blog/series-d" class="resource" target="_blank" rel="noopener">
         <span class="r-kind">Announcement &middot; Feb 2026</span>
@@ -387,7 +401,7 @@
       <a href="https://2nth.ai">2nth.ai</a>
     </div>
     <div class="footer-copy">&copy; 2026 2nth.ai &middot; All knowledge open</div>
-    <div class="footer-review">Last reviewed: 2026-11-21 &middot; Cadence: hot (quarterly) &mdash; arena numbers, Cartesia model naming and the Fish free tier move; re-verify before quoting</div>
+    <div class="footer-review">Last reviewed: 2026-12-21 &middot; Cadence: hot (quarterly) &mdash; arena numbers, Fish model generation and free-tier terms, and ElevenLabs rate card all moved since the last review; re-verify before quoting</div>
   </div>
 </footer>
 
