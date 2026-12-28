@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Artifacts are a surface, not a system &mdash; know.2nth.ai</title>
-<meta name="description" content="When a Claude artifact is a legitimate long-term home and when to migrate to Cloudflare or another cloud. Three questions, the verified limits as of November 2026, and a migration order that moves data and logic first and the interface last.">
+<meta name="description" content="When a Claude artifact is a legitimate long-term home and when to migrate to Cloudflare or another cloud. Three questions, the verified limits as of December 2026, and a migration order that moves data and logic first and the interface last.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="know.2nth.ai">
 <meta property="og:url" content="https://know.2nth.ai/explainers/tools/artifacts-or-migrate">
@@ -188,7 +188,7 @@
 <section>
   <div class="container">
     <div class="fade-up">
-      <div class="section-label">02 &middot; What an artifact is in November 2026</div>
+      <div class="section-label">02 &middot; What an artifact is in December 2026</div>
       <h2 class="section-title">The verified surface, with numbers.</h2>
       <p class="section-lede">Each row is sourced to Anthropic's Help Center or Claude Code docs. The full reference is the <a href="../agents/claude-artifacts.html" style="color:var(--sky);text-decoration:none;border-bottom:1px solid var(--sky)">Claude artifacts reference leaf</a>.</p>
     </div>
@@ -230,7 +230,7 @@
       <div class="feature-cell"><h4>A locked-down network</h4><p>Per the same docs, network calls reach only the page's own origin, plus Google Fonts. Scripts load from five public CDN hosts. Any other outside call has to go through a connector.</p></div>
       <div class="feature-cell"><h4>Everything runs as the viewer</h4><p>Connector calls use the viewing account's connection, so two people can open the same page and see different data. Connector tools that need approval for each action are not available to artifacts at all.</p></div>
       <div class="feature-cell"><h4>Outside users get a reduced page</h4><p>An artifact that connects to other websites cannot be shared by public link or email invitation. Claude and connectors do not work for outside link viewers.</p></div>
-      <div class="feature-cell"><h4>The platform moves under you</h4><p>Chat artifacts became legacy on 16 September 2026. Standalone Claude Design closes on 14 December 2026. Claude Code cannot publish artifacts from Amazon Bedrock, Google Cloud or Microsoft Foundry sessions.</p></div>
+      <div class="feature-cell"><h4>The platform moves under you</h4><p>Chat artifacts became legacy on 16 September 2026. Standalone Claude Design <em>closed</em> on 14 December 2026 &mdash; <code>claude.ai/design</code> is gone and Design is now an artifact type inside Claude, on every plan. Projects that were not moved or exported before that date are not recoverable through the old site. Claude Code cannot publish artifacts from Amazon Bedrock, Google Cloud or Microsoft Foundry sessions.</p></div>
     </div>
   </div>
 </section>
@@ -307,7 +307,8 @@
       <h2 class="section-title">POPIA, rand cost, and who pays.</h2>
     </div>
     <div class="prose fade-up" style="transition-delay: 0.04s">
-      <p><strong>Residency.</strong> Anthropic's Claude Code docs state that artifact content is stored on Anthropic-operated infrastructure. The Team and Enterprise admin guide gives no residency commitment for artifacts and says Claude Design does not support residency requirements. Treat personal information in artifact storage as a POPIA Section 72 cross-border transfer, the same position this tree takes on Claude inference.</p>
+      <p><strong>Residency.</strong> Anthropic's Claude Code docs state that artifact content is stored on Anthropic-operated infrastructure. The Team and Enterprise admin guide gives no residency commitment for artifacts and still says Claude Design does not support data residency requirements. Treat personal information in artifact storage as a POPIA Section 72 cross-border transfer, the same position this tree takes on Claude inference.</p>
+      <p><strong>What the Design migration did to your retention position.</strong> Worth checking if your team used standalone Claude Design: a project or design system moved across became an artifact, so it now inherits artifact retention rather than whatever applied before. On Enterprise, a custom retention period can cover artifacts, and for moved items the clock starts on the move date and restarts whenever someone opens or edits the item &mdash; which means a design system nobody touches can age out while one in active use never does. Moved design systems can also arrive already shared with your whole organisation, if organisation-wide sharing was on in the standalone version. Both are worth an audit rather than an assumption.</p>
       <p><strong>Cost.</strong> Artifact usage draws on each viewer's seat, or on API rates for usage-based Enterprise. There is no hosting line item, which makes an internal tool look free in rand terms. The cost has moved to seat limits, and a heavy shared dashboard will show up there.</p>
       <p><strong>Regulated clients.</strong> The interface can be an artifact; the records cannot, wherever a South African client has sector rules on where records live.</p>
     </div>
@@ -342,7 +343,7 @@
     <div class="fade-up">
       <div class="section-label">09 &middot; Resources</div>
       <h2 class="section-title">Primary sources.</h2>
-      <p class="section-lede">Checked 21 November 2026. Verify the limits against these pages before you commit to a migration.</p>
+      <p class="section-lede">Every figure in the table above was re-checked against these pages on 28 December 2026 and still held. Verify again before you commit to a migration &mdash; this surface moves faster than the rest of the tree.</p>
     </div>
     <div class="resource-grid fade-up" style="transition-delay: 0.03s">
       <a class="resource" href="https://support.claude.com/en/articles/17153992" target="_blank" rel="noopener"><span class="r-kind">Help Center</span><span class="r-title">What are artifacts and how do I use them?</span><span class="r-url">support.claude.com/en/articles/17153992</span></a>
@@ -365,7 +366,7 @@
       <a href="https://2nth.ai">2nth.ai</a>
     </div>
     <div class="footer-copy">&copy; 2026 2nth.ai &middot; All knowledge open</div>
-    <div class="footer-review">Last reviewed: 2026-11-21 &middot; Cadence: hot (quarterly) &middot; Next hard review: 2026-12-15</div>
+    <div class="footer-review">Last reviewed: 2026-12-28 &middot; Cadence: hot (quarterly) &middot; Next hard review: 2027-03-31</div>
   </div>
 </footer>
 
