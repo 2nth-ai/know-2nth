@@ -8,7 +8,10 @@ Sibling sites in the ecosystem:
 - **2nth.ai** — framework / GTM site (Human + AI = 2ⁿ)
 - **dev.2nth.ai** — partner / Gridline / openBUILD AI source content (Construction domain pulls from here)
 - **2nth.io** — compute infrastructure layer
+- **2nth.me**, **2nth.org**, **pay.2nth.ai** — further ecosystem properties that draw on this tree as source material. Their individual remits are not documented here; confirm with Craig before writing a leaf that describes or links to any of them.
 - **imbila.ai** — retired Dec 2026 (domain lapsed). 2nth.ai is the only brand; do not link to imbila.ai
+
+Leaves on know.2nth.ai are source material the properties above draw on, so a factual error here propagates. That is the reason for the primary-sources-only rule in Resources and for the weekly refresh pass.
 
 ### Related repos that are NOT this one
 
@@ -43,7 +46,7 @@ Sibling sites in the ecosystem:
 ```
 know-2nth/
 ├── CLAUDE.md
-├── index.html                # root: 12 top-level domain cards
+├── index.html                # root: 14 top-level domain cards
 ├── about.html                # access model + how the site works
 ├── join.html                 # "Stay in touch" lead capture → 2nth CRM (crm-form.js)
 ├── gate.js                   # tier-gate hook, loaded on every leaf, currently inert
@@ -57,12 +60,22 @@ know-2nth/
     ├── construction/  # openBIM + Gridline / openBUILD AI partner-anchored
     ├── data/          # analytics/, warehousing/, engineering/ sub-hubs
     ├── design/        # tokens, components, motion, AI-assisted design
+    ├── fin/           # financial services
+    ├── health/        # private practice management, ambient AI scribes
+    ├── leg/           # legal
+    ├── media/         # TTS, voice agents, the media landscape
     ├── partners/      # co-branded leaves (no hub yet, not on root grid)
-    ├── people/        # coaching, leadership, typologies/
-    └── tech/          # cloudflare/, google/, microsoft/, frappe/, runtime/, android-hce/, embedded/, frameworks/
+    ├── people/        # coaching, leadership, typologies/, ai-roles/
+    ├── software/      # engineering practice — SDD, version control, languages, CI/CD
+    ├── tech/          # cloudflare/, google/, microsoft/, frappe/, runtime/, android-hce/, embedded/, frameworks/, oracle/
+    └── tools/         # agent-stack decision leaves (architecture, runtime, artifacts-or-migrate)
 ```
 
-Five additional domains exist on the root grid as cards but have **no folder yet**: `edu`, `fin`, `health`, `iot`, `leg`. Building any of them out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful.
+Not shown above, but present and deployed: `briefings/` (CEO/CTO briefings), `lab/` (interactive concept demos), `diagrams/`, `claude/`, `ask.html` (retrieval over the tree), `scripts/gen-agent-index.mjs`, `functions/` (agent-fetch converter + MCP server), `wrangler.toml`.
+
+Two domains exist on the root grid as cards but have **no folder yet**: `edu` and `iot`. Building either out means: create `explainers/<domain>/index.html` hub, ship at least one Live leaf, then the root card becomes meaningful. (`fin`, `health` and `leg` were in this list until they shipped — `health` launched in PR #131. Check the folder before trusting this paragraph.)
+
+`partners/` and `tools/` are the reverse case: real folders with leaves, deliberately not on the root grid.
 
 ## How leaves are built
 
@@ -151,6 +164,19 @@ Voice system:
 - South African voice — natural, not performative
 - Technical depth without jargon gatekeeping
 - Sources-validated: cite primary sources only in the Resources section
+
+## Verifying sources from a cloud / scheduled session
+
+Claude Code sessions on the Mac reach the open web normally. **Sessions in the Claude Code cloud environment do not** — outbound HTTPS goes through a policy proxy that allows only an explicit host list, and everything else is refused with a 403 before the request leaves.
+
+As of the 2026-12-28 run the allow-list did not include the hosts this repo verifies against: `frappe.io`, `docs.frappe.io`, `frappecloud.com`, `github.com`, `npmjs.com`, `figma.com`, `developer.mozilla.org`, `w3.org`, `web.dev`, `tailwindcss.com`, `developers.cloudflare.com`, `modelcontextprotocol.io`, and the FX sources (`xe.com`, `wise.com`, `fred.stlouisfed.org`). Reachable: `anthropic.com`, `claude.com`, `support.claude.com`, and the `WebSearch` tool.
+
+Two consequences for any scheduled run:
+
+- **Authoring is gated on sources.** A leaf whose primary sources are all blocked cannot be written to this repo's standard. Skip it and say so in the PR rather than building it from search snippets — search returns secondary summaries, and this tree is upstream of the other 2nth properties.
+- **Link-checking is unreliable.** A blocked host returns the same shape of failure as a dead link. Don't record a `403`/`000` from the proxy as a dead link; only a clean response from a reachable host (such as the `404` on `anthropic.com/news/claude-design` found in this run) is evidence.
+
+To widen this, add the hosts to the environment's network settings — see the Claude Code on the web docs on network policy. Until then, prefer slices whose sources are reachable.
 
 ## Daily workflow
 

@@ -124,6 +124,8 @@
   .compare th, .compare td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
   .compare thead th { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--sky); background: rgba(37, 99, 235, 0.04); }
   .compare tbody tr:last-child td { border-bottom: none; }
+  .table-note { margin: 0; padding: 14px 16px; font-size: 12.5px; line-height: 1.65; color: var(--text-secondary); border-top: 1px solid var(--border); background: rgba(37, 99, 235, 0.03); }
+  .table-note strong { color: var(--text-primary); }
   .compare td { color: var(--text-secondary); }
   .compare td code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: var(--sky); }
   .compare td strong { color: var(--text-primary); }
@@ -235,7 +237,7 @@
       <h2 class="section-title">A daemon, an adapter zoo, and a prompt stack you can fork.</h2>
     </div>
     <div class="prose fade-up" style="transition-delay: 0.05s">
-      <p>Anthropic shipped <strong>Claude Design</strong> on 2026-04-17 &mdash; a hosted, Pro/Max-gated design canvas built on Opus 4.7. Eleven days later, <code>nexu-io/open-design</code> shipped the open-source counterpart. Same job; opposite shape.</p>
+      <p>Anthropic shipped <strong>Claude Design</strong> on 2026-04-17 &mdash; a hosted, subscription-gated design canvas (Pro, Max, Team and Enterprise) built on Opus 4.7, the frontier model of the day. Eleven days later, <code>nexu-io/open-design</code> shipped the open-source counterpart. Same job; opposite shape.</p>
       <p>Open Design (<strong>OD</strong>) is a web app plus a local Node daemon. The daemon's only job is to find whichever coding-agent CLI you already have on <code>PATH</code> and route design briefs through it. Skills are folders of structured prompts (<code>SKILL.md</code> + <code>example.html</code> anchor). Design Systems are <code>DESIGN.md</code> files describing colour, typography, spacing, motion, voice. The daemon assembles a prompt stack from the active Skill + Design System and hands it to the CLI. The CLI emits HTML; OD renders it in a sandboxed <code>srcdoc</code> iframe and offers exports to PDF, PPTX, ZIP, and Markdown.</p>
       <p>This is a <strong>thin wrapper around tools you already pay for</strong>. If you have Claude Code, OD spawns it. If you have Codex CLI, OD spawns it. If you have nothing, OD falls back to an OpenAI-compatible BYOK proxy at <code>/api/proxy/stream</code> &mdash; point it at DeepSeek, Groq, OpenRouter, the Anthropic API direct, or your own self-hosted vLLM / Ollama.</p>
     </div>
@@ -310,7 +312,7 @@ pnpm install &amp;&amp; pnpm dev
 
     <div class="info-card fade-up" style="transition-delay: 0.1s">
       <h4>The 5-dimensional self-critique</h4>
-      <p>Before emitting an artifact, the agent runs a 5-dimensional self-check sourced from <code>alchaincyf/huashu-design</code>. The full prompt lives at <code>src/prompts/discovery.ts</code> in the OD repo. Two things matter when quoting it: the dimensions are real, but the labels and threshold popularly cited on LinkedIn ("philosophy / hierarchy / execution / specificity / restraint, scores below 3/5 regenerate") are not yet verified against the source &mdash; fetch <code>discovery.ts</code> directly. And it is a <em>prompt-stack rubric, not a separate model</em>. Performance depends entirely on the underlying CLI's instruction-following: strong with Opus 4.7 / Sonnet 4.6 / Codex; weaker with smaller open models.</p>
+      <p>Before emitting an artifact, the agent runs a 5-dimensional self-check sourced from <code>alchaincyf/huashu-design</code>. The full prompt lives at <code>src/prompts/discovery.ts</code> in the OD repo. Two things matter when quoting it: the dimensions are real, but the labels and threshold popularly cited on LinkedIn ("philosophy / hierarchy / execution / specificity / restraint, scores below 3/5 regenerate") are not yet verified against the source &mdash; fetch <code>discovery.ts</code> directly. And it is a <em>prompt-stack rubric, not a separate model</em>. Performance depends entirely on the underlying CLI's instruction-following: strong on a current frontier model (Claude Opus 5.6 / Sonnet 5.6, or Codex); weaker with smaller open models. Re-test when you change the CLI's model &mdash; the rubric is a prompt, so its output moves with whatever is underneath it.</p>
     </div>
 
     <div class="info-card fade-up" style="transition-delay: 0.13s">
@@ -347,7 +349,7 @@ pnpm install &amp;&amp; pnpm dev
       </div>
       <div class="gotcha">
         <strong>5-dim critique is prompt-stack, not deterministic</strong>
-        <p>Don't promise customers regeneration semantics that depend on a specific underlying model. The same critique prompt produces tighter loops on Opus 4.7 than on Qwen 32B. Frame it as a quality bias, not a guarantee.</p>
+        <p>Don't promise customers regeneration semantics that depend on a specific underlying model. The same critique prompt produces tighter loops on a frontier model than on Qwen 32B. Frame it as a quality bias, not a guarantee.</p>
       </div>
       <div class="gotcha">
         <strong>No web capture, no codebase auto-onboarding</strong>
@@ -375,20 +377,22 @@ pnpm install &amp;&amp; pnpm dev
     <div class="compare-wrap fade-up" style="transition-delay: 0.08s">
       <table class="compare">
         <thead>
-          <tr><th>Tool</th><th>Per seat USD</th><th>Per seat ZAR @ R19/USD</th><th>Annual ZAR (6 seats)</th></tr>
+          <tr><th>Tool</th><th>Per seat USD</th><th>Per seat ZAR @ ~R18/USD</th><th>Annual ZAR (6 seats)</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Claude Pro</strong></td><td>$20/mo</td><td>R380/mo</td><td><strong>R27,360</strong></td></tr>
-          <tr><td><strong>Claude Max 5&times;</strong></td><td>$100/mo</td><td>R1,900/mo</td><td><strong>R136,800</strong></td></tr>
-          <tr><td><strong>Claude Max 20&times;</strong></td><td>$200/mo</td><td>R3,800/mo</td><td><strong>R273,600</strong></td></tr>
+          <tr><td><strong>Claude Pro</strong></td><td>$20/mo</td><td>R360/mo</td><td><strong>R25,920</strong></td></tr>
+          <tr><td><strong>Claude Max</strong> (5&times; Pro usage)</td><td>$100/mo</td><td>R1,800/mo</td><td><strong>R129,600</strong></td></tr>
+          <tr><td><strong>Claude Ultra</strong></td><td>$200/mo</td><td>R3,600/mo</td><td><strong>R259,200</strong></td></tr>
           <tr><td><strong>Open Design</strong></td><td>$0</td><td>R0</td><td><strong>R0</strong> + your existing CLI spend</td></tr>
         </tbody>
       </table>
+      <p class="table-note">Converted at roughly R18/USD (December 2026, when the rand traded in the R17.40&ndash;R17.90 band). Treat the rand column as a planning figure, not a quote: a 10% move against you is an ordinary year, and it lands on the renewal, not on a budget you already signed off. Pro also bills at $17/mo (R306) when paid annually &mdash; about R3,900 a year across six seats, which is the cheapest saving available here. Plan names and tiers changed during 2026: what this leaf used to call "Max 20&times;" is now the separate <strong>Ultra</strong> plan.</p>
     </div>
 
     <div class="info-card green fade-up" style="transition-delay: 0.11s">
-      <h4>Load-shedding playbook &mdash; the part that's only obvious if you live here</h4>
-      <p>Stage 4&ndash;6 = ~2.5&ndash;4.5 hours offline per cycle, sometimes back-to-back. UPS coverage on a router + laptop buys 30&ndash;90 minutes; international peering has its own resilience profile. Claude Design needs uplink + Anthropic availability, which together fail more often than either alone. OD on a local CLI needs uplink only for the model API call &mdash; tethered LTE/5G usually works through a stage-6 evening. <strong>OD with local Ollama (e.g. <code>qwen2.5-coder:32b</code> on a 32GB MacBook) needs zero internet.</strong> A charged laptop and four hours of stage 6 = a full design session, on the couch, no compromises.</p>
+      <h4>Working offline &mdash; and an honest note on load-shedding</h4>
+      <p>Be straight about this one, because the tree used to overstate it. Eskom has not shed load since 16 May 2025 &mdash; past 580 consecutive days as of December 2026 &mdash; so "stage 4&ndash;6 evenings" is no longer the week you are planning around. What remains is narrower: localised <em>load reduction</em> still runs in parts of Gauteng and KwaZulu-Natal, Eskom is targeting March 2027 to end it, and a forecast of a quiet festive season is a forecast, not a guarantee. Build for the outage you still get, not the one you remember.</p>
+      <p>The dependency argument survives the grid recovering, which is the point worth keeping. Claude Design needs uplink <em>and</em> Anthropic availability; together those fail more often than either alone. OD on a local CLI needs uplink only for the model API call, so tethered LTE/5G carries it through a municipal outage or a fibre break. <strong>OD with local Ollama (e.g. <code>qwen2.5-coder:32b</code> on a 32GB MacBook) needs no internet at all.</strong> That still earns its keep on a flight, in a Karoo guesthouse on a 3G bar, or during the kind of area outage no national statistic covers.</p>
     </div>
   </div>
 </section>
@@ -430,7 +434,7 @@ pnpm install &amp;&amp; pnpm dev
 
     <div class="info-card fade-up" style="transition-delay: 0.09s">
       <h4>The hybrid most teams actually run</h4>
-      <p>Use Claude Design for the first 30 minutes of stakeholder exploration &mdash; the slider UX is genuinely faster for "what if it were warmer / what if the typography were heavier" conversations with non-technical collaborators. Then export to HTML, drop into the Open Design workspace, and iterate to ship from there. That's roughly R380/mo for the design lead's Claude Pro seat plus zero for the rest of the team's OD usage. The catch: design tokens drift between the two tools, so the second iteration in OD has to re-anchor to your <code>DESIGN.md</code> rather than trusting Claude's first-draft output as canonical.</p>
+      <p>Use Claude Design for the first 30 minutes of stakeholder exploration &mdash; the slider UX is genuinely faster for "what if it were warmer / what if the typography were heavier" conversations with non-technical collaborators. Then export to HTML, drop into the Open Design workspace, and iterate to ship from there. That's roughly R360/mo for the design lead's Claude Pro seat plus zero for the rest of the team's OD usage. The catch: design tokens drift between the two tools, so the second iteration in OD has to re-anchor to your <code>DESIGN.md</code> rather than trusting Claude's first-draft output as canonical.</p>
     </div>
   </div>
 </section>
@@ -494,7 +498,7 @@ pnpm install &amp;&amp; pnpm dev
     <div class="fade-up">
       <div class="section-label">07 &middot; Resources</div>
       <h2 class="section-title">Go deeper.</h2>
-      <p class="section-lede">The repo is the canonical source &mdash; the README, the <code>src/prompts/discovery.ts</code> file, and the <code>open-codesign</code> sibling project all evolve weekly. Re-fetch before quoting any specific number in a client deliverable. Validation date for this leaf: <strong>2026-05-01</strong>.</p>
+      <p class="section-lede">The repo is the canonical source &mdash; the README, the <code>src/prompts/discovery.ts</code> file, and the <code>open-codesign</code> sibling project all evolve weekly. Re-fetch before quoting any specific number in a client deliverable. Repo figures in this leaf were last validated <strong>2026-05-01</strong>; pricing, FX and model names were re-checked <strong>2026-12-28</strong>.</p>
     </div>
     <div class="resource-grid fade-up" style="transition-delay: 0.05s">
       <a href="https://github.com/nexu-io/open-design" class="resource" target="_blank" rel="noopener">
@@ -517,10 +521,10 @@ pnpm install &amp;&amp; pnpm dev
         <span class="r-title">alchaincyf/huashu-design (critique source)</span>
         <span class="r-url">github.com/alchaincyf/huashu-design</span>
       </a>
-      <a href="https://www.anthropic.com/news/claude-design" class="resource" target="_blank" rel="noopener">
+      <a href="https://www.anthropic.com/news/claude-design-anthropic-labs" class="resource" target="_blank" rel="noopener">
         <span class="r-kind">Comparison</span>
         <span class="r-title">Claude Design announcement (Anthropic Labs)</span>
-        <span class="r-url">anthropic.com/news/claude-design</span>
+        <span class="r-url">anthropic.com/news/claude-design-anthropic-labs</span>
       </a>
       <a href="https://popia.co.za/protection-of-personal-information-act-popia/" class="resource" target="_blank" rel="noopener">
         <span class="r-kind">Compliance</span>
@@ -541,7 +545,7 @@ pnpm install &amp;&amp; pnpm dev
       <a href="https://github.com/nexu-io/open-design" target="_blank" rel="noopener">Open Design on GitHub &nearr;</a>
     </div>
     <p class="footer-copy">&copy; 2026 2nth.ai &middot; Built in South Africa — Globally relevant</p>
-    <p class="footer-copy">Last reviewed: 2026-11-21 &middot; Cadence: hot (quarterly)</p>
+    <p class="footer-copy">Last reviewed: 2026-12-28 &middot; Cadence: hot (quarterly)</p>
   </div>
 </footer>
 
