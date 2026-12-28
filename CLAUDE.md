@@ -175,6 +175,7 @@ Two consequences for any scheduled run:
 
 - **Authoring is gated on sources.** A leaf whose primary sources are all blocked cannot be written to this repo's standard. Skip it and say so in the PR rather than building it from search snippets — search returns secondary summaries, and this tree is upstream of the other 2nth properties.
 - **Link-checking is unreliable.** A blocked host returns the same shape of failure as a dead link. Don't record a `403`/`000` from the proxy as a dead link; only a clean response from a reachable host (such as the `404` on `anthropic.com/news/claude-design` found in this run) is evidence.
+- **A scheduled run cannot review its own preview deploy.** `*.know-2nth.pages.dev` is blocked too, so the PR preview URL that CI comments is unreachable from the session that opened the PR. Verify rendering locally instead — serve the repo (`python3 -m http.server`) and screenshot with the pre-installed Playwright/Chromium — and treat a green `preview` check as evidence the deploy succeeded, not that the page looks right.
 
 To widen this, add the hosts to the environment's network settings — see the Claude Code on the web docs on network policy. Until then, prefer slices whose sources are reachable.
 
